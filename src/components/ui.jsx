@@ -1,0 +1,57 @@
+// Petits composants partagés : icônes, bouton de thème, sortie rapide, avatar.
+import { useEffect } from 'react';
+import { quickExit, useStore } from '../lib/store.jsx';
+
+const P = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' };
+
+export const Icon = {
+  home: () => (<svg viewBox="0 0 24 24" aria-hidden="true" {...P}><path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10" /><path d="M10 20v-6h4v6" /></svg>),
+  point: () => (<svg viewBox="0 0 24 24" aria-hidden="true" {...P}><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /></svg>),
+  calendar: () => (<svg viewBox="0 0 24 24" aria-hidden="true" {...P}><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>),
+  book: () => (<svg viewBox="0 0 24 24" aria-hidden="true" {...P}><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z" /><path d="M4 21V5M8 7h7" /></svg>),
+  user: () => (<svg viewBox="0 0 24 24" aria-hidden="true" {...P}><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>),
+};
+
+export function ThemeButton() {
+  const { state, setSetting } = useStore();
+  const { theme } = state.settings;
+  const dark = theme === 'dark' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  return (
+    <button
+      className="theme-btn"
+      onClick={() => setSetting('theme', dark ? 'light' : 'dark')}
+      aria-label={dark ? 'Passer en thème clair' : 'Passer en thème nuit'}
+      title={dark ? 'Thème clair' : 'Thème nuit'}
+    >
+      <span aria-hidden="true">{dark ? '☀︎' : '☾'}</span>
+    </button>
+  );
+}
+
+// Bouton « Sortie rapide » + raccourci : appuyer trois fois sur Échap.
+export function QuickExitButton() {
+  useEffect(() => {
+    let hits = [];
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      const now = Date.now();
+      hits = [...hits.filter((t) => now - t < 1200), now];
+      if (hits.length >= 3) quickExit();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+  return (
+    <button className="exit-btn" onClick={quickExit} aria-label="Sortie rapide : quitter le site" title="Quitte le site tout de suite (ou appuyez 3 fois sur Échap)">
+      Sortie rapide
+    </button>
+  );
+}
+
+const COLORS = ['#752E57', '#96456B', '#C2577A', '#7B0E25', '#A8577E', '#5E3A6E'];
+export function Avatar({ name }) {
+  const clean = name.replace(/^Dr\s+/, '');
+  const initials = clean.split(/\s+/).map((w) => w[0]).slice(0, 2).join('');
+  const color = COLORS[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length];
+  return <span className="avatar" style={{ background: color }} aria-hidden="true">{initials}</span>;
+}

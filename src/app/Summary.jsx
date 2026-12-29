@@ -2,18 +2,21 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import QUESTIONS from '../../server/data/questions.json';
-import { useStore } from '../lib/store.jsx';
+import { useStore, useToast } from '../lib/store.jsx';
 
 const labelOf = (key, value) => QUESTIONS.find((q) => q.key === key)?.options.find((o) => o.value === value)?.label;
+const MAX = 600;
 
 export default function Summary() {
   const { state, update } = useStore();
+  const toast = useToast();
   const navigate = useNavigate();
   const [text, setText] = useState(state.fiche?.fields?.situation || state.checkin?.summary || '');
 
   if (!state.checkin) {
     return (
-      <div className="screen screen--narrow">
+      <div className="screen screen--narrow empty">
+        <div className="empty__icon" aria-hidden="true">📝</div>
         <h1>Pas encore de résumé</h1>
         <p>Faites d’abord le point en cinq questions.</p>
         <Link className="btn btn--primary" to="/app/point">Faire le point</Link>
@@ -24,6 +27,7 @@ export default function Summary() {
   function createFiche() {
     const fiche = state.fiche || { id: null, hidden: [], fields: {} };
     update({ fiche: { ...fiche, fields: { ...fiche.fields, situation: text } } });
+    toast('Résumé ajouté à votre fiche');
     navigate('/app/fiche');
   }
 
@@ -33,15 +37,17 @@ export default function Summary() {
       <h1>Voici ce que nous avons compris</h1>
 
       <label className="field">
-        <span>Votre besoin, en une phrase (vous pouvez le modifier)</span>
-        <textarea rows={4} value={text} onChange={(e) => setText(e.target.value)} maxLength={600} />
+        <span>Votre besoin, en quelques mots (vous pouvez le modifier)</span>
+        <textarea rows={4} value={text} onChange={(e) => setText(e.target.value)} maxLength={MAX} />
       </label>
+      <p className="counter">{text.length} / {MAX}</p>
 
-      <div className="card card--soft">
+      <div className="card">
         <h2 className="h3">Professionnels qui peuvent vous aider</h2>
+        <p className="small muted">Touchez un métier pour voir les professionnels près de chez vous.</p>
         <ul className="tags">
           {state.checkin.recommended.map((r) => (
-            <li key={r.profession}><Link to={`/app/professionnels?profession=${r.profession}`}>{r.label}</Link></li>
+            <li key={r.profession}><Link to={`/app/professionnels?profession=${r.profession}`}>{r.label} →</Link></li>
           ))}
         </ul>
       </div>
@@ -59,7 +65,7 @@ export default function Summary() {
         <Link to="/app/point">Modifier mes réponses</Link>
       </details>
 
-      <button className="btn btn--primary btn--lg" onClick={createFiche}>Créer ma fiche</button>
+      <button className="btn btn--primary btn--lg" onClick={createFiche}>Créer ma fiche →</button>
     </div>
   );
 }

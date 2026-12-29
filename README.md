@@ -23,6 +23,30 @@ hercircle aide les femmes de 18 à 45 ans en parcours de PMA, après une fausse 
 
 Le bouton **« Besoin d’aide maintenant »** reste visible sur chaque écran de l’application.
 
+## Nouveautés de la version 1.1
+
+**Site vitrine**
+- Démonstration interactive du Relais : un téléphone montre l’écran de chaque étape (défilement automatique ou au clic).
+- Chiffres clés animés, témoignages (fictifs) en carrousel, tarifs mensuels ou annuels, rubrique active surlignée dans le menu.
+- Animations à l’apparition, bandeau final, pied de page complet.
+
+**Application**
+- Accueil en tableau de bord : prochaine étape du Relais, progression en 4 étapes, lectures conseillées.
+- Suivi de l’humeur : un geste par jour, courbe des 7 derniers jours, message adapté.
+- Exercice de respiration guidée (une minute, 5 cycles).
+- Faire le point : passage automatique à la question suivante, touches 1 à 4, messages rassurants.
+- Fiche : brouillon gardé automatiquement, questions suggérées selon la situation, copie en un geste, compteur de caractères.
+- Professionnels : recherche par nom ou ville, filtres rapides (remboursé, téléconsultation, thèmes), tri par tarif ou disponibilité, favoris.
+- Ressources : recherche, filtres par thème, articles lus et enregistrés, barre de lecture, « À lire ensuite ».
+- Suivi : frise d’avancement, rappel à ajouter à son agenda (fichier .ics créé sur l’appareil).
+- Chatbot « Cora » : indicateur de saisie, suggestions après chaque réponse, avis sur les réponses, conversation gardée dans l’onglet, nouvelles réponses (remboursement, solitude).
+- Profil : prénom facultatif, thème clair, nuit ou automatique, texte plus grand, moins d’animations, statistiques du parcours.
+
+**Pour toutes**
+- Sortie rapide : bouton ou trois appuis sur Échap, pour quitter le site immédiatement.
+- Thème nuit, installation sur l’écran d’accueil du téléphone (« Mon espace »), notifications à l’écran.
+- Tout reste sur l’appareil (localStorage) ; rien n’est envoyé sans action de l’utilisatrice.
+
 ## Technique (partie 7.6 du dossier)
 
 | Élément | Prototype |

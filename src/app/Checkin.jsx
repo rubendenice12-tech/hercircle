@@ -1,41 +1,90 @@
 // Écran « Faire le point » : cinq questions, une par écran (partie 7.4).
-import { useState } from 'react';
+// Interactif : passage automatique après un choix, raccourcis clavier 1 à 4, messages rassurants.
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import QUESTIONS from '../../server/data/questions.json';
 import { api } from '../lib/api.js';
 import { useStore } from '../lib/store.jsx';
 import { HelpPanel } from '../components/HelpButton.jsx';
 
+const REASSURE = {
+  reason: 'Il n’y a pas de mauvaise réponse. Vous pourrez tout modifier ensuite.',
+  since: 'Quel que soit le temps passé, il n’est jamais trop tard pour en parler.',
+  need: 'Votre besoin peut changer, et c’est normal.',
+  hasPro: 'Si vous avez déjà quelqu’un, nous vous aiderons à préparer ce rendez-vous.',
+  safe: 'Cette question nous permet de vous montrer de l’aide tout de suite si besoin.',
+};
+
 export default function Checkin() {
   const { state, update } = useStore();
   const [step, setStep] = useState(0);
+  const [dir, setDir] = useState('fwd');
   const [answers, setAnswers] = useState(state.answers || {});
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [urgent, setUrgent] = useState(false);
   const navigate = useNavigate();
+  const autoTimer = useRef(null);
 
   const q = QUESTIONS[step];
   const value = answers[q.key];
   const last = step === QUESTIONS.length - 1;
 
-  async function next() {
-    if (!value) return;
-    // Question 5 : aide urgente affichée tout de suite si nécessaire.
-    if (q.key === 'safe' && value === 'non') setUrgent(true);
-    if (!last) return setStep(step + 1);
+  const submit = useCallback(async (all) => {
     setBusy(true);
     setError('');
     try {
-      const res = await api.checkin(answers);
-      update({ answers, checkin: { id: res.id, urgent: res.urgent, summary: res.summary, recommended: res.recommended } });
+      const res = await api.checkin(all);
+      update({ answers: all, checkin: { id: res.id, urgent: res.urgent, summary: res.summary, recommended: res.recommended } });
       if (!res.urgent) navigate('/app/resume');
     } catch {
       setError('Vos réponses n’ont pas pu être enregistrées. Vérifiez votre connexion et réessayez.');
     } finally {
       setBusy(false);
     }
+  }, [navigate, update]);
+
+  const goNext = useCallback((all) => {
+    const v = all[q.key];
+    if (!v) return;
+    // Question 5 : aide urgente affichée tout de suite si nécessaire.
+    if (q.key === 'safe' && v === 'non') setUrgent(true);
+    if (!last) {
+      setDir('fwd');
+      setStep((s) => s + 1);
+      return;
+    }
+    submit(all);
+  }, [q.key, last, submit]);
+
+  function choose(v) {
+    const all = { ...answers, [q.key]: v };
+    setAnswers(all);
+    clearTimeout(autoTimer.current);
+    // Passage automatique à la question suivante (pas sur la dernière : on laisse valider).
+    if (!last) autoTimer.current = setTimeout(() => goNext(all), 420);
   }
+
+  function back() {
+    clearTimeout(autoTimer.current);
+    setDir('back');
+    setStep((s) => s - 1);
+  }
+
+  // Raccourcis clavier : 1 à 4 pour répondre, Entrée pour continuer, flèche gauche pour revenir.
+  useEffect(() => {
+    const onKey = (e) => {
+      if (urgent || e.target.closest?.('input[type="text"], textarea, .chat')) return;
+      const n = Number(e.key);
+      if (n >= 1 && n <= q.options.length) choose(q.options[n - 1].value);
+      else if (e.key === 'Enter' && value && e.target.tagName !== 'BUTTON') goNext(answers);
+      else if (e.key === 'ArrowLeft' && step > 0) back();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
+  useEffect(() => () => clearTimeout(autoTimer.current), []);
 
   return (
     <div className="screen screen--narrow">
@@ -44,27 +93,30 @@ export default function Checkin() {
       </div>
       <p className="eyebrow">Question {step + 1} sur {QUESTIONS.length}</p>
 
-      <fieldset className="question">
+      <fieldset key={step} className={`question question--${dir}`}>
         <legend><h1>{q.label}</h1></legend>
         <div className="options">
-          {q.options.map((o) => (
+          {q.options.map((o, i) => (
             <label key={o.value} className={`option${value === o.value ? ' option--on' : ''}`}>
-              <input type="radio" name={q.key} value={o.value} checked={value === o.value} onChange={() => setAnswers({ ...answers, [q.key]: o.value })} />
+              <input type="radio" name={q.key} value={o.value} checked={value === o.value} onChange={() => choose(o.value)} />
               <span>{o.label}</span>
+              <span className="kbd" aria-hidden="true">{i + 1}</span>
             </label>
           ))}
         </div>
       </fieldset>
 
+      <p className="reassure" key={`r-${step}`}><span aria-hidden="true">💗</span>{REASSURE[q.key]}</p>
+
       {error && <p className="error" role="alert">{error}</p>}
 
       <div className="row">
-        {step > 0 && <button className="btn btn--ghost" onClick={() => setStep(step - 1)}>Retour</button>}
-        <button className="btn btn--primary grow" onClick={next} disabled={!value || busy}>
+        {step > 0 && <button className="btn btn--ghost" onClick={back}>Retour</button>}
+        <button className="btn btn--primary grow" onClick={() => goNext(answers)} disabled={!value || busy}>
           {last ? (busy ? 'Enregistrement…' : 'Voir mon résumé') : 'Continuer'}
         </button>
       </div>
-      <p className="muted small center">Aucun nom ni détail médical n’est demandé.</p>
+      <p className="muted small center">Aucun nom ni détail médical n’est demandé. Astuce : touches 1 à 4 pour répondre.</p>
 
       {urgent && (
         <HelpPanel

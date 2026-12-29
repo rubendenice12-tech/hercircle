@@ -50,7 +50,7 @@ export default function HelpButton() {
   return (
     <>
       <button className="help-btn" onClick={() => setOpen(true)} aria-haspopup="dialog">
-        <span aria-hidden="true">●</span> Besoin d’aide maintenant
+        <span aria-hidden="true">●</span><span>Besoin d’aide<span className="long"> maintenant</span></span>
       </button>
       {open && <HelpPanel onClose={() => setOpen(false)} />}
     </>

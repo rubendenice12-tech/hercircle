@@ -1,43 +1,114 @@
-// Écran Bienvenue : promesse, confidentialité en trois phrases, « Commencer sans compte ».
-import { Link, useNavigate } from 'react-router-dom';
+// Accueil de l'application : tableau de bord interactif.
+// Prochaine étape du Relais, humeur du jour, respiration, lectures conseillées, confidentialité.
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { api } from '../lib/api.js';
 import { useStore } from '../lib/store.jsx';
+import Mood from '../components/Mood.jsx';
+import Breathe from '../components/Breathe.jsx';
+
+function greeting() {
+  const h = new Date().getHours();
+  if (h < 5) return 'Bonsoir';
+  if (h < 18) return 'Bonjour';
+  return 'Bonsoir';
+}
+
+function nextStep(state) {
+  const pendingRef = state.referrals.find((r) => !r.followup || r.followup.response === 'plus-tard');
+  if (!state.checkin) return { n: 0, eyebrow: 'Pour commencer', title: 'Faites le point en deux minutes', text: 'Cinq questions simples, sans compte. À la fin, vous saurez quels professionnels peuvent vous aider.', cta: 'Faire le point', to: '/app/point' };
+  if (!state.fiche?.savedAt) return { n: 1, eyebrow: 'Étape 2 sur 4', title: 'Préparez votre fiche de rendez-vous', text: 'Une page avec votre situation et vos questions, pour ne rien oublier le jour J.', cta: 'Préparer ma fiche', to: '/app/fiche' };
+  if (!state.referrals.length) return { n: 2, eyebrow: 'Étape 3 sur 4', title: 'Trouvez un professionnel', text: 'Des professionnels vérifiés près de chez vous, avec leurs tarifs et le remboursement.', cta: 'Voir les professionnels', to: `/app/professionnels?profession=${state.checkin.recommended[0]?.profession || ''}` };
+  if (pendingRef) return { n: 3, eyebrow: 'Étape 4 sur 4', title: 'Une question vous attend', text: `Avez-vous obtenu un rendez-vous avec ${pendingRef.professional.name} ?`, cta: 'Répondre', to: '/app/rendez-vous' };
+  return { n: 4, eyebrow: 'Relais terminé', title: 'Bravo, vous avez fait le chemin', text: 'Vous pouvez refaire le point à tout moment, ou continuer à suivre votre humeur.', cta: 'Lire une ressource', to: '/app/ressources' };
+}
+
+const RELAY = [
+  ['Faire le point', '/app/point'],
+  ['Ma fiche', '/app/fiche'],
+  ['Un professionnel', '/app/professionnels'],
+  ['Des nouvelles', '/app/rendez-vous'],
+];
 
 export default function Welcome() {
   const { state } = useStore();
-  const navigate = useNavigate();
-  const started = Boolean(state.checkin);
+  const [articles, setArticles] = useState([]);
+  const step = nextStep(state);
+  const name = state.settings.name?.trim();
+
+  useEffect(() => {
+    api.resources(state.settings.gentle).then(setArticles).catch(() => setArticles([]));
+  }, [state.settings.gentle]);
+
+  const reason = state.answers?.reason;
+  const suggested = articles
+    .filter((a) => !state.readArticles.includes(a.id))
+    .sort((a, b) => Number(b.tags.includes(reason)) - Number(a.tags.includes(reason)))
+    .slice(0, 3);
 
   return (
     <div className="screen">
-      <p className="eyebrow">Bienvenue</p>
-      <h1>Trouvez vers qui vous tourner.</h1>
-      <p className="lead">
-        En quatre étapes, hercircle vous aide à faire le point, à préparer votre rendez-vous, à trouver un professionnel, puis prend de vos nouvelles.
-      </p>
-
-      <ul className="privacy">
-        <li>Vos réponses restent sur votre appareil.</li>
-        <li>Nous ne vendons pas vos données, et votre employeur ne voit rien.</li>
-        <li>Vous pouvez tout supprimer depuis votre profil.</li>
-      </ul>
-
-      <div className="stack">
-        <button className="btn btn--primary btn--lg" onClick={() => navigate('/app/point')}>
-          {started ? 'Refaire le point' : 'Commencer sans compte'}
-        </button>
-        {started && (
-          <Link className="btn btn--ghost" to="/app/fiche">Reprendre ma fiche</Link>
-        )}
+      <div className="hello">
+        <div>
+          <p className="eyebrow">{new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+          <h1>{greeting()}{name ? ` ${name}` : ''} 👋</h1>
+          <p className="muted">Ici, vous avancez à votre rythme. Rien n’est obligatoire.</p>
+        </div>
       </div>
 
-      <ol className="steps-mini" aria-label="Les quatre étapes du Relais">
-        <li className={state.checkin ? 'done' : ''}><span>1</span>Faire le point</li>
-        <li className={state.fiche ? 'done' : ''}><span>2</span>Préparer ma fiche</li>
-        <li className={state.referrals.length ? 'done' : ''}><span>3</span>Trouver un professionnel</li>
-        <li className={state.referrals.some((r) => r.followup) ? 'done' : ''}><span>4</span>Donner des nouvelles</li>
-      </ol>
+      <div className="dash">
+        <section className="card next span-6" aria-labelledby="next-title">
+          <p className="eyebrow">{step.eyebrow}</p>
+          <h2 id="next-title">{step.title}</h2>
+          <p>{step.text}</p>
+          <div className="row">
+            <Link className="btn btn--lg" to={step.to}>{step.cta} →</Link>
+            {state.checkin && <Link className="link-btn" to="/app/point">Refaire le point</Link>}
+          </div>
+        </section>
 
-      <p className="note">Prototype étudiant : les professionnels et les données affichés sont fictifs.</p>
+        <section className="card span-6" aria-labelledby="relay-title">
+          <div className="card__head">
+            <h2 id="relay-title" className="h3">Mon Relais</h2>
+            <span className="badge">{Math.min(step.n, 4)} / 4</span>
+          </div>
+          <ol className="relay">
+            {RELAY.map(([label, to], i) => (
+              <li key={label} className={`${i < step.n ? 'done' : ''}${i === step.n ? ' current' : ''}`}>
+                <Link to={to} aria-label={`${label}${i < step.n ? ' (fait)' : ''}`}>
+                  <span className="relay__dot">{i < step.n ? '✓' : i + 1}</span>
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="card span-4"><Mood /></section>
+        <section className="card span-2"><Breathe /></section>
+
+        <section className="card span-3" aria-labelledby="read-title">
+          <h2 id="read-title" className="h3">À lire pour vous</h2>
+          <div className="mini-res">
+            {suggested.length === 0 && <p className="small muted">Vous avez tout lu. Bravo !</p>}
+            {suggested.map((a) => (
+              <Link key={a.id} to={`/app/ressources?article=${a.id}`}>{a.title}<small>{a.readingMinutes} min</small></Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="card span-3" aria-labelledby="priv-title">
+          <h2 id="priv-title" className="h3">Votre vie privée</h2>
+          <ul className="privacy">
+            <li>Vos réponses restent sur votre appareil.</li>
+            <li>Votre employeur ne voit rien.</li>
+            <li>« Sortie rapide » ou 3 × Échap pour quitter.</li>
+            <li>Tout effacer en un geste depuis le <Link to="/app/profil">profil</Link>.</li>
+          </ul>
+        </section>
+      </div>
+
+      <p className="note" style={{ marginTop: 20 }}>Prototype étudiant : les professionnels et les données affichés sont fictifs.</p>
     </div>
   );
 }

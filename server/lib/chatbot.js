@@ -119,6 +119,26 @@ const RULES = [
     actions: [{ type: 'navigate', to: '/app/point', label: 'Commencer le Relais' }],
   },
   {
+    category: 'remboursement',
+    match: (t) => has(t, ['rembours', 'secu', 'mutuelle', 'mon soutien psy', 'prise en charge', 'ameli']),
+    reply: () =>
+      'Cela dépend du professionnel. Les sages-femmes et médecins en secteur 1 sont remboursés au tarif de la Sécurité sociale. ' +
+      'Avec le dispositif Mon soutien psy, certaines séances chez un psychologue partenaire sont remboursées. ' +
+      'Dans l’annuaire, le remboursement est affiché sur chaque fiche, et vous pouvez filtrer « Remboursé ».',
+    actions: [{ type: 'navigate', to: '/app/professionnels?reimbursed=true', label: 'Voir les professionnels remboursés' }],
+  },
+  {
+    category: 'solitude',
+    match: (t) => has(t, ['seule', 'isolee', 'personne a qui parler', 'personne ne comprend', 'envie de parler', 'besoin de parler']),
+    reply: () =>
+      'Merci de me le dire. Beaucoup de femmes ressentent la même chose, et ce n’est pas un signe de faiblesse. ' +
+      'Parler à une sage-femme ou à un psychologue peut vraiment aider. Si vous vous sentez en danger, le 3114 répond jour et nuit, gratuitement.',
+    actions: [
+      { type: 'navigate', to: '/app/professionnels?profession=psychologue', label: 'Trouver un psychologue' },
+      { type: 'help', label: 'Numéros d’aide' },
+    ],
+  },
+  {
     category: 'droits',
     match: (t) => has(t, ['droit', 'travail', 'employeur', 'patron', 'arret', 'conge', 'absence', 'rh']),
     reply: () =>
@@ -146,7 +166,7 @@ const RULES = [
     category: 'salutation',
     match: (t) => /^(bonjour|bonsoir|salut|coucou|hello|hey)\b/.test(t),
     reply: () =>
-      'Bonjour, je suis l’assistante de hercircle. Je peux vous aider à trouver une information, à remplir votre fiche ' +
+      'Bonjour, je suis Cora, l’assistante de hercircle. Je peux vous aider à trouver une information, à remplir votre fiche ' +
       'ou à lancer le Relais. Je ne remplace pas un médecin.',
     actions: [
       { type: 'navigate', to: '/app/point', label: 'Faire le point' },

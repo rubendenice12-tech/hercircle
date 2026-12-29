@@ -129,3 +129,10 @@ test('chatbot : la sécurité passe avant tout', () => {
 test('chatbot : ne confond pas « rh » et « rhume »', () => {
   assert.notEqual(answer('j ai un rhume').category, 'droits');
 });
+
+test('chatbot : les suggestions de la v1.1 ont une réponse dédiée', () => {
+  assert.equal(answer('C’est remboursé ?').category, 'remboursement');
+  assert.equal(answer('Mes droits au travail').category, 'droits');
+  assert.equal(answer('Je me sens seule').category, 'solitude');
+  assert.equal(answer('Trouver une sage-femme').category, 'recherche');
+});
