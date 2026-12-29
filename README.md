@@ -6,6 +6,12 @@ hercircle aide les femmes de 18 à 45 ans en parcours de PMA, après une fausse 
 
 > Prototype étudiant. Toutes les données (professionnels, adresses, téléphones) sont **fictives**. hercircle n’est pas un service d’urgence : en cas de danger, appelez le 15 ou le 112, ou le 3114 en cas de détresse.
 
+## En ligne
+
+- Site vitrine : https://hercircle-eight.vercel.app
+- Application web : https://hercircle-eight.vercel.app/app
+- API : https://hercircle-eight.vercel.app/api/health
+
 ## Ce qu’il contient
 
 | Livrable | Adresse | Contenu |
