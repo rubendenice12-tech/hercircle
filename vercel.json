@@ -1,5 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/wordpress",
+      "destination": "https://playground.wordpress.net/?mode=seamless&blueprint-url=https://raw.githubusercontent.com/rubendenice12-tech/hercircle/main/wordpress/blueprint.json",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }

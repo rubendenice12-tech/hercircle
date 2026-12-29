@@ -1,0 +1,7 @@
+/* Ajustements propres à la version WordPress du site vitrine. */
+[hidden] { display: none !important; }
+.quotes figure { margin: 0; }
+.wp-site-blocks, .entry-content { margin: 0; }
+body.admin-bar .site__top { top: 32px; }
+@media (max-width: 782px) { body.admin-bar .site__top { top: 46px; } }
+.article img { border-radius: 14px; height: auto; }

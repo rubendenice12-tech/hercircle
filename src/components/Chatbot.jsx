@@ -92,8 +92,10 @@ export default function Chatbot() {
 
   return (
     <>
-      <button className="chat-fab" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="chatbot">
-        {open ? 'Fermer' : <><span className="chat-fab__dot" aria-hidden="true" />Une question ?</>}
+      <button className="chat-fab" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="chatbot" aria-label={open ? 'Fermer l’assistante' : 'Une question ? Ouvrir l’assistante'}>
+        <span className="chat-fab__icon" aria-hidden="true">{open ? '✕' : '💬'}</span>
+        {!open && <span className="chat-fab__dot" aria-hidden="true" />}
+        <span className="chat-fab__label" aria-hidden="true">{open ? 'Fermer' : 'Une question ?'}</span>
       </button>
       {open && (
         <section id="chatbot" className="chat" aria-label="Assistante hercircle">

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "hercircle · site vitrine WordPress",
+    "description": "Site vitrine hercircle (SAE, IUT de Cannes) : thème sur mesure et page d’accueil en blocs.",
+    "author": "rubendenice12-tech"
+  },
+  "landingPage": "/",
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "features": { "networking": true },
+  "steps": [
+    { "step": "setSiteLanguage", "language": "fr_FR" },
+    {
+      "step": "installTheme",
+      "themeData": { "resource": "git:directory", "url": "https://github.com/rubendenice12-tech/hercircle", "ref": "main", "path": "wordpress/hercircle" },
+      "options": { "activate": true }
+    },
+    {
+      "step": "setSiteOptions",
+      "options": { "blogname": "hercircle", "blogdescription": "Un cercle de soutien, à chaque étape.", "permalink_structure": "/%postname%/", "timezone_string": "Europe/Paris" }
+    },
+    { "step": "runPHP", "code": "<?php require_once '/wordpress/wp-load.php'; hercircle_install_home(); wp_delete_post( 1, true ); wp_delete_post( 2, true );" }
+  ]
+}
