@@ -13,7 +13,7 @@ const NEXT = ['C’est remboursé ?', 'Mes droits au travail', 'Je me sens seule
 const now = () => new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
 const welcome = () => ({
   from: 'bot',
-  text: 'Bonjour, je suis Cora, l’assistante de hercircle. Je peux vous aider à trouver une information, à remplir votre fiche ou à lancer le Relais. Je ne remplace pas un médecin et je ne pose pas de diagnostic.',
+  text: 'Bonjour, je suis Cora. Je suis un assistant automatique. Je ne remplace pas un professionnel de santé et je ne pose pas de diagnostic. Je peux vous aider à trouver une information, à remplir votre fiche ou à lancer le Relais.',
   actions: [],
   at: now(),
 });
@@ -104,7 +104,7 @@ export default function Chatbot() {
               <span className="chat__avatar" aria-hidden="true">C</span>
               <div>
                 <strong>Cora · assistante hercircle</strong>
-                <small>Réponses préparées · ne remplace pas un médecin</small>
+                <small>Assistant automatique · ne remplace pas un professionnel de santé</small>
               </div>
             </div>
             <div className="chat__tools">

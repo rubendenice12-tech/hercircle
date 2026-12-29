@@ -23,6 +23,7 @@ export default function Checkin() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [urgent, setUrgent] = useState(false);
+  const [consent, setConsent] = useState(state.healthConsent === true);
   const navigate = useNavigate();
   const autoTimer = useRef(null);
 
@@ -30,12 +31,12 @@ export default function Checkin() {
   const value = answers[q.key];
   const last = step === QUESTIONS.length - 1;
 
-  const submit = useCallback(async (all) => {
+  const submit = useCallback(async (all, save) => {
     setBusy(true);
     setError('');
     try {
       const res = await api.checkin(all);
-      update({ answers: all, checkin: { id: res.id, urgent: res.urgent, summary: res.summary, recommended: res.recommended } });
+      update({ healthConsent: save, answers: all, checkin: { id: res.id, urgent: res.urgent, summary: res.summary, recommended: res.recommended } });
       if (!res.urgent) navigate('/app/resume');
     } catch {
       setError('Vos réponses n’ont pas pu être enregistrées. Vérifiez votre connexion et réessayez.');
@@ -44,7 +45,7 @@ export default function Checkin() {
     }
   }, [navigate, update]);
 
-  const goNext = useCallback((all) => {
+  const goNext = useCallback((all, save = true) => {
     const v = all[q.key];
     if (!v) return;
     // Question 5 : aide urgente affichée tout de suite si nécessaire.
@@ -54,7 +55,7 @@ export default function Checkin() {
       setStep((s) => s + 1);
       return;
     }
-    submit(all);
+    submit(all, save);
   }, [q.key, last, submit]);
 
   function choose(v) {
@@ -77,7 +78,7 @@ export default function Checkin() {
       if (urgent || e.target.closest?.('input[type="text"], textarea, .chat')) return;
       const n = Number(e.key);
       if (n >= 1 && n <= q.options.length) choose(q.options[n - 1].value);
-      else if (e.key === 'Enter' && value && e.target.tagName !== 'BUTTON') goNext(answers);
+      else if (e.key === 'Enter' && value && (!last || consent) && e.target.tagName !== 'BUTTON') goNext(answers);
       else if (e.key === 'ArrowLeft' && step > 0) back();
     };
     window.addEventListener('keydown', onKey);
@@ -110,12 +111,27 @@ export default function Checkin() {
 
       {error && <p className="error" role="alert">{error}</p>}
 
+      {last && (
+        <div className="consent">
+          <p className="small">Vos réponses parlent de votre santé. Nous les utilisons seulement pour vous proposer une orientation et préparer votre fiche. Votre employeur et votre mutuelle ne les voient jamais. Vous pouvez les supprimer à tout moment.</p>
+          <label className="consent__check">
+            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+            <span>J’accepte que hercircle utilise mes réponses de santé pour m’orienter.</span>
+          </label>
+        </div>
+      )}
+
       <div className="row">
         {step > 0 && <button className="btn btn--ghost" onClick={back}>Retour</button>}
-        <button className="btn btn--primary grow" onClick={() => goNext(answers)} disabled={!value || busy}>
-          {last ? (busy ? 'Enregistrement…' : 'Voir mon résumé') : 'Continuer'}
+        <button className="btn btn--primary grow" onClick={() => goNext(answers, true)} disabled={!value || busy || (last && !consent)}>
+          {last ? (busy ? 'Enregistrement…' : 'Continuer') : 'Continuer'}
         </button>
       </div>
+      {last && (
+        <button className="link-btn center-block" onClick={() => goNext(answers, false)} disabled={!value || busy}>
+          Continuer sans enregistrer
+        </button>
+      )}
       <p className="muted small center">Aucun nom ni détail médical n’est demandé. Astuce : touches 1 à 4 pour répondre.</p>
 
       {urgent && (

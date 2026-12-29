@@ -17,7 +17,7 @@ function Toggle({ id, label, help, checked, onChange }) {
 }
 
 export default function Profile() {
-  const { state, setSetting, reset } = useStore();
+  const { state, update, setSetting, reset } = useStore();
   const toast = useToast();
   const [confirm, setConfirm] = useState(false);
   const [deleted, setDeleted] = useState(false);
@@ -95,6 +95,9 @@ export default function Profile() {
           <button className="btn btn--danger grow" onClick={() => setConfirm(true)}>Tout supprimer</button>
         </div>
         {deleted && <p className="success" role="status">✓ Toutes vos données ont été supprimées.</p>}
+        {state.healthConsent === true && (
+          <p className="small">Vous avez accepté que vos réponses de santé soient gardées pour vous orienter. <button className="link-btn" onClick={() => { update({ healthConsent: false }); toast('Accord retiré : vos réponses ne sont plus enregistrées'); }}>Retirer mon accord</button></p>
+        )}
         <p className="small" style={{ marginTop: 12 }}><Link to="/app/mentions-legales">Mentions légales et confidentialité</Link></p>
       </section>
 

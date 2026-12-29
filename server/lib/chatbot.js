@@ -166,8 +166,8 @@ const RULES = [
     category: 'salutation',
     match: (t) => /^(bonjour|bonsoir|salut|coucou|hello|hey)\b/.test(t),
     reply: () =>
-      'Bonjour, je suis Cora, l’assistante de hercircle. Je peux vous aider à trouver une information, à remplir votre fiche ' +
-      'ou à lancer le Relais. Je ne remplace pas un médecin.',
+      'Bonjour, je suis Cora. Je suis un assistant automatique. Je ne remplace pas un professionnel de santé. ' +
+      'Je peux vous aider à trouver une information, à remplir votre fiche ou à lancer le Relais.',
     actions: [
       { type: 'navigate', to: '/app/point', label: 'Faire le point' },
       { type: 'navigate', to: '/app/professionnels', label: 'Trouver un professionnel' },

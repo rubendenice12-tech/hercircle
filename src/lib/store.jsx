@@ -41,7 +41,9 @@ export function StoreProvider({ children }) {
   const idRef = useRef(0);
 
   useEffect(() => {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    // Sans accord (annexe 3.6), les réponses de santé restent en mémoire le temps de la visite, sans être enregistrées.
+    const { answers, checkin, ...rest } = state;
+    localStorage.setItem(KEY, JSON.stringify(state.healthConsent === false ? rest : state));
   }, [state]);
 
   // Mode discret : un titre d'onglet neutre, sans mot de santé.
