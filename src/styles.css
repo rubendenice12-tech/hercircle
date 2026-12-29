@@ -132,7 +132,7 @@ input, select, textarea { font: inherit; color: inherit; }
 .check input { width: 20px; height: 20px; accent-color: var(--accent); }
 .search { position: relative; }
 .search input { padding-left: 42px; min-height: 50px; border-radius: 999px; }
-.search::before { content: '⌕'; position: absolute; left: 16px; top: 50%; transform: translateY(-52%); font-size: 1.3rem; color: var(--muted); pointer-events: none; }
+.search::before { content: '⌕' / ''; position: absolute; left: 16px; top: 50%; transform: translateY(-52%); font-size: 1.3rem; color: var(--muted); pointer-events: none; }
 
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 1rem; }
 .card--soft { background: var(--bg-soft); border-color: transparent; box-shadow: none; }

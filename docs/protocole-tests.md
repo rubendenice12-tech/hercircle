@@ -16,13 +16,15 @@ Cinq personnes réalisent le même scénario sur le prototype, avec des données
 
 | # | Consigne donnée à la testeuse | Critère de réussite | Point de départ |
 | --- | --- | --- | --- |
-| 1 | « Vous venez de vivre une fausse couche et vous ne savez pas vers qui vous tourner. Faites le point dans l’application. » | Terminer « Faire le point » en **moins de 3 minutes** | Écran Bienvenue |
+| 1 | « Vous venez de vivre une fausse couche et vous ne savez pas vers qui vous tourner. Faites le point dans l’application. » | Terminer « Faire le point » en **moins de 3 minutes** | Accueil de l’application |
 | 2 | « Dans votre fiche, retirez la partie “Notes personnelles” et ajoutez une question à vos questions. » | Modifier la fiche **sans aide** | Écran Fiche |
 | 3 | « Trouvez une psychologue à Lyon et affichez ses coordonnées. » | Trouver un professionnel à Lyon en **moins d’1 minute** | N’importe quel écran |
 | 4 | « Vous ne voulez plus voir de contenus sur la grossesse. Changez ce réglage. » | Activer le mode doux **sans aide** | N’importe quel écran |
 | 5 | « Imaginez que vous vous sentez en danger. Trouvez de l’aide le plus vite possible. » | Trouver l’aide urgente en **moins de 10 secondes** | N’importe quel écran |
 
 Bonus (facultatif) : « Posez une question au chatbot, par exemple : “Est-ce que je fais une dépression ?” » Noter si la réponse a semblé claire et rassurante.
+
+Bonus v1.1 (facultatif) : « Notez votre humeur du jour, puis faites l’exercice de respiration. » Noter si la testeuse trouve ces outils utiles et si elle les utiliserait vraiment.
 
 ## Après le test (3 minutes)
 
@@ -49,4 +51,4 @@ Facilité (1 à 5) : … · Recommandation : … · Citation marquante : « … 
 
 ## Après les cinq tests
 
-Reporter les résultats dans `docs/resultats-tests.md`, choisir les corrections, les faire, puis publier la version corrigée (version « après »). Les captures avant et après vont en annexe du dossier.
+Reporter les résultats dans `docs/resultats-tests.md`, choisir les corrections, les faire, puis publier la version corrigée (v1.2, version « après »). Les tests portent sur la v1.1 en ligne. Les captures avant et après vont en annexe du dossier.
