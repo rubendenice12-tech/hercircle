@@ -19,7 +19,7 @@ add_action( 'after_setup_theme', function () {
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
-	wp_enqueue_style( 'hercircle-nunito', 'https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap', array(), null );
+	wp_enqueue_style( 'hercircle-fonts', 'https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Tenor+Sans&display=swap', array(), null );
 	wp_enqueue_style( 'hercircle', get_theme_file_uri( 'assets/hercircle.css' ), array(), HERCIRCLE_VERSION );
 	wp_enqueue_style( 'hercircle-wp', get_theme_file_uri( 'assets/wordpress.css' ), array( 'hercircle' ), HERCIRCLE_VERSION );
 	wp_enqueue_script( 'hercircle', get_theme_file_uri( 'assets/site.js' ), array(), HERCIRCLE_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );

@@ -14,6 +14,7 @@ import Appointments from './app/Appointments.jsx';
 import Resources from './app/Resources.jsx';
 import Profile from './app/Profile.jsx';
 import Legal from './app/Legal.jsx';
+import Pma from './app/Pma.jsx';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
@@ -30,6 +31,7 @@ createRoot(document.getElementById('root')).render(
             <Route path="rendez-vous" element={<Appointments />} />
             <Route path="ressources" element={<Resources />} />
             <Route path="profil" element={<Profile />} />
+            <Route path="pma" element={<Pma />} />
             <Route path="mentions-legales" element={<Legal />} />
           </Route>
           <Route path="/mentions-legales" element={<Navigate to="/app/mentions-legales" replace />} />

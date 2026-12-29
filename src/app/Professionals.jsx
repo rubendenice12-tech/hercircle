@@ -102,6 +102,7 @@ export default function Professionals() {
       <p className="eyebrow">Étape 3 · Professionnels</p>
       <h1>Trouver un professionnel</h1>
       <p className="lead">Professionnels vérifiés, avec leurs tarifs. Le classement dépend de vos critères : personne ne paie pour apparaître plus haut.</p>
+      <p><span className="free-note">✓ Prise de rendez-vous gratuite</span></p>
 
       <form className="filters" onSubmit={(e) => e.preventDefault()} aria-label="Filtres de recherche">
         <label className="search">

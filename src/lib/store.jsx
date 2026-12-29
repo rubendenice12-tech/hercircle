@@ -13,6 +13,7 @@ export const EMPTY = {
   readArticles: [],
   savedArticles: [],
   breathSessions: 0,
+  pmaPlan: null, // parcours PMA (abonnement simulé) : { since }
   settings: { name: '', gentle: false, discreet: false, theme: 'auto', largeText: false, reduceMotion: false },
 };
 
@@ -48,7 +49,7 @@ export function StoreProvider({ children }) {
 
   // Mode discret : un titre d'onglet neutre, sans mot de santé.
   useEffect(() => {
-    document.title = state.settings.discreet ? 'Mon espace' : 'hercircle · Trouvez vers qui vous tourner';
+    document.title = state.settings.discreet ? 'Mon espace' : 'hercircle · Santé mentale et accompagnement des femmes';
   }, [state.settings.discreet]);
 
   // Thème (clair, nuit, automatique), grand texte, animations réduites.

@@ -150,9 +150,9 @@ const RULES = [
     category: 'tarifs',
     match: (t) => has(t, ['prix', 'tarif', 'gratuit', 'payer', 'premium', 'abonnement', 'combien']),
     reply: () =>
-      'L’orientation est gratuite. Le Premium (7,99 € par mois ou 59,99 € par an) ajoute des parcours complets, ' +
-      'un suivi plus long et des groupes de parole. Dans ce prototype, le paiement est simulé.',
-    actions: [],
+      'Faire le point, trouver un professionnel et prendre rendez-vous sont gratuits, pour toutes. Seul le parcours PMA, ' +
+      'notre accompagnement spécialisé, est payant (7,99 € par mois ou 59,99 € par an). Dans ce prototype, le paiement est simulé.',
+    actions: [{ type: 'navigate', to: '/app/pma', label: 'Découvrir le parcours PMA' }],
   },
   {
     category: 'donnees',

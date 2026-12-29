@@ -52,7 +52,7 @@ export default function Welcome() {
         <div>
           <p className="eyebrow">{new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
           <h1>{greeting()}{name ? ` ${name}` : ''} 👋</h1>
-          <p className="muted">Ici, vous avancez à votre rythme. Rien n’est obligatoire.</p>
+          <p className="muted">Votre espace pour prendre soin de votre santé mentale, à votre rythme. Rien n’est obligatoire.</p>
         </div>
       </div>
 
@@ -82,6 +82,15 @@ export default function Welcome() {
               </li>
             ))}
           </ol>
+        </section>
+
+        <section className="card pma-card span-6" aria-labelledby="pma-title">
+          <span className="pma-tag">{state.pmaPlan ? 'Activé' : 'Notre spécialité'}</span>
+          <h2 id="pma-title" className="h3">Vous êtes en parcours de PMA ?</h2>
+          <p className="small" style={{ marginBottom: 0 }}>Un accompagnement étape par étape : calendrier, questions pour le centre, soutien entre deux tentatives, groupes de parole. La prise de rendez-vous reste gratuite pour toutes.</p>
+          <div className="row">
+            <Link className="btn btn--ghost" to="/app/pma">{state.pmaPlan ? 'Ouvrir mon parcours' : 'Découvrir le parcours PMA'} →</Link>
+          </div>
         </section>
 
         <section className="card span-4"><Mood /></section>
