@@ -96,3 +96,24 @@ function hercircle_install_home() {
 	}
 }
 add_action( 'after_switch_theme', 'hercircle_install_home' );
+
+/** Page « Mentions légales », créée à partir du contenu du thème. */
+function hercircle_install_legal() {
+	if ( get_page_by_path( 'mentions-legales' ) ) {
+		return;
+	}
+	wp_insert_post( array(
+		'post_type'    => 'page',
+		'post_status'  => 'publish',
+		'post_title'   => 'Mentions légales et confidentialité',
+		'post_name'    => 'mentions-legales',
+		'post_content' => file_get_contents( get_theme_file_path( 'content/mentions-legales.html' ) ),
+	) );
+}
+add_action( 'after_switch_theme', 'hercircle_install_legal' );
+
+/** Adresse de la page « Mentions légales ». */
+function hercircle_legal_url() {
+	$page = get_page_by_path( 'mentions-legales' );
+	return $page ? get_permalink( $page ) : home_url( '/mentions-legales/' );
+}

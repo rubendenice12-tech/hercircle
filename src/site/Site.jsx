@@ -464,6 +464,7 @@ export default function Site() {
                 <li><a href="#entreprises">Entreprises et mutuelles</a></li>
                 <li><a href="#professionnels">Professionnels</a></li>
                 <li><a href="https://github.com/rubendenice12-tech/hercircle">Code source</a></li>
+                <li><Link to="/app/mentions-legales">Mentions légales</Link></li>
               </ul>
             </div>
           </div>

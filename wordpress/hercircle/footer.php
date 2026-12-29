@@ -19,6 +19,7 @@
 						<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>#entreprises">Entreprises et mutuelles</a></li>
 						<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>#professionnels">Professionnels</a></li>
 						<li><a href="https://github.com/rubendenice12-tech/hercircle">Code source</a></li>
+						<li><a href="<?php echo esc_url( hercircle_legal_url() ); ?>">Mentions légales</a></li>
 					</ul>
 				</div>
 			</div>

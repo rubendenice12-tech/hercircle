@@ -1,6 +1,6 @@
 // Écran Profil : prénom, apparence, mode doux, mode discret, accessibilité, statistiques, export, suppression.
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { useStore, useToast } from '../lib/store.jsx';
 
@@ -95,6 +95,7 @@ export default function Profile() {
           <button className="btn btn--danger grow" onClick={() => setConfirm(true)}>Tout supprimer</button>
         </div>
         {deleted && <p className="success" role="status">✓ Toutes vos données ont été supprimées.</p>}
+        <p className="small" style={{ marginTop: 12 }}><Link to="/app/mentions-legales">Mentions légales et confidentialité</Link></p>
       </section>
 
       {confirm && (
