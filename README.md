@@ -1,0 +1,115 @@
+# hercircle · prototype
+
+**Un cercle de soutien, à chaque étape.**
+
+hercircle aide les femmes de 18 à 45 ans en parcours de PMA, après une fausse couche ou après un accouchement à savoir vers qui se tourner. Ce dépôt contient le prototype réalisé pour la SAE « Développement d’un projet digital » (BUT Techniques de Commercialisation, 3e année, 2026-2027).
+
+> Prototype étudiant. Toutes les données (professionnels, adresses, téléphones) sont **fictives**. hercircle n’est pas un service d’urgence : en cas de danger, appelez le 15 ou le 112, ou le 3114 en cas de détresse.
+
+## Ce qu’il contient
+
+| Livrable | Adresse | Contenu |
+| --- | --- | --- |
+| Site vitrine | `/` | Accueil, Comment ça marche, Ressources, Entreprises et mutuelles, Professionnels, Tarifs, Contact |
+| Application web | `/app` | Bienvenue, Faire le point, Résumé, Fiche, Professionnels, Suivi, Ressources, Profil |
+| Chatbot | bouton « Une question ? » dans l’application | Réponses scénarisées, la sécurité passe avant tout |
+| API | `/api/*` | Node.js et Express, données JSON fictives |
+
+Le bouton **« Besoin d’aide maintenant »** reste visible sur chaque écran de l’application.
+
+## Technique (partie 7.6 du dossier)
+
+| Élément | Prototype |
+| --- | --- |
+| Interface | React 18 et Vite |
+| API | Node.js et Express |
+| Données | Fichiers JSON fictifs (`server/data`) |
+| Chatbot | Réponses scénarisées (`server/lib/chatbot.js`) |
+| Paiement | Simulé |
+| Hébergement | Vercel (site et API sur la même adresse) |
+
+```
+api/index.js          point d’entrée Vercel de l’API
+server/app.js         routes de l’API
+server/lib/           sessions, limite d’essais, stockage, chatbot
+server/data/          questions, professionnels et articles fictifs
+src/site/             site vitrine
+src/app/              écrans de l’application
+src/components/       bouton d’aide et chatbot
+tests/api.test.js     tests automatiques de l’API
+docs/                 protocole et résultats des tests utilisatrices
+```
+
+## Points d’accès de l’API (partie 7.7)
+
+| Méthode et adresse | Rôle | Accès |
+| --- | --- | --- |
+| `POST /api/auth/login` | Ouvrir une session (`{"mode":"guest"}` ou e-mail et mot de passe) | Public, 10 essais par 15 minutes |
+| `POST /api/checkins` | Enregistrer « Mon point » | Utilisatrice |
+| `POST /api/summaries` | Créer la fiche | Utilisatrice |
+| `GET /api/professionals` | Chercher un professionnel (`city`, `profession`, `theme`, `reimbursed`) | Public |
+| `POST /api/referrals` | Enregistrer une orientation | Utilisatrice |
+| `POST /api/followups` | Répondre au suivi (`oui`, `non`, `plus-tard`) | Utilisatrice |
+| `POST /api/chat` | Échanger avec le chatbot | Utilisatrice |
+| `DELETE /api/me` | Supprimer le compte et les données | Utilisatrice |
+| `GET /api/resources` | Articles relus et datés (complément) | Public |
+| `GET /api/health` | Vérifier que l’API répond | Public |
+
+Exemple (données fictives) :
+
+```http
+POST /api/referrals
+Authorization: Bearer <jeton>
+Content-Type: application/json
+
+{ "checkinId": "demo-12", "profession": "psychologue", "city": "Lyon" }
+```
+
+```http
+201 Created
+
+{ "id": "ref-3f9a1c2b", "status": "pending", "followUpInDays": 7 }
+```
+
+| Code | Signification |
+| --- | --- |
+| 200 ou 201 | Demande réussie |
+| 204 | Suppression réussie |
+| 400 | Information manquante ou incorrecte |
+| 401 | Connexion nécessaire |
+| 403 | Accès refusé |
+| 429 | Trop de demandes |
+| 500 | Erreur du serveur |
+
+## Sécurité (partie 7.8)
+
+- Échanges chiffrés en HTTPS (Vercel).
+- Mots de passe hachés avec scrypt, jamais stockés en clair (`server/lib/auth.js`).
+- Sessions signées (HMAC SHA-256) qui expirent après 30 minutes ; essais de connexion limités.
+- Vérification de la session à chaque demande protégée.
+- Messages d’erreur sans information personnelle.
+- Aucune clé secrète dans le code : la clé de session vient de la variable `SESSION_SECRET`.
+- En-têtes de sécurité (CSP, `X-Frame-Options`, `nosniff`) dans `vercel.json`.
+
+Limites connues du prototype : les données de l’API sont gardées en mémoire et peuvent disparaître quand le serveur redémarre. La version commerciale prévoit une base chiffrée chez un hébergeur certifié HDS.
+
+## Lancer en local
+
+Il faut Node.js 20 ou plus récent.
+
+```bash
+npm install
+cp .env.example .env    # puis remplir SESSION_SECRET (facultatif en local)
+npm run dev             # site sur http://localhost:5173, API sur http://localhost:3001
+npm test                # tests automatiques de l’API
+```
+
+## Mettre en ligne
+
+1. Importer ce dépôt GitHub dans Vercel (« Add New… > Project »).
+2. Dans *Settings > Environment Variables*, ajouter `SESSION_SECRET` (au moins 32 caractères aléatoires).
+3. Déployer. Chaque envoi sur la branche `main` met le site à jour.
+
+## Équipe
+
+Joyan Amraoui, Ruben Cittadini, Cassandra Chauvet, Baptiste Costa, Candice Foix, Tristan Glaumot-Jean, Serena Macri, Justine Van Quackebeke.

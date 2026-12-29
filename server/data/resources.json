@@ -1,0 +1,93 @@
+[
+  {
+    "id": "res-01",
+    "title": "PMA : par où commencer ?",
+    "summary": "Les premières démarches, les professionnels à consulter et les questions à poser.",
+    "body": [
+      "Le premier interlocuteur est souvent votre médecin traitant, votre gynécologue ou votre sage-femme. Il peut prescrire les premiers examens et vous orienter vers un centre de PMA.",
+      "L’Assurance maladie prend en charge une partie du parcours, sous conditions. Votre caisse (ameli.fr) peut vous indiquer ce qui s’applique à votre situation.",
+      "Un parcours de PMA peut être long et éprouvant. Parler à un psychologue n’est pas un signe de faiblesse : beaucoup de centres en proposent un."
+    ],
+    "tags": ["pma"],
+    "pregnancyContent": false,
+    "reviewedBy": "Comité santé hercircle (relecture fictive pour le prototype)",
+    "reviewedAt": "2026-11-15",
+    "readingMinutes": 3
+  },
+  {
+    "id": "res-02",
+    "title": "Après une fausse couche : à qui en parler ?",
+    "summary": "Une fausse couche est fréquente, et la peine qui suit est légitime. Voici vers qui vous tourner.",
+    "body": [
+      "Une sage-femme, votre médecin ou votre gynécologue peuvent répondre à vos questions sur ce qui s’est passé et sur la suite.",
+      "Si la tristesse, l’angoisse ou la culpabilité durent, un psychologue peut vous accompagner. Certaines séances sont remboursées avec le dispositif Mon soutien psy.",
+      "Vous pouvez aussi demander un arrêt de travail à votre médecin. Renseignez-vous auprès de votre caisse sur les règles en vigueur."
+    ],
+    "tags": ["perte"],
+    "pregnancyContent": false,
+    "reviewedBy": "Comité santé hercircle (relecture fictive pour le prototype)",
+    "reviewedAt": "2026-11-20",
+    "readingMinutes": 3
+  },
+  {
+    "id": "res-03",
+    "title": "Les premières semaines après l’accouchement",
+    "summary": "Fatigue, émotions, corps qui change : ce qui est fréquent et quand demander de l’aide.",
+    "body": [
+      "Après la naissance de votre bébé, une sage-femme peut venir à domicile ou vous recevoir pour des visites de suivi.",
+      "Pleurer souvent dans les jours qui suivent l’accouchement est fréquent. Si la tristesse dure plus de deux semaines ou vous empêche de vous occuper de vous, parlez-en à un professionnel.",
+      "Un entretien postnatal est proposé après l’accouchement : c’est un bon moment pour poser vos questions."
+    ],
+    "tags": ["post-partum"],
+    "pregnancyContent": true,
+    "reviewedBy": "Comité santé hercircle (relecture fictive pour le prototype)",
+    "reviewedAt": "2026-12-01",
+    "readingMinutes": 4
+  },
+  {
+    "id": "res-04",
+    "title": "Préparer son rendez-vous en trois questions",
+    "summary": "Une méthode simple pour ne rien oublier face au professionnel.",
+    "body": [
+      "1. Qu’est-ce qui m’inquiète le plus en ce moment ?",
+      "2. Qu’est-ce que j’ai déjà essayé, et qu’est-ce qui a aidé ou non ?",
+      "3. Qu’est-ce que j’attends de ce rendez-vous : comprendre, être écoutée, avoir une solution ?",
+      "Notez vos réponses dans votre fiche hercircle et emportez-la. Vous pouvez supprimer ce que vous ne voulez pas montrer."
+    ],
+    "tags": ["pma", "perte", "post-partum"],
+    "pregnancyContent": false,
+    "reviewedBy": "Comité santé hercircle (relecture fictive pour le prototype)",
+    "reviewedAt": "2026-11-10",
+    "readingMinutes": 2
+  },
+  {
+    "id": "res-05",
+    "title": "Vos droits au travail",
+    "summary": "Absences, arrêt de travail, confidentialité : les bases à connaître.",
+    "body": [
+      "Vous n’êtes pas obligée d’expliquer votre situation de santé à votre employeur.",
+      "Selon votre situation (examens de PMA, fausse couche, retour de congé maternité), des absences ou des aménagements peuvent exister. Votre médecin, votre caisse d’Assurance maladie ou le service RH peuvent vous renseigner.",
+      "Si votre employeur propose hercircle, il ne voit ni vos réponses ni même si vous utilisez le service."
+    ],
+    "tags": ["droits", "pma", "perte", "post-partum"],
+    "pregnancyContent": false,
+    "reviewedBy": "Comité santé hercircle (relecture fictive pour le prototype)",
+    "reviewedAt": "2026-11-28",
+    "readingMinutes": 3
+  },
+  {
+    "id": "res-06",
+    "title": "Mon soutien psy : comment ça marche ?",
+    "summary": "Des séances chez un psychologue partenaire, remboursées par l’Assurance maladie.",
+    "body": [
+      "Le dispositif Mon soutien psy permet d’être remboursée de séances chez un psychologue partenaire de l’Assurance maladie.",
+      "La liste des psychologues partenaires et les conditions à jour sont sur ameli.fr.",
+      "Dans hercircle, les psychologues concernés portent la mention « Remboursé avec Mon soutien psy »."
+    ],
+    "tags": ["pma", "perte", "post-partum"],
+    "pregnancyContent": false,
+    "reviewedBy": "Comité santé hercircle (relecture fictive pour le prototype)",
+    "reviewedAt": "2026-12-05",
+    "readingMinutes": 2
+  }
+]
