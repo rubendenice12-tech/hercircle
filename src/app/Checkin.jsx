@@ -132,7 +132,7 @@ export default function Checkin() {
           Continuer sans enregistrer
         </button>
       )}
-      <p className="muted small center">Aucun nom ni détail médical n’est demandé. Astuce : touches 1 à 4 pour répondre.</p>
+      <p className="muted small center">Aucun nom ni détail médical n’est demandé. Astuce : touches 1 à {q.options.length} pour répondre.</p>
 
       {urgent && (
         <HelpPanel
