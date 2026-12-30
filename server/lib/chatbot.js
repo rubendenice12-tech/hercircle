@@ -74,6 +74,20 @@ const RULES = [
     ],
   },
   {
+    category: 'cycle',
+    match: (t) => has(t, ['regles', 'cycle', 'endometriose', 'ovulation', 'menstru', 'contraception', 'pilule', 'menopause', 'bouffee']),
+    reply: (t) =>
+      has(t, ['menopause', 'bouffee'])
+        ? 'La ménopause peut changer beaucoup de choses : sommeil, bouffées de chaleur, moral. Votre médecin, un gynécologue ou une sage-femme ' +
+          'peut faire le point avec vous. J’ai un article qui résume l’essentiel.'
+        : 'Vous pouvez suivre vos règles dans l’onglet « Mon cycle » : il estime la date des prochaines. Si vos règles sont très douloureuses ' +
+          'ou très irrégulières, une sage-femme ou un gynécologue peut vous aider. Je ne peux pas poser de diagnostic.',
+    actions: [
+      { type: 'navigate', to: '/app/cycle', label: 'Ouvrir Mon cycle' },
+      { type: 'navigate', to: '/app/professionnels?profession=gynecologue', label: 'Trouver un gynécologue' },
+    ],
+  },
+  {
     category: 'stress',
     match: (t) => has(t, ['stress', 'angoiss', 'anxi', 'panique', 'crise d', 'oppress', 'boule au ventre', 'pression']),
     reply: () =>
@@ -174,16 +188,17 @@ const RULES = [
     category: 'tarifs',
     match: (t) => has(t, ['prix', 'tarif', 'gratuit', 'payer', 'premium', 'abonnement', 'combien']),
     reply: () =>
-      'Faire le point, trouver un professionnel et prendre rendez-vous sont gratuits, pour toutes. Seul le parcours PMA, ' +
-      'notre accompagnement spécialisé, est payant (7,99 € par mois ou 59,99 € par an). Dans ce prototype, le paiement est simulé.',
-    actions: [{ type: 'navigate', to: '/app/pma', label: 'Découvrir le parcours PMA' }],
+      'L’essentiel est gratuit : faire le point, le suivi du cycle, le forum, l’annuaire et la prise de rendez-vous. ' +
+      'Le Premium (7,99 € par mois ou 59,99 € par an) ajoute un suivi poussé, une fiche détaillée et un compagnon IA. ' +
+      'Dans ce prototype, le paiement est simulé.',
+    actions: [{ type: 'navigate', to: '/app/premium', label: 'Découvrir le Premium' }],
   },
   {
     category: 'accompagnements',
-    match: (t) => has(t, ['vous proposez', 'proposez vous', 'que proposez', 'accompagnement', 'rubrique', 'fonctionnalite', 'que peux tu faire', 'tu peux faire quoi', 'exercice', 'journal', 'groupe de parole']),
+    match: (t) => has(t, ['vous proposez', 'proposez vous', 'que proposez', 'accompagnement', 'rubrique', 'fonctionnalite', 'que peux tu faire', 'tu peux faire quoi', 'exercice', 'journal', 'groupe de parole', 'forum']),
     reply: () =>
-      'Tout ce que propose hercircle est rangé dans la rubrique « Accompagnements » : aide immédiate, professionnels, groupes de parole, ' +
-      'exercices, suivi de l’humeur, journal, articles et parcours PMA. Touchez ce dont vous avez besoin, vous arrivez directement au bon endroit.',
+      'Tout ce que propose hercircle est rangé dans la rubrique « Accompagnements » : aide immédiate, professionnels, suivi du cycle, ' +
+      'forum, groupes de parole, exercices, humeur, journal et articles. Touchez ce dont vous avez besoin, vous arrivez directement au bon endroit.',
     actions: [{ type: 'navigate', to: '/app/accompagnements', label: 'Voir les accompagnements' }],
   },
   {

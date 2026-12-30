@@ -187,5 +187,41 @@
     "reviewedBy": "Comité santé hercircle (relecture fictive pour le prototype)",
     "reviewedAt": "2026-12-28",
     "readingMinutes": 3
+  },
+  {
+    "id": "res-11",
+    "title": "Règles douloureuses : quand consulter ?",
+    "summary": "Avoir un peu mal pendant ses règles est fréquent. Une douleur qui empêche de vivre ne doit pas être banalisée.",
+    "body": [
+      "Beaucoup de femmes ont mal au ventre pendant leurs règles. On parle de signal d’alerte quand la douleur vous empêche d’aller en cours ou au travail, résiste aux antidouleurs habituels, ou s’accompagne de douleurs pendant les rapports, en allant aux toilettes ou en dehors des règles.",
+      "Ces signes peuvent évoquer une endométriose, une maladie qui touche environ une femme sur dix. Le diagnostic prend souvent plusieurs années, en partie parce que la douleur est banalisée.",
+      "Avant le rendez-vous, notez la date de vos règles, les jours où vous avez mal, ce que la douleur vous empêche de faire et ce que vous avez déjà essayé. Le suivi du cycle de hercircle et la fiche de rendez-vous vous y aident.",
+      "Une sage-femme, un médecin généraliste ou un gynécologue peut vous examiner et vous orienter. Si la douleur est brutale et très intense, ou s’accompagne de fièvre, appelez le 15."
+    ],
+    "tags": [
+      "regles"
+    ],
+    "pregnancyContent": false,
+    "reviewedBy": "Comité santé hercircle (relecture fictive pour le prototype)",
+    "reviewedAt": "2026-12-30",
+    "readingMinutes": 3
+  },
+  {
+    "id": "res-12",
+    "title": "Ménopause : à qui en parler ?",
+    "summary": "Bouffées de chaleur, sommeil, moral : la ménopause change beaucoup de choses, et des solutions existent.",
+    "body": [
+      "La ménopause correspond à l’arrêt des règles, en général autour de 50 ans. Les années qui la précèdent, appelées périménopause, s’accompagnent souvent de cycles irréguliers.",
+      "Les signes les plus fréquents sont les bouffées de chaleur, les sueurs nocturnes, les troubles du sommeil, la sécheresse intime et des variations d’humeur. Toutes les femmes ne les vivent pas de la même façon.",
+      "Votre médecin généraliste, votre gynécologue ou une sage-femme peut faire le point avec vous et présenter les solutions possibles, avec ou sans traitement, selon votre santé.",
+      "Si le moral baisse ou si la fatigue pèse sur votre vie, parlez-en aussi : ces difficultés méritent d’être prises au sérieux."
+    ],
+    "tags": [
+      "menopause"
+    ],
+    "pregnancyContent": false,
+    "reviewedBy": "Comité santé hercircle (relecture fictive pour le prototype)",
+    "reviewedAt": "2026-12-30",
+    "readingMinutes": 3
   }
 ]

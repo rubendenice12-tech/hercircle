@@ -8,6 +8,7 @@ import Mood from '../components/Mood.jsx';
 import Breathe from '../components/Breathe.jsx';
 import { DEFAULT_SHORTCUTS, supportById, visibleSupports } from '../lib/supports.js';
 import { useOpenSupport } from './Supports.jsx';
+import { cycleStats } from './Cycle.jsx';
 
 function greeting() {
   const h = new Date().getHours();
@@ -37,6 +38,7 @@ export default function Welcome() {
   const [articles, setArticles] = useState([]);
   const step = nextStep(state);
   const open = useOpenSupport();
+  const cyc = cycleStats(state.cycle?.periods || []);
   const visible = visibleSupports(state.settings.gentle);
   const pinnedIds = state.pinnedSupports?.length ? state.pinnedSupports : DEFAULT_SHORTCUTS;
   const shortcuts = pinnedIds.map(supportById).filter((s) => s && visible.includes(s)).slice(0, 6);
@@ -58,7 +60,7 @@ export default function Welcome() {
         <div>
           <p className="eyebrow">{new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
           <h1>{greeting()}{name ? ` ${name}` : ''} 👋</h1>
-          <p className="muted">Votre espace pour prendre soin de votre santé mentale, à votre rythme. Rien n’est obligatoire.</p>
+          <p className="muted">Votre espace santé : cycle, moral, rendez-vous, à votre rythme. Rien n’est obligatoire.</p>
         </div>
       </div>
 
@@ -105,13 +107,21 @@ export default function Welcome() {
           </ol>
         </section>
 
-        <section className="card pma-card span-6" aria-labelledby="pma-title">
-          <span className="pma-tag">{state.pmaPlan ? 'Activé' : 'Notre spécialité'}</span>
-          <h2 id="pma-title" className="h3">Vous êtes en parcours de PMA ?</h2>
-          <p className="small" style={{ marginBottom: 0 }}>Un accompagnement étape par étape : calendrier, questions pour le centre, soutien entre deux tentatives, groupes de parole. La prise de rendez-vous reste gratuite pour toutes.</p>
-          <div className="row">
-            <Link className="btn btn--ghost" to="/app/pma">{state.pmaPlan ? 'Ouvrir mon parcours' : 'Découvrir le parcours PMA'} →</Link>
-          </div>
+        <section className="card span-3 cycle-card" aria-labelledby="cycle-title">
+          <h2 id="cycle-title" className="h3">Mon cycle</h2>
+          {cyc.last ? (
+            <p className="small" style={{ marginBottom: 0 }}><strong>Jour {cyc.day}</strong>. Prochaines règles estimées vers le {new Date(`${cyc.next}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}.</p>
+          ) : (
+            <p className="small" style={{ marginBottom: 0 }}>Notez le début de vos règles : hercircle estime les suivantes. Gratuit, et vos dates restent sur votre appareil.</p>
+          )}
+          <div className="row"><Link className="btn btn--ghost btn--sm" to="/app/cycle">{cyc.last ? 'Ouvrir mon cycle' : 'Commencer le suivi'} →</Link></div>
+        </section>
+
+        <section className="card pma-card span-3" aria-labelledby="prem-title">
+          <span className="pma-tag">{state.premium ? 'Activé' : 'Premium'}</span>
+          <h2 id="prem-title" className="h3">{state.premium ? 'Votre Premium' : 'Aller plus loin'}</h2>
+          <p className="small" style={{ marginBottom: 0 }}>Symptômes et bilans, fiche détaillée, compagnon IA 24 h/24. L’essentiel reste gratuit pour toutes.</p>
+          <div className="row"><Link className="btn btn--ghost btn--sm" to="/app/premium">{state.premium ? 'Mon abonnement' : 'Découvrir le Premium'} →</Link></div>
         </section>
 
         <section className="card span-4"><Mood /></section>

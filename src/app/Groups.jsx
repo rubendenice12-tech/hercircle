@@ -1,6 +1,5 @@
 // Onglet « Groupes de parole » : petits groupes en visio, animés par une professionnelle.
 // Prototype : les groupes, les dates et les animatrices sont fictifs ; l'inscription est simulée.
-import { Link } from 'react-router-dom';
 import { useStore, useToast } from '../lib/store.jsx';
 
 const GROUPS = [
@@ -9,7 +8,9 @@ const GROUPS = [
   { id: 'seule', emoji: '🫶', title: 'Se sentir moins seule', when: 'Samedi, 10 h – 11 h', host: 'animé par une psychologue', places: 10, text: 'Pour celles qui ont l’impression que personne ne comprend.' },
   { id: 'perte', emoji: '🕊️', title: 'Après une perte de grossesse', when: 'Lundi, 20 h – 21 h', host: 'animé par une sage-femme', places: 6, text: 'Un espace doux pour parler de votre peine, à votre rythme.' },
   { id: 'post-partum', emoji: '👶', title: 'Les mois après l’accouchement', when: 'Mercredi, 14 h – 15 h', host: 'animé par une sage-femme', places: 8, text: 'Fatigue, émotions, couple : ce dont on parle peu.', sensitive: true },
-  { id: 'pma', emoji: '🌱', title: 'Parcours PMA', when: 'Mardi et vendredi, 20 h – 21 h', host: 'animé par une psychologue formée à la PMA', places: 8, text: 'Entre deux rendez-vous, l’attente, les résultats : avec celles qui vivent la même chose.', pma: true },
+  { id: 'pma', emoji: '🌱', title: 'Désir d’enfant et PMA', when: 'Mardi, 20 h – 21 h', host: 'animé par une psychologue formée à la PMA', places: 8, text: 'Entre deux rendez-vous, l’attente, les résultats : avec celles qui vivent la même chose.', sensitive: true },
+  { id: 'endo', emoji: '🌸', title: 'Endométriose et douleurs', when: 'Jeudi, 19 h – 20 h', host: 'animé par une sage-femme', places: 8, text: 'Vivre avec la douleur, en parler au travail, se faire entendre.' },
+  { id: 'menopause', emoji: '🍂', title: 'Ménopause', when: 'Vendredi, 12 h 30 – 13 h 30', host: 'animé par une médecin', places: 10, text: 'Bouffées de chaleur, sommeil, moral : ce qui change et ce qui aide.' },
 ];
 
 export default function Groups() {
@@ -28,12 +29,11 @@ export default function Groups() {
     <div className="screen">
       <p className="eyebrow">Groupes de parole</p>
       <h1>Parler avec d’autres femmes</h1>
-      <p className="lead">Des groupes de 6 à 10 personnes, en visio, animés par une professionnelle. Caméra facultative, prénom au choix. Gratuits, sauf le groupe PMA, compris dans le parcours PMA.</p>
+      <p className="lead">Des groupes de 6 à 10 personnes, en visio, animés par une professionnelle. Caméra facultative, prénom au choix. Gratuits, pour toutes.</p>
 
       <ul className="group-list">
         {list.map((g) => {
           const joined = mine.includes(g.id);
-          const locked = g.pma && !state.pmaPlan;
           return (
             <li key={g.id} className={`card group${joined ? ' group--on' : ''}`}>
               <div className="group__head">
@@ -45,9 +45,7 @@ export default function Groups() {
               </div>
               <p>{g.text}</p>
               <div className="row" style={{ marginBottom: 0 }}>
-                {locked ? (
-                  <Link className="btn btn--ghost btn--sm" to="/app/pma">Inclus dans le parcours PMA →</Link>
-                ) : (
+                {(
                   <button className={`btn btn--sm ${joined ? 'btn--soft' : 'btn--primary'}`} aria-pressed={joined} onClick={() => toggle(g)}>
                     {joined ? '✓ Inscrite, annuler' : 'Réserver ma place'}
                   </button>

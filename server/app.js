@@ -67,8 +67,11 @@ const labelOf = (key, value) =>
 // ---------- Orientation ----------
 export function recommend(answers) {
   const { reason, need } = answers;
-  if (need === 'parler') return ['psychologue', reason === 'autre' ? 'medecin-generaliste' : 'sage-femme'];
+  if (need === 'parler') return ['psychologue', ['autre', 'moral', 'menopause'].includes(reason) ? 'medecin-generaliste' : 'sage-femme'];
   if (need === 'droits') return ['medecin-generaliste'];
+  if (reason === 'regles') return ['gynecologue', 'sage-femme'];
+  if (reason === 'moral') return ['psychologue', 'medecin-generaliste'];
+  if (reason === 'menopause') return ['medecin-generaliste', 'gynecologue'];
   if (reason === 'pma') return ['gynecologue', 'sage-femme'];
   if (reason === 'perte') return ['sage-femme', 'gynecologue'];
   if (reason === 'post-partum') return ['sage-femme', 'medecin-generaliste'];
@@ -77,9 +80,12 @@ export function recommend(answers) {
 
 export function summarize(answers) {
   const situation = {
-    pma: 'Vous êtes en parcours de PMA',
+    regles: 'Vous vous posez des questions sur vos règles, des douleurs ou votre contraception',
+    moral: 'Vous traversez une période de stress, de fatigue ou de moral en baisse',
+    menopause: 'Vous vous posez des questions sur la ménopause',
+    pma: 'Vous avez un désir d’enfant ou vous êtes en parcours de PMA',
     perte: 'Vous avez vécu une fausse couche ou une perte',
-    'post-partum': 'Vous traversez l’après-accouchement',
+    'post-partum': 'Vous vivez une grossesse ou l’après-accouchement',
     autre: 'Vous traversez une période difficile',
   }[answers.reason];
   const since = labelOf('since', answers.since).toLowerCase();

@@ -14,7 +14,9 @@ import Appointments from './app/Appointments.jsx';
 import Resources from './app/Resources.jsx';
 import Profile from './app/Profile.jsx';
 import Legal from './app/Legal.jsx';
-import Pma from './app/Pma.jsx';
+import Premium from './app/Premium.jsx';
+import Cycle from './app/Cycle.jsx';
+import Forum from './app/Forum.jsx';
 import Supports from './app/Supports.jsx';
 import Exercises from './app/Exercises.jsx';
 import Journal from './app/Journal.jsx';
@@ -37,7 +39,10 @@ createRoot(document.getElementById('root')).render(
             <Route path="rendez-vous" element={<Appointments />} />
             <Route path="ressources" element={<Resources />} />
             <Route path="profil" element={<Profile />} />
-            <Route path="pma" element={<Pma />} />
+            <Route path="premium" element={<Premium />} />
+            <Route path="pma" element={<Navigate to="/app/premium" replace />} />
+            <Route path="cycle" element={<Cycle />} />
+            <Route path="forum" element={<Forum />} />
             <Route path="accompagnements" element={<Supports />} />
             <Route path="exercices" element={<Exercises />} />
             <Route path="journal" element={<Journal />} />

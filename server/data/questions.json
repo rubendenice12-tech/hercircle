@@ -3,48 +3,114 @@
     "key": "reason",
     "label": "Qu’est-ce qui vous amène aujourd’hui ?",
     "options": [
-      { "value": "pma", "label": "Un parcours de PMA" },
-      { "value": "perte", "label": "Une fausse couche ou une perte" },
-      { "value": "post-partum", "label": "L’après-accouchement" },
-      { "value": "autre", "label": "Autre chose" }
+      {
+        "value": "regles",
+        "label": "Mes règles, des douleurs ou ma contraception"
+      },
+      {
+        "value": "moral",
+        "label": "Le stress, le moral ou la fatigue"
+      },
+      {
+        "value": "pma",
+        "label": "Un désir d’enfant ou un parcours de PMA"
+      },
+      {
+        "value": "post-partum",
+        "label": "La grossesse ou l’après-accouchement"
+      },
+      {
+        "value": "perte",
+        "label": "Une fausse couche ou une perte"
+      },
+      {
+        "value": "menopause",
+        "label": "La ménopause"
+      },
+      {
+        "value": "autre",
+        "label": "Autre chose"
+      }
     ]
   },
   {
     "key": "since",
     "label": "Depuis quand y pensez-vous ?",
     "options": [
-      { "value": "jours", "label": "Quelques jours" },
-      { "value": "semaines", "label": "Quelques semaines" },
-      { "value": "mois", "label": "Plusieurs mois" },
-      { "value": "longtemps", "label": "Plus d’un an" }
+      {
+        "value": "jours",
+        "label": "Quelques jours"
+      },
+      {
+        "value": "semaines",
+        "label": "Quelques semaines"
+      },
+      {
+        "value": "mois",
+        "label": "Plusieurs mois"
+      },
+      {
+        "value": "longtemps",
+        "label": "Plus d’un an"
+      }
     ]
   },
   {
     "key": "need",
     "label": "De quoi avez-vous le plus besoin ?",
     "options": [
-      { "value": "comprendre", "label": "Comprendre ce qui m’arrive" },
-      { "value": "parler", "label": "Parler à quelqu’un" },
-      { "value": "rendez-vous", "label": "Trouver un rendez-vous" },
-      { "value": "droits", "label": "Connaître mes droits" }
+      {
+        "value": "comprendre",
+        "label": "Comprendre ce qui m’arrive"
+      },
+      {
+        "value": "parler",
+        "label": "Parler à quelqu’un"
+      },
+      {
+        "value": "rendez-vous",
+        "label": "Trouver un rendez-vous"
+      },
+      {
+        "value": "droits",
+        "label": "Connaître mes droits"
+      }
     ]
   },
   {
     "key": "hasPro",
     "label": "Avez-vous déjà un professionnel que vous appréciez ?",
     "options": [
-      { "value": "oui", "label": "Oui" },
-      { "value": "non", "label": "Non" },
-      { "value": "pas-sur", "label": "Je ne suis pas sûre" }
+      {
+        "value": "oui",
+        "label": "Oui"
+      },
+      {
+        "value": "non",
+        "label": "Non"
+      },
+      {
+        "value": "pas-sur",
+        "label": "Je ne suis pas sûre"
+      }
     ]
   },
   {
     "key": "safe",
     "label": "Vous sentez-vous en sécurité en ce moment ?",
     "options": [
-      { "value": "oui", "label": "Oui" },
-      { "value": "non", "label": "Non" },
-      { "value": "prefere-pas", "label": "Je préfère ne pas répondre" }
+      {
+        "value": "oui",
+        "label": "Oui"
+      },
+      {
+        "value": "non",
+        "label": "Non"
+      },
+      {
+        "value": "prefere-pas",
+        "label": "Je préfère ne pas répondre"
+      }
     ]
   }
 ]

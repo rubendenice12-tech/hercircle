@@ -721,6 +721,55 @@ a.chip { text-decoration: none; display: inline-flex; align-items: center; gap: 
   .sup-mine { padding: 14px; }
 }
 
+/* Mon cycle, forum, Premium */
+.cycle-day { font-family: var(--font-title); font-size: 1.4rem; color: var(--heading); margin: 4px 0; }
+.cycle-day strong { font-weight: 400; }
+.cycle-form { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; margin-top: 10px; }
+.cycle-form label { flex: 1 1 160px; display: grid; gap: 4px; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 8px; }
+.cal__h { text-align: center; font-size: 0.72rem; font-weight: 600; color: var(--muted); }
+.cal__d { aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; font-size: 0.85rem; color: var(--ink); }
+.cal__d--period { background: var(--rose); color: #fff; }
+.cal__d--predicted { background: transparent; border: 2px dashed var(--rose); }
+.cal__d--fertile { background: color-mix(in srgb, var(--prune-clair) 20%, var(--surface)); }
+.cal__d--today { outline: 2px solid var(--accent); outline-offset: 1px; font-weight: 700; }
+.cal-legend { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.8rem; color: var(--muted); }
+.cal-legend li { display: flex; align-items: center; gap: 6px; }
+.cal-legend .cal__d { width: 14px; height: 14px; aspect-ratio: auto; }
+.locked { background: linear-gradient(135deg, var(--accent-soft), var(--surface)); }
+.bilan { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
+.bilan li { display: grid; grid-template-columns: 130px 1fr auto; gap: 10px; align-items: center; font-weight: 500; }
+.bilan__bar { height: 10px; border-radius: 99px; background: linear-gradient(90deg, var(--rose), var(--prune)); }
+.cycle-hist { list-style: none; padding: 0; margin: 0; }
+.cycle-hist li { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.cycle-hist li span:first-child { font-weight: 600; }
+
+.topic-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
+.topic { width: 100%; text-align: left; display: grid; gap: 4px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); color: var(--ink); transition: transform 0.15s, border-color 0.15s; }
+.topic:hover { transform: translateY(-2px); border-color: var(--rose-poudre); }
+.topic strong { color: var(--heading); font-weight: 600; }
+.topic small { color: var(--muted); }
+.topic__room { justify-self: start; font-size: 0.72rem; font-weight: 600; background: var(--accent-soft); color: var(--heading); padding: 2px 10px; border-radius: 999px; }
+.post p { margin: 0 0 8px; }
+.post--mod { border-left: 4px solid var(--prune-clair); }
+.replies { list-style: none; padding: 0; margin: 0; }
+
+.cmp { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.cmp th, .cmp td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cmp thead th { color: var(--heading); font-weight: 600; }
+.cmp tbody th { font-weight: 500; }
+.cmp td strong { color: var(--heading); font-weight: 600; }
+.plan-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.plan-opt { display: grid; gap: 2px; text-align: left; padding: 14px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); }
+.plan-opt strong { font-family: var(--font-title); font-weight: 400; font-size: 1.5rem; color: var(--heading); }
+.plan-opt.on { border-color: var(--accent); box-shadow: var(--shadow); }
+@media (max-width: 760px) {
+  .cmp { font-size: 0.82rem; }
+  .cmp th, .cmp td { padding: 8px 4px; }
+  .plan-pick { grid-template-columns: minmax(0, 1fr); }
+  .bilan li { grid-template-columns: 100px 1fr auto; }
+}
+
 /* Impression de la fiche */
 @media print {
   .app__top, .app__nav, .chat-fab, .chat, .no-print, .skip, .toasts { display: none !important; }

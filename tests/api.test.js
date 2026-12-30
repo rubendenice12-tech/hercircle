@@ -138,4 +138,6 @@ test('chatbot : les suggestions de la v1.1 ont une réponse dédiée', () => {
   assert.equal(answer('Je suis très stressée au travail').category, 'stress');
   assert.equal(answer('Je dors mal depuis des semaines').category, 'sommeil');
   assert.equal(answer('Qu’est-ce que vous proposez ?').category, 'accompagnements');
+  assert.equal(answer('J’ai des règles très douloureuses').category, 'cycle');
+  assert.equal(answer('Combien coûte le Premium ?').category, 'tarifs');
 });

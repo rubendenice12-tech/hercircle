@@ -3,7 +3,7 @@
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="hercircle accompagne la santé mentale de toutes les femmes : faire le point, trouver un professionnel et prendre rendez-vous gratuitement. Spécialité : le parcours PMA.">
+	<meta name="description" content="hercircle, l’application santé tout-en-un des femmes : suivre son cycle, être accompagnée et trouver le bon professionnel, des premières règles à la ménopause.">
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
@@ -18,7 +18,7 @@
 				$home = is_front_page() ? '' : home_url( '/' );
 				foreach ( array(
 					'comment'        => 'Comment ça marche',
-					'pma'            => 'Parcours PMA',
+					'application'    => 'L’application',
 					'ressources'     => 'Ressources',
 					'entreprises'    => 'Entreprises',
 					'professionnels' => 'Professionnels',

@@ -5,7 +5,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { useStore, useToast } from '../lib/store.jsx';
 
-const TAGS = { stress: 'Stress et anxiété', sommeil: 'Sommeil', moral: 'Moral', travail: 'Travail et charge mentale', pma: 'PMA', perte: 'Après une perte', 'post-partum': 'Après l’accouchement', droits: 'Droits' };
+const TAGS = { regles: 'Règles et douleurs', menopause: 'Ménopause', stress: 'Stress et anxiété', sommeil: 'Sommeil', moral: 'Moral', travail: 'Travail et charge mentale', pma: 'PMA', perte: 'Après une perte', 'post-partum': 'Après l’accouchement', droits: 'Droits' };
 
 function ReadingBar() {
   const [w, setW] = useState(0);

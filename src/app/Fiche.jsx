@@ -12,6 +12,9 @@ const DEFAULT_QUESTIONS = [
 ].join('\n');
 
 const SUGGESTIONS = {
+  regles: ['Mes douleurs sont-elles normales ?', 'Faut-il faire des examens ?', 'Quelle contraception me conviendrait ?'],
+  moral: ['Est-ce que je devrais voir un psychologue ?', 'Comment mieux dormir ?', 'Puis-je être arrêtée si je suis épuisée ?'],
+  menopause: ['Ces symptômes viennent-ils de la ménopause ?', 'Quels traitements existent ?', 'Quels examens faire à mon âge ?'],
   pma: ['Quelles sont les prochaines étapes de mon parcours ?', 'Qu’est-ce qui est remboursé ?', 'Puis-je être accompagnée par un psychologue ?'],
   perte: ['Est-ce que c’est normal de me sentir comme ça ?', 'Ai-je droit à un arrêt de travail ?', 'Quand pourrai-je en reparler avec vous ?'],
   'post-partum': ['Est-ce que ma fatigue est normale ?', 'Comment savoir si c’est une dépression post-partum ?', 'Qui peut m’aider à la maison ?'],

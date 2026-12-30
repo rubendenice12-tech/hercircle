@@ -13,7 +13,10 @@ export const EMPTY = {
   readArticles: [],
   savedArticles: [],
   breathSessions: 0,
-  pmaPlan: null, // parcours PMA (abonnement simulé) : { since }
+  premium: null, // abonnement Premium simulé : { since, plan: 'mois' | 'an' }
+  cycle: { periods: [], symptoms: {} }, // débuts de règles (AAAA-MM-JJ) et symptômes notés par jour
+  forumPosts: [], // messages écrits sur ce prototype (restent sur l'appareil)
+  forumLikes: [],
   pinnedSupports: [], // accompagnements épinglés (raccourcis)
   recentSupports: [], // accompagnements ouverts récemment
   exercisesDone: {}, // { idExercice: nombre de fois }
@@ -28,7 +31,8 @@ function load() {
     const raw = localStorage.getItem(KEY);
     if (!raw) return EMPTY;
     const saved = JSON.parse(raw);
-    return { ...EMPTY, ...saved, settings: { ...EMPTY.settings, ...saved.settings } };
+    const { pmaPlan, ...rest } = saved; // ancienne version : le parcours PMA payant devient le Premium
+    return { ...EMPTY, ...rest, premium: rest.premium ?? pmaPlan ?? null, cycle: { ...EMPTY.cycle, ...rest.cycle }, settings: { ...EMPTY.settings, ...saved.settings } };
   } catch {
     return EMPTY;
   }
@@ -55,7 +59,7 @@ export function StoreProvider({ children }) {
 
   // Mode discret : un titre d'onglet neutre, sans mot de santé.
   useEffect(() => {
-    document.title = state.settings.discreet ? 'Mon espace' : 'hercircle · Santé mentale et accompagnement des femmes';
+    document.title = state.settings.discreet ? 'Mon espace' : 'hercircle · L’application santé tout-en-un des femmes';
   }, [state.settings.discreet]);
 
   // Thème (clair, nuit, automatique), grand texte, animations réduites.

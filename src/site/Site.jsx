@@ -1,7 +1,7 @@
-// Site vitrine (partie 7.3 et annexe J) : Accueil, Comment ça marche, Parcours PMA, Ressources,
+// Site vitrine (partie 7.3 et annexe J) : Accueil, Comment ça marche, L'application, Ressources,
 // Entreprises et mutuelles, Professionnels, Tarifs, Contact.
-// Positionnement : santé mentale et accompagnement de toutes les femmes (gratuit),
-// avec une spécialité payante qui nous distingue, le parcours PMA.
+// Positionnement (partie 6.7) : l'application santé tout-en-un des femmes, qui suit leur cycle, les accompagne
+// et les mène jusqu'au bon professionnel. L'essentiel est gratuit, le Premium va plus loin.
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useReveal } from '../lib/store.jsx';
@@ -9,7 +9,7 @@ import { QuickExitButton, ThemeButton } from '../components/ui.jsx';
 
 const NAV = [
   ['comment', 'Comment ça marche'],
-  ['pma', 'Parcours PMA'],
+  ['application', 'L’application'],
   ['ressources', 'Ressources'],
   ['entreprises', 'Entreprises'],
   ['professionnels', 'Professionnels'],
@@ -24,9 +24,9 @@ const HERO_MESSAGES = [
 ];
 
 const STATS = [
-  { value: 50, prefix: '+', suffix: ' %', label: 'de risque de dépression chez les femmes par rapport aux hommes.' },
-  { value: 6, prefix: '1 sur ', label: 'jeune mère connaît une dépression post-partum.' },
-  { value: 8, prefix: '1 couple sur ', label: 'consulte pour des difficultés à avoir un enfant.' },
+  { value: 10, prefix: '1 sur ', label: 'Environ une femme sur dix a une endométriose.' },
+  { value: 6, prefix: '1 sur ', label: 'Une femme sur six a des symptômes de dépression deux mois après son accouchement.' },
+  { value: 17, suffix: ',2 millions', label: 'de femmes de plus de 45 ans sont concernées par la ménopause.' },
 ];
 
 const STEPS = [
@@ -38,14 +38,14 @@ const STEPS = [
 
 const QUOTES = [
   ['J’étais épuisée et anxieuse depuis des mois. En dix minutes, j’avais un nom de psychologue et un rendez-vous.', 'Camille, 27 ans · stress et anxiété'],
-  ['Entre deux tentatives de FIV, je me sentais seule. Le parcours PMA m’a aidée à tenir et à préparer chaque rendez-vous.', 'Léa, 34 ans · parcours de PMA'],
+  ['J’avais mal à chaque cycle sans oser en parler. Le suivi de mes règles et la fiche m’ont aidée à être prise au sérieux.', 'Claire, 34 ans · règles douloureuses'],
   ['La fiche m’a évité de tout oublier devant la sage-femme. J’ai enfin posé mes questions.', 'Sarah, 29 ans · après l’accouchement'],
   ['Le mode doux a tout changé : plus de photos de bébés après ma fausse couche.', 'Inès, 31 ans · après une perte'],
 ];
 
 const FAQ = [
-  ['Est-ce gratuit ?', 'Oui : faire le point, trouver un professionnel et prendre rendez-vous sont gratuits, pour toutes. Seul le parcours PMA, notre accompagnement spécialisé, est payant (7,99 € par mois, ou 59,99 € par an).'],
-  ['Faut-il être en parcours de PMA ?', 'Non. hercircle s’adresse à toutes les femmes : stress, anxiété, fatigue, deuil, vie de famille, grossesse ou après l’accouchement. La PMA est notre spécialité, pas une condition.'],
+  ['Est-ce gratuit ?', 'L’essentiel, oui : faire le point, le suivi du cycle, le forum, l’annuaire et la prise de rendez-vous sont gratuits. Le Premium (7,99 € par mois, ou 59,99 € par an) ajoute un suivi poussé, une fiche détaillée et un compagnon IA.'],
+  ['À qui s’adresse hercircle ?', 'À toutes les femmes, des premières années de cycle à la ménopause : règles, douleurs, contraception, moral, désir d’enfant, grossesse, après une perte. Le service est accessible dès 16 ans ; le Premium est réservé aux personnes majeures.'],
   ['Dois-je créer un compte ?', 'Non. Vous pouvez faire le point sans compte. Vos réponses restent sur votre appareil.'],
   ['Le chatbot peut-il me dire ce que j’ai ?', 'Non. Il donne des informations générales et vous aide à trouver un professionnel. Il ne pose jamais de diagnostic.'],
   ['Mon employeur peut-il voir mes réponses ?', 'Non. Il ne sait pas non plus si vous utilisez le service.'],
@@ -55,10 +55,10 @@ const FAQ = [
 ];
 
 const PLANS = (yearly) => [
-  { name: 'Gratuit', price: '0 €', for: 'Pour toutes les femmes', items: ['Faire le point', 'Prise de rendez-vous', 'Annuaire de professionnels vérifiés', 'Fiche de rendez-vous', 'Suivi de l’humeur et ressources'], cta: 'Commencer', to: '/app' },
-  { name: 'Parcours PMA', price: yearly ? '4,99 € / mois' : '7,99 € / mois', sub: yearly ? 'soit 59,99 € par an' : 'sans engagement', for: 'Notre spécialité', items: ['Calendrier des étapes de la PMA', 'Préparation des rendez-vous au centre', 'Soutien entre deux tentatives', 'Professionnels formés à la PMA', 'Groupes de parole PMA modérés'], cta: 'Découvrir le parcours', to: '/app/pma', featured: true },
+  { name: 'Gratuit', price: '0 €', for: 'Pour toutes les femmes', items: ['Faire le point et aide d’urgence', 'Suivi du cycle et des règles', 'Forum modéré et newsletter', 'Annuaire vérifié et rendez-vous', 'Fiche de rendez-vous simple'], cta: 'Commencer', to: '/app' },
+  { name: 'Premium', price: yearly ? '5 € / mois' : '7,99 € / mois', sub: yearly ? 'soit 59,99 € par an' : 'sans engagement', for: 'Toute votre santé, plus loin', items: ['Suivi poussé : symptômes, humeur, bilans', 'Fiche détaillée, avec historique', 'Suivi dans la durée après le rendez-vous', 'Compagnon IA 24 h/24', 'Psy en ligne et Gynéco express, dès l’année 2'], cta: 'Découvrir le Premium', to: '/app/premium', featured: true },
   { name: 'Professionnels', price: '39 € / mois', sub: 'sans commission', for: 'Sages-femmes, psychologues…', items: ['Fiche vérifiée', 'Disponibilités', 'Patientes mieux préparées'], cta: 'Nous écrire', href: '#contact' },
-  { name: 'Entreprises', price: 'Dès 3 000 €', sub: 'offre pilote', for: 'Employeurs et mutuelles', items: ['Accès offert aux salariées', 'Bilan anonyme', 'Guide RH'], cta: 'Recevoir le dossier', href: '#contact' },
+  { name: 'Entreprises', price: 'Dès 3 000 €', sub: 'offre pilote', for: 'Employeurs et mutuelles', items: ['Accès Premium offert aux salariées', 'Bilan anonyme', 'Guide RH'], cta: 'Recevoir le dossier', href: '#contact' },
 ];
 
 // Compteur qui s'anime quand il apparaît à l'écran.
@@ -265,18 +265,18 @@ export default function Site() {
         <section id="accueil" className="hero">
           <div className="wrap hero__grid">
             <div className="hero__copy">
-              <p className="eyebrow">Santé mentale des femmes · Accompagnement</p>
-              <h1>Prendre soin de vous, <em>sans rester seule.</em></h1>
-              <p className="lead">Stress, anxiété, fatigue, deuil, grossesse ou après l’accouchement : hercircle vous aide à faire le point, à trouver le bon professionnel et à prendre rendez-vous, gratuitement.</p>
+              <p className="eyebrow">L’application santé tout-en-un des femmes</p>
+              <h1>Un cercle de soutien, <em>à chaque étape.</em></h1>
+              <p className="lead">Suivre votre cycle, prendre soin de votre moral, trouver le bon professionnel et prendre rendez-vous : hercircle vous accompagne, des premières règles à la ménopause.</p>
               <div className="row">
                 <Link className="btn btn--primary btn--lg" to="/app/point">Faire le point gratuitement</Link>
-                <a className="btn btn--ghost btn--lg" href="#pma">Notre parcours PMA</a>
+                <a className="btn btn--ghost btn--lg" href="#application">Découvrir l’application</a>
               </div>
               <div className="trust-row"><span>Rendez-vous gratuits</span><span>Sans compte</span><span>Réponses gardées sur votre appareil</span></div>
             </div>
             <div className="orbit" aria-hidden="true">
               <div className="orbit__ring">
-                <span className="orbit__dot orbit__dot--1">🌱</span>
+                <span className="orbit__dot orbit__dot--1">🩸</span>
                 <span className="orbit__dot orbit__dot--2">💬</span>
                 <span className="orbit__dot orbit__dot--3">🤝</span>
                 <span className="orbit__dot orbit__dot--4">📝</span>
@@ -304,7 +304,7 @@ export default function Site() {
                 </div>
               ))}
             </div>
-            <p className="source">Ordres de grandeur arrondis : Organisation mondiale de la santé (2023), Santé publique France (Enquête nationale périnatale 2021), Inserm.</p>
+            <p className="source">Sources : Santé.fr (endométriose), Santé publique France (16,7 % des femmes ayant accouché en 2021, Enquête nationale périnatale), ministère de la Santé (ménopause).</p>
           </div>
         </section>
 
@@ -312,32 +312,32 @@ export default function Site() {
           <div className="wrap"><Demo /></div>
         </section>
 
-        <section id="pma" className="section" aria-labelledby="pma-title">
+        <section id="application" className="section" aria-labelledby="app-title">
           <div className="wrap pma">
             <div className="pma__copy reveal">
-              <p className="eyebrow">Notre spécialité</p>
-              <h2 id="pma-title">Le parcours PMA, accompagné <em>de bout en bout</em></h2>
-              <p>Une PMA dure souvent des mois : examens, traitements, attentes, parfois des échecs. Les applications de bien-être parlent à tout le monde. Nous avons choisi de suivre aussi ce parcours en détail, étape par étape.</p>
+              <p className="eyebrow">L’application</p>
+              <h2 id="app-title">Tout votre parcours santé, <em>au même endroit</em></h2>
+              <p>Les besoins changent tout au long de la vie. hercircle reste la même application : vous n’avez pas à recommencer ailleurs quand votre vie change. La santé mentale est présente à chaque étape.</p>
               <ul className="checks">
-                <li>Un calendrier clair des étapes, de la première consultation au résultat</li>
-                <li>Les bonnes questions à poser au centre, avant chaque rendez-vous</li>
-                <li>Un soutien entre deux tentatives et après un échec</li>
-                <li>Des psychologues et sages-femmes formés à la PMA</li>
-                <li>Des groupes de parole PMA modérés, seule ou à deux</li>
+                <li>Le suivi du cycle et des règles, avec la date estimée des prochaines</li>
+                <li>Une rubrique Accompagnements qui vous mène au bon onglet en un geste</li>
+                <li>Un forum modéré, des groupes de parole, des exercices et un journal</li>
+                <li>Un annuaire de professionnels vérifiés, et un suivi sept jours après</li>
+                <li>Le mode doux après une perte de grossesse</li>
               </ul>
-              <p className="pma__price"><strong>7,99 € par mois</strong> ou 59,99 € par an, sans engagement. Tout le reste de hercircle reste gratuit.</p>
+              <p className="pma__price"><strong>L’essentiel est gratuit.</strong> Le Premium (7,99 € par mois ou 59,99 € par an) ajoute un suivi poussé et un compagnon IA 24 h/24.</p>
               <div className="row">
-                <Link className="btn btn--primary" to="/app/pma">Découvrir le parcours PMA</Link>
+                <Link className="btn btn--primary" to="/app/accompagnements">Voir tous les accompagnements</Link>
                 <a className="btn btn--ghost" href="#tarifs">Voir les tarifs</a>
               </div>
             </div>
-            <ol className="pma__steps reveal reveal-d2" aria-label="Les étapes accompagnées">
+            <ol className="pma__steps reveal reveal-d2" aria-label="Les étapes de vie accompagnées">
               {[
-                ['Premiers rendez-vous', 'Bilan, examens, choix du centre'],
-                ['Traitement', 'Stimulation, injections, contrôles'],
-                ['Ponction et transfert', 'Le jour J, et ce qu’il faut savoir'],
-                ['L’attente', 'Les deux semaines les plus longues'],
-                ['Le résultat, et après', 'Joie, déception, prochaine tentative'],
+                ['Cycle et contraception', 'Règles, douleurs, endométriose'],
+                ['Moral et quotidien', 'Stress, sommeil, charge mentale'],
+                ['Désir d’enfant', 'Fertilité, parcours de PMA'],
+                ['Grossesse et après', 'Suivi, post-partum, après une perte'],
+                ['Ménopause', 'Bouffées de chaleur, sommeil, moral'],
               ].map(([t, d], i) => (
                 <li key={t}><span className="pma__n">{i + 1}</span><span><b>{t}</b><small>{d}</small></span></li>
               ))}
@@ -374,8 +374,8 @@ export default function Site() {
             <div className="cards3">
               {[
                 ['res-06', 'Mon soutien psy : comment ça marche ?', 'Des séances chez un psychologue, remboursées.', '3 min'],
-                ['res-01', 'PMA : par où commencer ?', 'Les premières démarches et les questions à poser.', '3 min'],
-                ['res-02', 'Après une fausse couche : à qui en parler ?', 'Votre peine est légitime. Voici vers qui vous tourner.', '3 min'],
+                ['res-11', 'Règles douloureuses : quand consulter ?', 'Une douleur qui empêche de vivre ne doit pas être banalisée.', '3 min'],
+                ['res-12', 'Ménopause : à qui en parler ?', 'Bouffées de chaleur, sommeil, moral : des solutions existent.', '3 min'],
               ].map(([id, t, d, min], i) => (
                 <Link key={id} className={`card card--link reveal reveal-d${i + 1}`} to={`/app/ressources?article=${id}`}>
                   <h3>{t}</h3><p>{d}</p><span className="card__meta">Lecture {min} · Relu par le comité santé →</span>
@@ -395,9 +395,9 @@ export default function Site() {
               <a className="btn btn--primary" href="#contact">Découvrir l’offre pilote</a>
             </div>
             <ul className="checks reveal reveal-d2">
-              <li>Accès offert à toutes les salariées</li>
+              <li>Accès Premium offert à toutes les salariées</li>
               <li>Bilan anonyme trimestriel</li>
-              <li>Guide RH : santé mentale, PMA, retour de congé</li>
+              <li>Guide RH : endométriose, ménopause, PMA, retour de congé</li>
               <li>Aucune donnée individuelle transmise</li>
             </ul>
           </div>
@@ -424,20 +424,20 @@ export default function Site() {
           <div className="wrap">
             <div className="section__head reveal">
               <p className="eyebrow">Tarifs</p>
-              <h2>Prendre rendez-vous est gratuit</h2>
-              <p className="lead">Pour toutes les femmes. Seul le parcours PMA, notre spécialité, est payant.</p>
+              <h2>L’essentiel est gratuit</h2>
+              <p className="lead">Pour toutes les femmes. Le Premium va plus loin, et votre entreprise ou votre mutuelle peut vous l’offrir.</p>
             </div>
             <div className="pricing__toggle">
               <div className="segmented" role="group" aria-label="Période de facturation">
                 <button aria-pressed={!yearly} onClick={() => setYearly(false)}>Mensuel</button>
                 <button aria-pressed={yearly} onClick={() => setYearly(true)}>Annuel</button>
               </div>
-              {yearly && <span className="save">−37 % sur le parcours PMA</span>}
+              {yearly && <span className="save">−37 % sur le Premium</span>}
             </div>
             <div className="plans">
               {PLANS(yearly).map((p, i) => (
                 <div key={p.name} className={`plan reveal reveal-d${(i % 3) + 1}${p.featured ? ' plan--featured' : ''}`}>
-                  {p.featured && <span className="plan__flag">Notre spécialité</span>}
+                  {p.featured && <span className="plan__flag">Le plus complet</span>}
                   <h3>{p.name}</h3>
                   <p className="plan__for">{p.for}</p>
                   <p className="plan__price">{p.price}{p.sub && <small>{p.sub}</small>}</p>
@@ -494,7 +494,8 @@ export default function Site() {
               <ul>
                 <li><Link to="/app">Ouvrir l’application</Link></li>
                 <li><Link to="/app/point">Faire le point</Link></li>
-                <li><Link to="/app/pma">Parcours PMA</Link></li>
+                <li><Link to="/app/cycle">Mon cycle</Link></li>
+                <li><Link to="/app/premium">Premium</Link></li>
                 <li><Link to="/app/ressources">Ressources</Link></li>
               </ul>
             </div>
