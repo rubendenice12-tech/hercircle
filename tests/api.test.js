@@ -135,4 +135,7 @@ test('chatbot : les suggestions de la v1.1 ont une réponse dédiée', () => {
   assert.equal(answer('Mes droits au travail').category, 'droits');
   assert.equal(answer('Je me sens seule').category, 'solitude');
   assert.equal(answer('Trouver une sage-femme').category, 'recherche');
+  assert.equal(answer('Je suis très stressée au travail').category, 'stress');
+  assert.equal(answer('Je dors mal depuis des semaines').category, 'sommeil');
+  assert.equal(answer('Qu’est-ce que vous proposez ?').category, 'accompagnements');
 });

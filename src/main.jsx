@@ -15,6 +15,12 @@ import Resources from './app/Resources.jsx';
 import Profile from './app/Profile.jsx';
 import Legal from './app/Legal.jsx';
 import Pma from './app/Pma.jsx';
+import Supports from './app/Supports.jsx';
+import Exercises from './app/Exercises.jsx';
+import Journal from './app/Journal.jsx';
+import MoodPage from './app/MoodPage.jsx';
+import Help from './app/Help.jsx';
+import Groups from './app/Groups.jsx';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
@@ -32,6 +38,12 @@ createRoot(document.getElementById('root')).render(
             <Route path="ressources" element={<Resources />} />
             <Route path="profil" element={<Profile />} />
             <Route path="pma" element={<Pma />} />
+            <Route path="accompagnements" element={<Supports />} />
+            <Route path="exercices" element={<Exercises />} />
+            <Route path="journal" element={<Journal />} />
+            <Route path="humeur" element={<MoodPage />} />
+            <Route path="aide" element={<Help />} />
+            <Route path="groupes" element={<Groups />} />
             <Route path="mentions-legales" element={<Legal />} />
           </Route>
           <Route path="/mentions-legales" element={<Navigate to="/app/mentions-legales" replace />} />

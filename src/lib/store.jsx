@@ -14,6 +14,12 @@ export const EMPTY = {
   savedArticles: [],
   breathSessions: 0,
   pmaPlan: null, // parcours PMA (abonnement simulé) : { since }
+  pinnedSupports: [], // accompagnements épinglés (raccourcis)
+  recentSupports: [], // accompagnements ouverts récemment
+  exercisesDone: {}, // { idExercice: nombre de fois }
+  journal: [], // { id, date, prompt, text }
+  safetyPlan: {}, // plan de sécurité personnel
+  groups: [], // groupes de parole réservés (simulation)
   settings: { name: '', gentle: false, discreet: false, theme: 'auto', largeText: false, reduceMotion: false },
 };
 

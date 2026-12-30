@@ -74,6 +74,28 @@ const RULES = [
     ],
   },
   {
+    category: 'stress',
+    match: (t) => has(t, ['stress', 'angoiss', 'anxi', 'panique', 'crise d', 'oppress', 'boule au ventre', 'pression']),
+    reply: () =>
+      'Le stress et l’angoisse peuvent être très lourds. Sur le moment, une respiration lente aide le corps à redescendre : ' +
+      'expirez plus longtemps que vous n’inspirez. Si cela dure ou vous empêche de vivre normalement, un professionnel peut vous aider.',
+    actions: [
+      { type: 'navigate', to: '/app/exercices?ex=respiration', label: 'Respirer une minute' },
+      { type: 'navigate', to: '/app/ressources?article=res-07', label: 'Lire « Stress, anxiété »' },
+    ],
+  },
+  {
+    category: 'sommeil',
+    match: (t) => has(t, ['dormir', 'dors mal', 'dors pas', 'sommeil', 'insomnie', 'nuit blanche', 'endormir', 'reveille la nuit']),
+    reply: () =>
+      'Mal dormir épuise et pèse sur le moral. Un rituel du soir peut aider : moins d’écrans, écrire ce qui vous trotte dans la tête, ' +
+      'respirer lentement. Si cela dure depuis plusieurs semaines, parlez-en à votre médecin.',
+    actions: [
+      { type: 'navigate', to: '/app/exercices?ex=soir', label: 'Mon rituel du soir' },
+      { type: 'navigate', to: '/app/ressources?article=res-08', label: 'Lire « Mieux dormir »' },
+    ],
+  },
+  {
     category: 'orientation',
     match: (t) =>
       has(t, ['qui appeler', 'vers qui', 'qui contacter', 'quel professionnel', 'qui consulter', 'je ne sais pas', 'perdue', 'par ou commencer', 'aide moi', 'aidez moi']),
@@ -132,9 +154,11 @@ const RULES = [
     match: (t) => has(t, ['seule', 'isolee', 'personne a qui parler', 'personne ne comprend', 'envie de parler', 'besoin de parler']),
     reply: () =>
       'Merci de me le dire. Beaucoup de femmes ressentent la même chose, et ce n’est pas un signe de faiblesse. ' +
-      'Parler à une sage-femme ou à un psychologue peut vraiment aider. Si vous vous sentez en danger, le 3114 répond jour et nuit, gratuitement.',
+      'Parler à une sage-femme ou à un psychologue peut vraiment aider, tout comme les groupes de parole entre femmes. ' +
+      'Si vous vous sentez en danger, le 3114 répond jour et nuit, gratuitement.',
     actions: [
       { type: 'navigate', to: '/app/professionnels?profession=psychologue', label: 'Trouver un psychologue' },
+      { type: 'navigate', to: '/app/groupes', label: 'Les groupes de parole' },
       { type: 'help', label: 'Numéros d’aide' },
     ],
   },
@@ -153,6 +177,14 @@ const RULES = [
       'Faire le point, trouver un professionnel et prendre rendez-vous sont gratuits, pour toutes. Seul le parcours PMA, ' +
       'notre accompagnement spécialisé, est payant (7,99 € par mois ou 59,99 € par an). Dans ce prototype, le paiement est simulé.',
     actions: [{ type: 'navigate', to: '/app/pma', label: 'Découvrir le parcours PMA' }],
+  },
+  {
+    category: 'accompagnements',
+    match: (t) => has(t, ['vous proposez', 'proposez vous', 'que proposez', 'accompagnement', 'rubrique', 'fonctionnalite', 'que peux tu faire', 'tu peux faire quoi', 'exercice', 'journal', 'groupe de parole']),
+    reply: () =>
+      'Tout ce que propose hercircle est rangé dans la rubrique « Accompagnements » : aide immédiate, professionnels, groupes de parole, ' +
+      'exercices, suivi de l’humeur, journal, articles et parcours PMA. Touchez ce dont vous avez besoin, vous arrivez directement au bon endroit.',
+    actions: [{ type: 'navigate', to: '/app/accompagnements', label: 'Voir les accompagnements' }],
   },
   {
     category: 'donnees',
@@ -185,8 +217,9 @@ const FALLBACK = {
   category: 'incompris',
   text:
     'Je n’ai pas bien compris. Je peux vous aider à faire le point, à préparer votre fiche, à trouver un professionnel ' +
-    'ou à lire une ressource. Si vous êtes en danger, appelez le 15 ou le 112.',
+    'ou à lire une ressource. Tout est aussi dans la rubrique « Accompagnements ». Si vous êtes en danger, appelez le 15 ou le 112.',
   actions: [
+    { type: 'navigate', to: '/app/accompagnements', label: 'Voir les accompagnements' },
     { type: 'navigate', to: '/app/point', label: 'Faire le point' },
     { type: 'navigate', to: '/app/professionnels', label: 'Trouver un professionnel' },
   ],

@@ -5,7 +5,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { useStore, useToast } from '../lib/store.jsx';
 
-const TAGS = { pma: 'PMA', perte: 'Après une perte', 'post-partum': 'Après l’accouchement', droits: 'Droits' };
+const TAGS = { stress: 'Stress et anxiété', sommeil: 'Sommeil', moral: 'Moral', travail: 'Travail et charge mentale', pma: 'PMA', perte: 'Après une perte', 'post-partum': 'Après l’accouchement', droits: 'Droits' };
 
 function ReadingBar() {
   const [w, setW] = useState(0);
@@ -28,14 +28,17 @@ export default function Resources() {
   const [items, setItems] = useState([]);
   const [error, setError] = useState('');
   const [query, setQuery] = useState('');
-  const [tag, setTag] = useState('');
-  const [onlySaved, setOnlySaved] = useState(false);
   const [params, setParams] = useSearchParams();
+  const [tag, setTag] = useState(params.get('tag') || '');
+  const [onlySaved, setOnlySaved] = useState(false);
   const openId = params.get('article');
 
   useEffect(() => {
     api.resources(gentle).then(setItems).catch(() => setError('Les articles n’ont pas pu être chargés.'));
   }, [gentle]);
+
+  const urlTag = params.get('tag');
+  useEffect(() => { if (urlTag) setTag(urlTag); }, [urlTag]);
 
   const article = items.find((r) => r.id === openId);
 
@@ -94,13 +97,13 @@ export default function Resources() {
   return (
     <div className="screen">
       <p className="eyebrow">Ressources</p>
-      <h1>Des articles relus et datés</h1>
+      <h1>Comprendre ce que vous vivez</h1>
       <p className="lead">{items.length ? `Vous avez lu ${readCount} article${readCount > 1 ? 's' : ''} sur ${items.length}.` : 'Chargement des articles…'}</p>
       {gentle && <p className="note">Mode doux activé : les contenus sur la grossesse et les bébés sont masqués.</p>}
 
       <label className="search" style={{ display: 'block', margin: '16px 0 12px' }}>
         <span className="sr-only">Rechercher un article</span>
-        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Rechercher : arrêt de travail, psychologue, fatigue…" />
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Rechercher : stress, sommeil, arrêt de travail, psychologue…" />
       </label>
       <div className="filter-chips" role="group" aria-label="Filtrer par thème">
         <button className="chip" aria-pressed={!tag && !onlySaved} onClick={() => { setTag(''); setOnlySaved(false); }}>Tout</button>

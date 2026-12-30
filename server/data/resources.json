@@ -8,7 +8,9 @@
       "L’Assurance maladie prend en charge une partie du parcours, sous conditions. Votre caisse (ameli.fr) peut vous indiquer ce qui s’applique à votre situation.",
       "Un parcours de PMA peut être long et éprouvant. Parler à un psychologue n’est pas un signe de faiblesse : beaucoup de centres en proposent un."
     ],
-    "tags": ["pma"],
+    "tags": [
+      "pma"
+    ],
     "pregnancyContent": false,
     "reviewedBy": "Comité santé hercircle (relecture fictive pour le prototype)",
     "reviewedAt": "2026-11-15",
@@ -23,7 +25,9 @@
       "Si la tristesse, l’angoisse ou la culpabilité durent, un psychologue peut vous accompagner. Certaines séances sont remboursées avec le dispositif Mon soutien psy.",
       "Vous pouvez aussi demander un arrêt de travail à votre médecin. Renseignez-vous auprès de votre caisse sur les règles en vigueur."
     ],
-    "tags": ["perte"],
+    "tags": [
+      "perte"
+    ],
     "pregnancyContent": false,
     "reviewedBy": "Comité santé hercircle (relecture fictive pour le prototype)",
     "reviewedAt": "2026-11-20",
@@ -38,7 +42,9 @@
       "Pleurer souvent dans les jours qui suivent l’accouchement est fréquent. Si la tristesse dure plus de deux semaines ou vous empêche de vous occuper de vous, parlez-en à un professionnel.",
       "Un entretien postnatal est proposé après l’accouchement : c’est un bon moment pour poser vos questions."
     ],
-    "tags": ["post-partum"],
+    "tags": [
+      "post-partum"
+    ],
     "pregnancyContent": true,
     "reviewedBy": "Comité santé hercircle (relecture fictive pour le prototype)",
     "reviewedAt": "2026-12-01",
@@ -54,7 +60,12 @@
       "3. Qu’est-ce que j’attends de ce rendez-vous : comprendre, être écoutée, avoir une solution ?",
       "Notez vos réponses dans votre fiche hercircle et emportez-la. Vous pouvez supprimer ce que vous ne voulez pas montrer."
     ],
-    "tags": ["pma", "perte", "post-partum"],
+    "tags": [
+      "stress",
+      "pma",
+      "perte",
+      "post-partum"
+    ],
     "pregnancyContent": false,
     "reviewedBy": "Comité santé hercircle (relecture fictive pour le prototype)",
     "reviewedAt": "2026-11-10",
@@ -69,7 +80,13 @@
       "Selon votre situation (examens de PMA, fausse couche, retour de congé maternité), des absences ou des aménagements peuvent exister. Votre médecin, votre caisse d’Assurance maladie ou le service RH peuvent vous renseigner.",
       "Si votre employeur propose hercircle, il ne voit ni vos réponses ni même si vous utilisez le service."
     ],
-    "tags": ["droits", "pma", "perte", "post-partum"],
+    "tags": [
+      "droits",
+      "pma",
+      "perte",
+      "post-partum",
+      "travail"
+    ],
     "pregnancyContent": false,
     "reviewedBy": "Comité santé hercircle (relecture fictive pour le prototype)",
     "reviewedAt": "2026-11-28",
@@ -84,10 +101,91 @@
       "La liste des psychologues partenaires et les conditions à jour sont sur ameli.fr.",
       "Dans hercircle, les psychologues concernés portent la mention « Remboursé avec Mon soutien psy »."
     ],
-    "tags": ["pma", "perte", "post-partum"],
+    "tags": [
+      "stress",
+      "moral",
+      "pma",
+      "perte",
+      "post-partum"
+    ],
     "pregnancyContent": false,
     "reviewedBy": "Comité santé hercircle (relecture fictive pour le prototype)",
     "reviewedAt": "2026-12-05",
     "readingMinutes": 2
+  },
+  {
+    "id": "res-07",
+    "title": "Stress, anxiété : quand faut-il s’inquiéter ?",
+    "summary": "Le stress est une réaction normale. Voici les signes qui montrent qu’il prend trop de place.",
+    "body": [
+      "Le stress aide à réagir face à une difficulté. Il devient un problème quand il dure, qu’il revient sans raison claire ou qu’il vous empêche de vivre normalement.",
+      "Quelques signes à surveiller : vous ruminez presque tout le temps, vous dormez mal, vous évitez certaines situations, ou vous ressentez des crises soudaines avec le cœur qui s’emballe et l’impression d’étouffer.",
+      "Sur le moment, ralentir la respiration aide le corps à se calmer : expirez plus longtemps que vous n’inspirez. L’exercice « Respiration guidée » vous accompagne pendant une minute.",
+      "Si l’anxiété dure plusieurs semaines ou vous empêche de travailler, de sortir ou de dormir, parlez-en à votre médecin ou à un psychologue. Cela se soigne, et vous n’avez pas à attendre que ce soit grave."
+    ],
+    "tags": [
+      "stress"
+    ],
+    "pregnancyContent": false,
+    "reviewedBy": "Comité santé hercircle (relecture fictive pour le prototype)",
+    "reviewedAt": "2026-12-28",
+    "readingMinutes": 3
+  },
+  {
+    "id": "res-08",
+    "title": "Mieux dormir quand la tête ne s’arrête pas",
+    "summary": "Des repères simples pour retrouver le sommeil, et quand en parler à un médecin.",
+    "body": [
+      "Les soucis, les écrans et les horaires irréguliers sont les premiers ennemis du sommeil. Quelques habitudes aident : se lever à la même heure chaque jour, limiter la caféine l’après-midi, et éloigner le téléphone le soir.",
+      "Si les pensées tournent au moment de dormir, les écrire sur un papier avant de vous coucher peut aider à les « poser ».",
+      "Si vous ne dormez pas au bout d’une vingtaine de minutes, mieux vaut se lever et faire quelque chose de calme, puis revenir quand le sommeil arrive.",
+      "Si vous dormez mal depuis plusieurs semaines, ou si la fatigue pèse sur vos journées, parlez-en à votre médecin : les troubles du sommeil sont souvent liés au stress ou au moral, et des solutions existent."
+    ],
+    "tags": [
+      "sommeil",
+      "stress"
+    ],
+    "pregnancyContent": false,
+    "reviewedBy": "Comité santé hercircle (relecture fictive pour le prototype)",
+    "reviewedAt": "2026-12-28",
+    "readingMinutes": 3
+  },
+  {
+    "id": "res-09",
+    "title": "Charge mentale et épuisement : reconnaître les signes",
+    "summary": "Tout penser, tout organiser, tout porter : quand la fatigue devient de l’épuisement.",
+    "body": [
+      "La charge mentale, c’est le fait de penser en permanence à tout ce qu’il faut organiser, au travail comme à la maison. Elle est invisible, mais elle fatigue.",
+      "L’épuisement s’installe souvent peu à peu : fatigue qui ne passe pas avec le repos, irritabilité, impression de ne plus y arriver, difficultés à se concentrer, perte d’intérêt pour ce qu’on aimait.",
+      "En parler, répartir les tâches, apprendre à dire non et garder des moments pour soi ne sont pas des caprices : c’est ce qui permet de tenir sur la durée.",
+      "Si vous vous sentez à bout, votre médecin peut faire le point avec vous et, si besoin, vous arrêter. Vous n’avez pas à expliquer votre santé à votre employeur."
+    ],
+    "tags": [
+      "travail",
+      "stress",
+      "moral"
+    ],
+    "pregnancyContent": false,
+    "reviewedBy": "Comité santé hercircle (relecture fictive pour le prototype)",
+    "reviewedAt": "2026-12-28",
+    "readingMinutes": 3
+  },
+  {
+    "id": "res-10",
+    "title": "Moral en baisse : quand en parler ?",
+    "summary": "Avoir des jours sans, c’est humain. Une tristesse qui dure mérite d’être écoutée.",
+    "body": [
+      "Tout le monde traverse des périodes plus difficiles. On parle de signal d’alerte quand la tristesse, la perte d’envie ou la fatigue durent presque tous les jours pendant plus de deux semaines.",
+      "Les femmes sont plus souvent touchées par la dépression que les hommes, notamment autour de moments de vie comme la grossesse, l’après-accouchement, la PMA ou une perte. Ce n’est ni un manque de volonté, ni un signe de faiblesse.",
+      "Seul un professionnel peut poser un diagnostic. Votre médecin généraliste est une bonne première porte, et certaines séances chez un psychologue peuvent être remboursées avec Mon soutien psy.",
+      "Si vous avez des idées noires, n’attendez pas : le 3114 répond gratuitement, jour et nuit."
+    ],
+    "tags": [
+      "moral"
+    ],
+    "pregnancyContent": false,
+    "reviewedBy": "Comité santé hercircle (relecture fictive pour le prototype)",
+    "reviewedAt": "2026-12-28",
+    "readingMinutes": 3
   }
 ]

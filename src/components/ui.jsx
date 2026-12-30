@@ -9,6 +9,9 @@ export const Icon = {
   point: () => (<svg viewBox="0 0 24 24" aria-hidden="true" {...P}><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /></svg>),
   calendar: () => (<svg viewBox="0 0 24 24" aria-hidden="true" {...P}><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>),
   book: () => (<svg viewBox="0 0 24 24" aria-hidden="true" {...P}><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z" /><path d="M4 21V5M8 7h7" /></svg>),
+  compass: () => (<svg viewBox="0 0 24 24" aria-hidden="true" {...P}><rect x="3" y="3" width="7" height="7" rx="2" /><rect x="14" y="3" width="7" height="7" rx="2" /><rect x="3" y="14" width="7" height="7" rx="2" /><rect x="14" y="14" width="7" height="7" rx="2" /></svg>),
+  leaf: () => (<svg viewBox="0 0 24 24" aria-hidden="true" {...P}><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15" /><path d="M5 19l8-8" /></svg>),
+  heart: () => (<svg viewBox="0 0 24 24" aria-hidden="true" {...P}><path d="M12 20s-7-4.5-9-9a4.5 4.5 0 018-3 4.5 4.5 0 018 3c-2 4.5-7 9-7 9z" /></svg>),
   user: () => (<svg viewBox="0 0 24 24" aria-hidden="true" {...P}><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>),
 };
 

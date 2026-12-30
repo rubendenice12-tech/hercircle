@@ -6,6 +6,8 @@ import { api } from '../lib/api.js';
 import { useStore } from '../lib/store.jsx';
 import Mood from '../components/Mood.jsx';
 import Breathe from '../components/Breathe.jsx';
+import { DEFAULT_SHORTCUTS, supportById, visibleSupports } from '../lib/supports.js';
+import { useOpenSupport } from './Supports.jsx';
 
 function greeting() {
   const h = new Date().getHours();
@@ -34,6 +36,10 @@ export default function Welcome() {
   const { state } = useStore();
   const [articles, setArticles] = useState([]);
   const step = nextStep(state);
+  const open = useOpenSupport();
+  const visible = visibleSupports(state.settings.gentle);
+  const pinnedIds = state.pinnedSupports?.length ? state.pinnedSupports : DEFAULT_SHORTCUTS;
+  const shortcuts = pinnedIds.map(supportById).filter((s) => s && visible.includes(s)).slice(0, 6);
   const name = state.settings.name?.trim();
 
   useEffect(() => {
@@ -67,6 +73,21 @@ export default function Welcome() {
           </div>
         </section>
 
+        <section className="card span-6 shortcuts" aria-labelledby="short-title">
+          <div className="card__head">
+            <h2 id="short-title" className="h3">{state.pinnedSupports?.length ? '★ Mes raccourcis' : 'De quoi avez-vous besoin ?'}</h2>
+            <Link className="link-btn small" to="/app/accompagnements">Tous les accompagnements →</Link>
+          </div>
+          <div className="shortcut-grid">
+            {shortcuts.map((s) => (
+              <Link key={s.id} to={s.to} className="shortcut" onClick={() => open(s.id)}>
+                <span aria-hidden="true">{s.emoji}</span>{s.title}
+              </Link>
+            ))}
+          </div>
+          {!state.pinnedSupports?.length && <p className="small muted" style={{ margin: '10px 0 0' }}>Épinglez vos accompagnements préférés avec ☆ dans la rubrique Accompagnements : ils apparaîtront ici.</p>}
+        </section>
+
         <section className="card span-6" aria-labelledby="relay-title">
           <div className="card__head">
             <h2 id="relay-title" className="h3">Mon Relais</h2>
@@ -86,7 +107,7 @@ export default function Welcome() {
 
         <section className="card pma-card span-6" aria-labelledby="pma-title">
           <span className="pma-tag">{state.pmaPlan ? 'Activé' : 'Notre spécialité'}</span>
-          <h2 id="pma-title" className="h3">Vous êtes en parcours de PMA ?</h2>
+          <h2 id="pma-title" className="h3">Vous êtes en parcours de PMA ?</h2>
           <p className="small" style={{ marginBottom: 0 }}>Un accompagnement étape par étape : calendrier, questions pour le centre, soutien entre deux tentatives, groupes de parole. La prise de rendez-vous reste gratuite pour toutes.</p>
           <div className="row">
             <Link className="btn btn--ghost" to="/app/pma">{state.pmaPlan ? 'Ouvrir mon parcours' : 'Découvrir le parcours PMA'} →</Link>
