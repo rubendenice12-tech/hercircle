@@ -833,7 +833,7 @@ a.chip { text-decoration: none; display: inline-flex; align-items: center; gap: 
 .fiche textarea { resize: none; overflow: hidden; }
 
 /* Onglet « Plus » : seulement sur téléphone, ouvre la liste des autres rubriques */
-.app__navmore { display: none; background: none; border: 0; font: inherit; cursor: pointer; }
+.app__navmore { display: none; background: none; border: 0; font-family: inherit; color: var(--ink); cursor: pointer; }
 .overlay--sheet { place-items: end stretch; padding: 0; }
 .more-sheet { background: var(--bg, var(--surface)); border-radius: 24px 24px 0 0; padding: 18px 16px calc(24px + env(safe-area-inset-bottom)); max-height: 85vh; overflow-y: auto; animation: sheetUp 0.25s var(--ease); }
 .more-sheet__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
