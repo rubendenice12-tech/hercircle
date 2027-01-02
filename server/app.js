@@ -67,8 +67,10 @@ const labelOf = (key, value) =>
 // ---------- Orientation ----------
 export function recommend(answers) {
   const { reason, need } = answers;
-  if (need === 'parler') return ['psychologue', ['autre', 'moral', 'menopause'].includes(reason) ? 'medecin-generaliste' : 'sage-femme'];
+  if (need === 'parler') return ['psychologue', ['autre', 'moral', 'menopause', 'violences'].includes(reason) ? 'medecin-generaliste' : 'sage-femme'];
   if (need === 'droits') return ['medecin-generaliste'];
+  // Violences : le médecin peut soigner et rédiger un certificat ; la psychologue aide à s'en remettre.
+  if (reason === 'violences') return ['medecin-generaliste', 'psychologue'];
   if (reason === 'regles') return ['gynecologue', 'sage-femme'];
   if (reason === 'moral') return ['psychologue', 'medecin-generaliste'];
   if (reason === 'menopause') return ['medecin-generaliste', 'gynecologue'];
@@ -80,7 +82,8 @@ export function recommend(answers) {
 
 export function summarize(answers) {
   const situation = {
-    regles: 'Vous vous posez des questions sur vos règles, des douleurs ou votre contraception',
+    violences: 'Vous avez subi ou subissez des violences',
+    regles: 'Vous vous posez des questions sur votre suivi gynécologique, vos règles ou votre contraception',
     moral: 'Vous traversez une période de stress, de fatigue ou de moral en baisse',
     menopause: 'Vous vous posez des questions sur la ménopause',
     pma: 'Vous avez un désir d’enfant ou vous êtes en parcours de PMA',

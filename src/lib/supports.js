@@ -5,9 +5,9 @@
 export const CATEGORIES = [
   { id: 'urgence', label: 'Tout de suite', hint: 'Quand ça ne peut pas attendre' },
   { id: 'parler', label: 'Parler à quelqu’un', hint: 'Professionnels, rendez-vous, groupes' },
-  { id: 'sante', label: 'Mon corps, mon cycle', hint: 'Règles, douleurs, ménopause' },
+  { id: 'violences', label: 'Violences', hint: 'Contacts, démarches, coffre-fort' },
   { id: 'quotidien', label: 'Aller mieux au quotidien', hint: 'Exercices, humeur, journal' },
-  { id: 'comprendre', label: 'Comprendre', hint: 'Articles relus et vos droits' },
+  { id: 'comprendre', label: 'Comprendre', hint: 'Articles sur tous les sujets santé' },
   { id: 'parcours', label: 'À chaque étape de la vie', hint: 'Désir d’enfant, grossesse, perte' },
 ];
 
@@ -27,12 +27,11 @@ export const SUPPORTS = [
   { id: 'forum', cat: 'parler', emoji: '💬', title: 'Le forum entre femmes', text: 'Partager son vécu dans des salons modérés, sous le prénom de votre choix.', to: '/app/forum', keywords: 'forum communauté discuter partager témoignage' },
   { id: 'groupes', cat: 'parler', emoji: '🫶', title: 'Échanger avec d’autres femmes', text: 'Des groupes de parole en petit comité, animés par une professionnelle.', to: '/app/groupes', keywords: 'groupe de parole seule isolée partager autres femmes' },
 
-  // Mon corps, mon cycle
-  { id: 'cycle', cat: 'sante', emoji: '🩸', title: 'Suivre mon cycle et mes règles', text: 'Votre jour de cycle et la date estimée des prochaines règles.', to: '/app/cycle', keywords: 'cycle règles menstruations calendrier retard ovulation' },
-  { id: 'douleurs', cat: 'sante', emoji: '🌸', title: 'Des règles très douloureuses', text: 'Quand consulter, et comment parler de l’endométriose.', to: '/app/ressources?article=res-11', keywords: 'douleur règles endométriose dysménorrhée ventre' },
-  { id: 'gyneco', cat: 'sante', emoji: '🩺', title: 'Voir un ou une gynécologue', text: 'Contraception, suivi, douleurs : des gynécologues vérifiés.', to: '/app/professionnels?profession=gynecologue', keywords: 'gynécologue contraception frottis suivi stérilet pilule' },
-  { id: 'menopause', cat: 'sante', emoji: '🍂', title: 'La ménopause', text: 'Bouffées de chaleur, sommeil, moral : à qui en parler.', to: '/app/ressources?article=res-12', keywords: 'ménopause préménopause bouffées de chaleur 50 ans' },
-  { id: 'premium', cat: 'sante', emoji: '✨', title: 'Aller plus loin avec le Premium', text: 'Symptômes, bilans, fiche détaillée et compagnon IA 24 h/24.', to: '/app/premium', keywords: 'premium abonnement prix tarif payant compagnon ia visio', badge: 'Premium' },
+  // Violences
+  { id: 'violences', cat: 'violences', emoji: '🛡️', title: 'J’ai subi des violences', text: 'Les bons contacts et les démarches pour en parler et porter plainte.', to: '/app/violences', keywords: 'violence violences coups frappe agression viol sexuelle conjoint couple harcèlement emprise menace plainte police 3919 17' },
+  { id: 'plainte', cat: 'violences', emoji: '⚖️', title: 'Porter plainte', text: 'Médecin, preuves, commissariat : les étapes, à votre rythme.', to: '/app/ressources?article=res-13', keywords: 'plainte porter plainte commissariat gendarmerie procureur certificat preuve avocat' },
+  { id: 'coffre', cat: 'violences', emoji: '🔒', title: 'Mon coffre-fort', text: 'Garder des photos à l’abri d’un code, sur votre appareil.', to: '/app/coffre', keywords: 'coffre fort photos preuves cacher secret code' },
+  { id: 'pros-violences', cat: 'violences', emoji: '🤝', title: 'Un professionnel formé aux violences', text: 'Médecins et psychologues qui savent accueillir votre récit.', to: '/app/professionnels?theme=violences', keywords: 'psychologue médecin violences trauma stress post-traumatique' },
 
   // Aller mieux au quotidien
   { id: 'exercices', cat: 'quotidien', emoji: '🧘', title: 'Exercices pour souffler', text: 'Respiration, ancrage, relâchement, pause pensée : 2 à 5 minutes chacun.', to: '/app/exercices', keywords: 'exercice relaxation méditation stress anxiété calme' },
@@ -42,7 +41,10 @@ export const SUPPORTS = [
   { id: 'journal', cat: 'quotidien', emoji: '📓', title: 'Vider mon sac par écrit', text: 'Un journal privé avec des questions pour vous aider à écrire.', to: '/app/journal', keywords: 'journal écrire écriture gratitude vider mon sac' },
 
   // Comprendre
-  { id: 'ressources', cat: 'comprendre', emoji: '📚', title: 'Tous les articles', text: 'Règles, stress, sommeil, ménopause, PMA… relus et datés.', to: '/app/ressources', keywords: 'articles lire ressources information' },
+  { id: 'ressources', cat: 'comprendre', emoji: '📚', title: 'Tous les articles', text: 'Stress, sommeil, règles, ménopause, PMA… relus, datés et sourcés.', to: '/app/ressources', keywords: 'articles lire ressources information' },
+  { id: 'regles', cat: 'comprendre', emoji: '🌸', title: 'Règles, cycle et douleurs', text: 'Quand consulter, l’endométriose, et où s’informer.', to: '/app/ressources?tag=regles', keywords: 'règles cycle douleur endométriose menstruations retard' },
+  { id: 'sexualite', cat: 'comprendre', emoji: '💗', title: 'Vie sexuelle et contraception', text: 'Premiers rapports, contraception : les sources fiables.', to: '/app/ressources?tag=sexualite', keywords: 'sexualité rapport contraception pilule stérilet préservatif pilule du lendemain' },
+  { id: 'menopause', cat: 'comprendre', emoji: '🍂', title: 'La ménopause', text: 'Bouffées de chaleur, sommeil, moral : à qui en parler.', to: '/app/ressources?article=res-12', keywords: 'ménopause préménopause bouffées de chaleur 50 ans' },
   { id: 'stress-art', cat: 'comprendre', emoji: '🌀', title: 'Stress et anxiété', text: 'Comprendre ce qui se passe, et quand demander de l’aide.', to: '/app/ressources?tag=stress', keywords: 'stress anxiété angoisse' },
   { id: 'travail', cat: 'comprendre', emoji: '💼', title: 'Épuisement et charge mentale', text: 'Reconnaître les signes, et vos droits au travail.', to: '/app/ressources?tag=travail', keywords: 'burn-out épuisement charge mentale travail droits arrêt employeur' },
   { id: 'moral', cat: 'comprendre', emoji: '🌧️', title: 'Moral en baisse', text: 'Tristesse qui dure, perte d’envie : les repères pour en parler.', to: '/app/ressources?tag=moral', keywords: 'déprime tristesse moral dépression envie' },
@@ -51,6 +53,8 @@ export const SUPPORTS = [
   { id: 'pma', cat: 'parcours', emoji: '🌱', title: 'Désir d’enfant et PMA', text: 'Des gynécologues et sages-femmes qui connaissent le parcours.', to: '/app/professionnels?theme=pma', keywords: 'pma fiv insémination fertilité infertilité bébé enfant grossesse', sensitive: true },
   { id: 'perte', cat: 'parcours', emoji: '🕊️', title: 'Après une perte de grossesse', text: 'Des professionnels qui savent écouter, et le mode doux.', to: '/app/professionnels?theme=perte', keywords: 'fausse couche perte deuil arrêt naturel' },
   { id: 'post-partum', cat: 'parcours', emoji: '👶', title: 'Après l’accouchement', text: 'Fatigue, baby blues, retour à la maison : on vous oriente.', to: '/app/professionnels?theme=post-partum', keywords: 'post-partum accouchement bébé baby blues maman', sensitive: true },
+  { id: 'gyneco', cat: 'parcours', emoji: '🩺', title: 'Voir un ou une gynécologue', text: 'Suivi, contraception, douleurs : des gynécologues, dont des partenaires à Cannes.', to: '/app/professionnels?profession=gynecologue', keywords: 'gynécologue contraception frottis suivi stérilet pilule' },
+  { id: 'premium', cat: 'parcours', emoji: '✨', title: 'Mon parcours Premium', text: 'Un parcours personnalisé qui relie tout, avec des rappels.', to: '/app/premium', keywords: 'premium abonnement prix tarif payant parcours rappels notifications', badge: 'Premium' },
 ];
 
 // Le mode doux masque ce qui parle de grossesse et de bébés.
@@ -58,4 +62,4 @@ export const visibleSupports = (gentle) => SUPPORTS.filter((s) => !gentle || !s.
 export const supportById = (id) => SUPPORTS.find((s) => s.id === id);
 
 // Raccourcis proposés par défaut sur l'accueil, tant que l'utilisatrice n'a rien épinglé.
-export const DEFAULT_SHORTCUTS = ['point', 'cycle', 'forum', 'exercices'];
+export const DEFAULT_SHORTCUTS = ['point', 'violences', 'forum', 'groupes'];

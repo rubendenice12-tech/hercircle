@@ -3,13 +3,14 @@
 			<div class="foot-grid">
 				<div>
 					<img src="<?php echo esc_url( get_theme_file_uri( 'assets/logo.png' ) ); ?>" alt="hercircle" class="foot-logo" width="820" height="220">
-					<p class="foot-alert"><strong>hercircle n’est pas un service d’urgence.</strong> En cas de danger immédiat, appelez le 15 ou le 112. Le 3114 est gratuit et ouvert jour et nuit.</p>
+					<p class="foot-alert"><strong>hercircle n’est pas un service d’urgence.</strong> En cas de danger immédiat, appelez le 15, le 17 ou le 112. Le 3114 (détresse) et le 3919 (violences) sont gratuits, jour et nuit.</p>
 				</div>
 				<div>
 					<h3>Le service</h3>
 					<ul>
 						<li><a href="<?php echo hercircle_app(); ?>">Ouvrir l’application</a></li>
 						<li><a href="<?php echo hercircle_app( '/app/point' ); ?>">Faire le point</a></li>
+						<li><a href="<?php echo hercircle_app( '/app/violences' ); ?>">Violences</a></li>
 						<li><a href="<?php echo hercircle_app( '/app/ressources' ); ?>">Ressources</a></li>
 					</ul>
 				</div>

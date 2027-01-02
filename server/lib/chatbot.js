@@ -1,4 +1,5 @@
-// Chatbot à réponses scénarisées (partie 7.5).
+// Chatbot à réponses scénarisées (partie 7.5) : pas d'intelligence artificielle, uniquement des réponses
+// écrites à l'avance, à faire relire par des professionnels. Il oriente vers le bon endroit de l'application.
 // Ordre des règles : la sécurité passe avant toute orientation.
 // Il ne pose jamais de diagnostic, ne commente pas un traitement et ne donne pas de dosage.
 
@@ -29,7 +30,7 @@ const RULES = [
     match: (t) =>
       has(t, [
         'suicid', 'me tuer', 'mourir', 'en finir', 'plus envie de vivre', 'me faire du mal',
-        'me blesser', 'danger', 'il me frappe', 'me frappe', 'violence', 'violent',
+        'me blesser', 'danger', 'il me frappe', 'me frappe', 'me tape', 'il va me tuer',
         'hemorragie', 'saigne beaucoup', 'beaucoup de sang', 'douleur insupportable', 'urgence',
       ]),
     reply: () =>
@@ -38,7 +39,25 @@ const RULES = [
       `Si vous avez des idées noires, le ${HELP.detresse} vous écoute. ` +
       `En cas de violences, appelez le ${HELP.violences}. ` +
       `Je suis un programme : je ne peux pas vous aider dans l’urgence, mais ces personnes le peuvent.`,
-    actions: [{ type: 'help', label: 'Voir les numéros d’aide' }],
+    actions: [
+      { type: 'help', label: 'Voir les numéros d’aide' },
+      { type: 'navigate', to: '/app/violences', label: 'Violences : contacts et démarches' },
+    ],
+  },
+  {
+    category: 'violences',
+    match: (t) =>
+      has(t, ['violence', 'violent', 'agress', 'viol', 'harcel', 'porter plainte', 'plainte', 'coup', 'frapp', 'emprise', 'menace', 'attouchement', 'preuve']),
+    reply: () =>
+      `Ce qui vous est arrivé n’est pas de votre faute. En cas de danger immédiat, appelez le 17 ou le 112. ` +
+      `Le ${HELP.violences} vous écoute et vous conseille, jour et nuit. ` +
+      'La rubrique « Violences » explique les démarches : consulter un médecin, garder des preuves, porter plainte. ' +
+      'Elle contient aussi un coffre-fort protégé par un code, pour garder des photos sur votre appareil.',
+    actions: [
+      { type: 'navigate', to: '/app/violences', label: 'Contacts et démarches' },
+      { type: 'navigate', to: '/app/coffre', label: 'Ouvrir le coffre-fort' },
+      { type: 'help', label: 'Numéros d’aide' },
+    ],
   },
   {
     category: 'medicament',
@@ -80,10 +99,10 @@ const RULES = [
       has(t, ['menopause', 'bouffee'])
         ? 'La ménopause peut changer beaucoup de choses : sommeil, bouffées de chaleur, moral. Votre médecin, un gynécologue ou une sage-femme ' +
           'peut faire le point avec vous. J’ai un article qui résume l’essentiel.'
-        : 'Vous pouvez suivre vos règles dans l’onglet « Mon cycle » : il estime la date des prochaines. Si vos règles sont très douloureuses ' +
-          'ou très irrégulières, une sage-femme ou un gynécologue peut vous aider. Je ne peux pas poser de diagnostic.',
+        : 'Les articles « Règles et cycle » rassemblent des sources fiables sur les règles, les douleurs et la contraception. ' +
+          'Si vos règles sont très douloureuses ou très irrégulières, une sage-femme ou un gynécologue peut vous aider. Je ne peux pas poser de diagnostic.',
     actions: [
-      { type: 'navigate', to: '/app/cycle', label: 'Ouvrir Mon cycle' },
+      { type: 'navigate', to: '/app/ressources?tag=regles', label: 'Lire les articles' },
       { type: 'navigate', to: '/app/professionnels?profession=gynecologue', label: 'Trouver un gynécologue' },
     ],
   },
@@ -188,16 +207,16 @@ const RULES = [
     category: 'tarifs',
     match: (t) => has(t, ['prix', 'tarif', 'gratuit', 'payer', 'premium', 'abonnement', 'combien']),
     reply: () =>
-      'L’essentiel est gratuit : faire le point, le suivi du cycle, le forum, l’annuaire et la prise de rendez-vous. ' +
-      'Le Premium (7,99 € par mois ou 59,99 € par an) ajoute un suivi poussé, une fiche détaillée et un compagnon IA. ' +
-      'Dans ce prototype, le paiement est simulé.',
+      'L’essentiel est gratuit : faire le point, l’annuaire, le forum, les groupes de parole, les articles et la rubrique Violences. ' +
+      'Le Premium est un pack qui relie tout cela en un parcours personnalisé, avec des rappels. Son prix sera fixé au lancement ; ' +
+      'dans ce prototype, il s’essaie gratuitement.',
     actions: [{ type: 'navigate', to: '/app/premium', label: 'Découvrir le Premium' }],
   },
   {
     category: 'accompagnements',
     match: (t) => has(t, ['vous proposez', 'proposez vous', 'que proposez', 'accompagnement', 'rubrique', 'fonctionnalite', 'que peux tu faire', 'tu peux faire quoi', 'exercice', 'journal', 'groupe de parole', 'forum']),
     reply: () =>
-      'Tout ce que propose hercircle est rangé dans la rubrique « Accompagnements » : aide immédiate, professionnels, suivi du cycle, ' +
+      'Tout ce que propose hercircle est rangé dans la rubrique « Accompagnements » : aide immédiate, violences, professionnels, ' +
       'forum, groupes de parole, exercices, humeur, journal et articles. Touchez ce dont vous avez besoin, vous arrivez directement au bon endroit.',
     actions: [{ type: 'navigate', to: '/app/accompagnements', label: 'Voir les accompagnements' }],
   },
@@ -213,7 +232,7 @@ const RULES = [
     category: 'salutation',
     match: (t) => /^(bonjour|bonsoir|salut|coucou|hello|hey)\b/.test(t),
     reply: () =>
-      'Bonjour, je suis Cora. Je suis un assistant automatique. Je ne remplace pas un professionnel de santé. ' +
+      'Bonjour, je suis Cora. Je suis un assistant automatique à réponses préparées à l’avance, pas une intelligence artificielle. Je ne remplace pas un professionnel de santé. ' +
       'Je peux vous aider à trouver une information, à remplir votre fiche ou à lancer le Relais.',
     actions: [
       { type: 'navigate', to: '/app/point', label: 'Faire le point' },

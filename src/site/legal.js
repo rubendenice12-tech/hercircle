@@ -1,7 +1,7 @@
 // Mentions légales et confidentialité : contenu partagé par le site, l'application et le thème WordPress
 // (le thème en garde une copie dans wordpress/hercircle/content/mentions-legales.html).
 export const LEGAL = {
-  maj: '30 décembre 2026',
+  maj: '2 janvier 2027',
   sections: [
     {
       titre: 'Éditeur',
@@ -18,8 +18,8 @@ export const LEGAL = {
       titre: 'Statut du site',
       lignes: [
         'Ce site et cette application sont un prototype réalisé dans le cadre de la SAE « Développement d’un projet digital » (BUT Techniques de Commercialisation, IUT de Cannes, 2026-2027).',
-        'Les professionnels, témoignages et tarifs affichés sont fictifs. Aucun paiement réel n’est possible.',
-        'hercircle n’est pas un service d’urgence et ne remplace pas un avis médical. En cas de danger immédiat, appelez le 15 ou le 112. Le 3114 est gratuit et ouvert jour et nuit.',
+        'Les professionnels, partenariats, créneaux, témoignages et messages du forum affichés sont fictifs. Aucun paiement réel n’est possible.',
+        'hercircle n’est pas un service d’urgence et ne remplace pas un avis médical. En cas de danger immédiat, appelez le 15, le 17 ou le 112. Le 3114 (détresse) et le 3919 (violences) sont gratuits et ouverts jour et nuit.',
       ],
     },
     {
@@ -41,7 +41,8 @@ export const LEGAL = {
       titre: 'Vos données',
       lignes: [
         'Aucun compte n’est nécessaire. Vos réponses ne sont enregistrées qu’avec votre accord, donné par une case à cocher séparée, jamais cochée d’avance. Vous pouvez aussi continuer sans enregistrer, et retirer votre accord à tout moment depuis le Profil sans perdre l’accès à l’orientation.',
-        'Vos réponses, votre fiche, vos dates de règles, votre humeur, votre journal, vos messages du forum et vos réglages restent sur votre appareil (stockage local du navigateur). Dans le prototype, rien n’est publié ni envoyé.',
+        'Vos réponses, votre fiche, votre humeur, votre journal, votre plan de sécurité, vos messages du forum et vos réglages restent sur votre appareil (stockage local du navigateur). Dans le prototype, rien n’est publié ni envoyé.',
+        'Coffre-fort. Les photos ajoutées au coffre-fort restent sur votre appareil. Elles sont chiffrées avec un code que vous choisissez et que hercircle ne connaît pas : sans ce code, personne ne peut les lire, et un code oublié oblige à vider le coffre. Effacer les données du navigateur supprime aussi le coffre.',
         'Responsable du traitement : hercircle, représentée par son président. Un délégué à la protection des données, externe, sera désigné avant le lancement.',
         'Les messages envoyés au chatbot et les demandes faites à l’API sont gardés en mémoire le temps de la session, sans base de données, puis effacés. Ils ne servent qu’à vous répondre. Dans la version commerciale, les durées de conservation prévues sont : messages du chatbot, 30 jours ; suivi à sept jours, 12 mois ; compte, jusqu’à sa suppression ou après 2 ans sans activité ; paiement, 10 ans (obligation légale).',
         'Les entreprises et mutuelles partenaires ne reçoivent que des chiffres groupés, et aucun résultat en dessous de dix personnes. Aucune donnée n’est vendue : la loi interdit de céder des données de santé.',
@@ -53,13 +54,16 @@ export const LEGAL = {
       titre: 'Conditions d’utilisation (extraits)',
       lignes: [
         'Objet. hercircle aide l’utilisatrice à faire le point, à préparer un rendez-vous et à trouver un professionnel. Le service ne remplace pas une consultation.',
-        'Accès. Le service est accessible dès 16 ans. L’abonnement Premium est réservé aux personnes majeures.',
+        'Accès. Le service est réservé aux personnes majeures. Il s’adresse surtout aux femmes de 18 à 45 ans.',
         'Urgence. hercircle n’est pas un service d’urgence. En cas de danger immédiat, appelez le 15 ou le 112. Le 3114 est joignable à tout moment en cas d’idées suicidaires.',
-        'Chatbot. Cora est un assistant automatique. Ses réponses peuvent contenir des erreurs et ne constituent pas un avis médical.',
-        'Gratuit et Premium. Faire le point, l’aide d’urgence, le mode doux, le suivi du cycle de base, le forum, la newsletter, l’annuaire et la prise de rendez-vous sont gratuits. Le Premium est un abonnement (7,99 € par mois ou 59,99 € par an) : suivi poussé, fiche détaillée, suivi dans la durée, compagnon IA, puis séances en visio à partir de l’année 2, réglées au professionnel sans commission.',
+        'Chatbot. Cora est un assistant automatique à réponses préparées à l’avance, sans intelligence artificielle. Elle oriente dans l’application et répond aux questions simples. Ses réponses ne constituent pas un avis médical.',
+        'Violences. La rubrique Violences oriente vers les services compétents (police, gendarmerie, 3919, associations d’aide aux victimes, médecins). Elle ne remplace ni les urgences, ni les unités médico-judiciaires, ni un avocat.',
+        'Gratuit et Premium. Faire le point, l’aide d’urgence, la rubrique Violences et le coffre-fort, l’annuaire et la prise de rendez-vous, le forum, les groupes de parole et les articles sont gratuits. Le Premium est un pack : un parcours personnalisé qui relie ces services, des rappels et un suivi dans la durée. Son contenu exact et son prix seront fixés au lancement.',
         'Abonnement. Le prix et la durée sont affichés avant le paiement. La résiliation est gratuite et se fait en ligne, avec un récapitulatif puis une confirmation. Le droit de rétractation de 14 jours s’applique dans les conditions prévues par la loi. Dans le prototype, aucun paiement n’est possible.',
         'Groupes et forum. Les propos haineux, la vente de produits et les conseils de traitement sont interdits. Une modératrice peut retirer un message et en explique la raison.',
-        'Professionnels. Chaque professionnel reste seul responsable de ses soins, de ses tarifs et de ses rendez-vous. Son abonnement est fixe (39 € par mois) : aucune commission sur les consultations, et payer ne change pas l’ordre des résultats.',
+        'Professionnels. Chaque professionnel reste seul responsable de ses soins, de ses tarifs et de ses rendez-vous. Son abonnement est fixe (39 € par mois) et rémunère un service réel (référencement, outils) : aucune commission sur les consultations, et payer ne change pas l’ordre des résultats.',
+        'Annuaire. Les fiches sont établies à partir de l’Annuaire Santé de l’Agence du numérique en santé (données ouvertes RPPS), dans le respect de leurs conditions de réutilisation et du RGPD. Aucune donnée n’est extraite automatiquement de Doctolib. Le bouton « Prendre rendez-vous » ouvre la page Doctolib du professionnel quand il y propose la réservation ; hercircle n’est pas lié à Doctolib.',
+        'Partenaires. Certains professionnels signent une convention de partenariat et réservent des créneaux aux utilisatrices. Ce partenariat respecte leur indépendance et leur déontologie : il ne modifie ni leur place dans la liste, ni leurs tarifs.',
         'Droit applicable. Le droit français s’applique.',
       ],
     },

@@ -129,6 +129,7 @@ export default function Appointments() {
                       <div>
                         <h2 className="pro__name">{r.professional.name}</h2>
                         <p className="pro__meta">{r.professional.professionLabel} · {r.professional.city}</p>
+                        {r.slot && <p className="small" style={{ margin: '4px 0 0' }}>🤝 Créneau réservé : <strong>{r.slot}</strong></p>}
                       </div>
                     </div>
                     <button className="icon-btn" onClick={() => remove(r)} aria-label={`Retirer ${r.professional.name} de la liste`} title="Retirer">✕</button>

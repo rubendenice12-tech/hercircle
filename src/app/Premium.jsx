@@ -1,51 +1,111 @@
-// Écran « Premium » : l'essentiel est gratuit, le Premium couvre toute la santé (partie 1.8 du dossier).
-// 7,99 € par mois ou 59,99 € par an, réservé aux personnes majeures. Résiliation en ligne avec récapitulatif
-// puis confirmation (partie 3.9). Prototype : l'activation est simulée, aucun paiement n'est demandé.
+// Écran « Premium » : un pack qui relie les services en un parcours personnalisé, avec des rappels
+// (partie 9.B du dossier). L'essentiel reste gratuit. Le contenu exact et le prix seront fixés au lancement.
+// Résiliation en ligne avec récapitulatif puis confirmation. Prototype : l'essai est simulé, sans paiement.
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useStore, useToast } from '../lib/store.jsx';
 
-export const PLANS = {
-  mois: { label: 'Mensuel', price: '7,99 €', per: 'par mois', note: 'Sans engagement' },
-  an: { label: 'Annuel', price: '59,99 €', per: 'par an', note: 'Soit 5 € par mois, 37 % moins cher' },
-};
-
 const ROWS = [
-  ['Faire le point, aide d’urgence, mode doux', 'Oui', 'Oui'],
-  ['Forum modéré et newsletter', 'Oui', 'Oui'],
-  ['Annuaire vérifié et prise de rendez-vous', 'Oui', 'Oui'],
-  ['Exercices, humeur, journal, groupes de parole', 'Oui', 'Oui'],
-  ['Suivi du cycle et des règles', 'De base', 'Poussé : symptômes, humeur, bilans'],
-  ['Fiche de rendez-vous', 'Version simple', 'Version détaillée, avec historique'],
+  ['Faire le point, aide d’urgence, rubrique Violences et coffre-fort', 'Oui', 'Oui'],
+  ['Annuaire, prise de rendez-vous, créneaux des partenaires', 'Oui', 'Oui'],
+  ['Forum, groupes de parole, articles, assistant Cora', 'Oui', 'Oui'],
+  ['Exercices, humeur, journal', 'Oui', 'Oui'],
   ['Suivi après le rendez-vous', 'Un message à sept jours', 'Suivi dans la durée'],
-  ['Compagnon IA 24 h/24', 'Non', 'Oui, avec rappels des consignes du médecin'],
-  ['Psy en ligne et Gynéco express (visio)', 'Non', 'Dès l’année 2'],
+  ['Un parcours personnalisé qui relie tout', 'Non', 'Oui'],
+  ['Rappels et notifications', 'Non', 'Oui, réglables'],
 ];
+
+const REMINDERS = [
+  ['parcours', 'Me rappeler la prochaine étape de mon parcours', 'Une fois par semaine'],
+  ['rdv', 'Me rappeler de prendre ou de confirmer un rendez-vous', 'Trois jours après mon choix'],
+  ['humeur', 'M’inviter à noter mon humeur', 'Chaque soir à 20 h'],
+  ['groupe', 'Me rappeler mes groupes de parole', 'La veille et une heure avant'],
+];
+
+// Étapes du parcours, selon ce qui amène l'utilisatrice (Mon point) et ce qu'elle a déjà fait.
+function parcours(state) {
+  const reason = state.answers?.reason;
+  const first = {
+    violences: [['Lire les contacts et les démarches', '/app/violences', false], ['Créer mon coffre-fort', '/app/coffre', false]],
+    moral: [['Faire un exercice pour souffler', '/app/exercices', Object.keys(state.exercisesDone || {}).length > 0]],
+    regles: [['Lire « Règles douloureuses : quand consulter ? »', '/app/ressources?article=res-11', state.readArticles.includes('res-11')]],
+    menopause: [['Lire « Ménopause : à qui en parler ? »', '/app/ressources?article=res-12', state.readArticles.includes('res-12')]],
+  }[reason] || [];
+  return [
+    ['Faire le point', '/app/point', !!state.checkin],
+    ...first,
+    ['Préparer ma fiche de rendez-vous', '/app/fiche', !!state.fiche?.savedAt],
+    ['Choisir un professionnel', '/app/professionnels', state.referrals.length > 0],
+    ['Rejoindre un groupe de parole', '/app/groupes', (state.groups || []).length > 0],
+    ['Lire un article pour moi', '/app/ressources', state.readArticles.length > 0],
+    ['Noter mon humeur trois jours', '/app/humeur', (state.moods || []).length >= 3],
+  ].map(([label, to, done]) => ({ label, to, done }));
+}
 
 export default function Premium() {
   const { state, update } = useStore();
   const toast = useToast();
-  const [plan, setPlan] = useState('an');
-  const [adult, setAdult] = useState(false);
   const [cancelStep, setCancelStep] = useState(0);
   const sub = state.premium;
+  const steps = parcours(state);
+  const done = steps.filter((s) => s.done).length;
+  const next = steps.find((s) => !s.done);
+  const reminders = sub?.reminders || { parcours: true, rdv: true };
 
   function activate() {
-    update({ premium: { since: new Date().toISOString(), plan } });
-    toast('Premium activé (simulation, aucun paiement)');
+    update({ premium: { since: new Date().toISOString(), reminders: { parcours: true, rdv: true } } });
+    toast('Premium activé (essai simulé, aucun paiement)');
+  }
+
+  function toggleReminder(k) {
+    update((s) => ({ premium: { ...s.premium, reminders: { ...reminders, [k]: !reminders[k] } } }));
   }
 
   function cancel() {
     update({ premium: null });
     setCancelStep(0);
-    toast('Abonnement résilié. Vous gardez toutes les fonctions gratuites.', 'info');
+    toast('Premium arrêté. Vous gardez toutes les fonctions gratuites.', 'info');
   }
 
   return (
     <div className="screen pma-page">
       <p className="eyebrow">Premium</p>
-      <h1>L’essentiel est gratuit. <em>Le Premium va plus loin.</em></h1>
-      <p className="lead">Faire le point, le forum, l’annuaire et la prise de rendez-vous restent gratuits pour toutes. Le Premium ajoute un suivi poussé de votre santé, un compagnon disponible jour et nuit, puis des séances en visio.</p>
+      <h1>L’essentiel est gratuit. <em>Le Premium vous accompagne pas à pas.</em></h1>
+      <p className="lead">Faire le point, l’annuaire, le forum, les groupes, les articles et la rubrique Violences restent gratuits pour toutes. Le Premium est un pack qui relie tout cela en un parcours fait pour vous, avec des rappels pour ne pas lâcher en route.</p>
+
+      {sub && (
+        <section className="card" aria-labelledby="path-title">
+          <div className="card__head">
+            <h2 id="path-title" className="h3">Mon parcours</h2>
+            <span className="badge">{done} / {steps.length}</span>
+          </div>
+          {next && <p className="small">Prochaine étape : <strong>{next.label}</strong></p>}
+          <ol className="path">
+            {steps.map((s, i) => (
+              <li key={s.label} className={s.done ? 'done' : ''}>
+                <Link to={s.to}><span className="relay__dot">{s.done ? '✓' : i + 1}</span>{s.label}</Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {sub && (
+        <section className="card" aria-labelledby="rem-title">
+          <h2 id="rem-title" className="h3">Mes rappels</h2>
+          <ul className="toggles">
+            {REMINDERS.map(([k, label, when]) => (
+              <li key={k}>
+                <label className="toggle-row">
+                  <span><strong>{label}</strong><small className="muted">{when}</small></span>
+                  <input type="checkbox" role="switch" checked={!!reminders[k]} onChange={() => toggleReminder(k)} />
+                </label>
+              </li>
+            ))}
+          </ul>
+          <p className="small muted" style={{ marginBottom: 0 }}>Les rappels restent discrets : ils ne mentionnent jamais votre situation. En mode discret, ils disent seulement « hercircle ».</p>
+        </section>
+      )}
 
       <div className="card">
         <table className="cmp">
@@ -61,49 +121,33 @@ export default function Premium() {
       {sub ? (
         <section className="card pma-card" aria-labelledby="sub-title">
           <span className="pma-tag">Activé</span>
-          <h2 id="sub-title" className="h3">Votre abonnement {PLANS[sub.plan]?.label.toLowerCase() || ''}</h2>
-          <p className="small">Depuis le {new Date(sub.since).toLocaleDateString('fr-FR')} · {PLANS[sub.plan]?.price} {PLANS[sub.plan]?.per}. Simulation : aucun paiement n’a été demandé.</p>
-          <div className="row">
-            <Link className="btn btn--primary" to="/app/cycle">Ouvrir mon suivi du cycle</Link>
-            {cancelStep === 0 && <button className="btn btn--soft" onClick={() => setCancelStep(1)}>Résilier</button>}
-          </div>
+          <h2 id="sub-title" className="h3">Votre Premium</h2>
+          <p className="small">Depuis le {new Date(sub.since).toLocaleDateString('fr-FR')}. Essai simulé : aucun paiement n’a été demandé.</p>
+          {cancelStep === 0 && <button className="btn btn--soft" onClick={() => setCancelStep(1)}>Arrêter le Premium</button>}
           {cancelStep === 1 && (
             <div className="card" role="alertdialog" aria-labelledby="cancel-title">
-              <h3 id="cancel-title" className="h3">Récapitulatif avant résiliation</h3>
+              <h3 id="cancel-title" className="h3">Récapitulatif avant l’arrêt</h3>
               <ul className="pma-list">
-                <li>Vous perdez le suivi poussé, la fiche détaillée et le compagnon IA.</li>
-                <li>Vous gardez tout le reste : faire le point, forum, annuaire, rendez-vous, suivi du cycle de base.</li>
+                <li>Vous perdez le parcours personnalisé, les rappels et le suivi dans la durée.</li>
+                <li>Vous gardez tout le reste : faire le point, annuaire, forum, groupes, articles, Violences et coffre-fort.</li>
                 <li>Vos données restent sur votre appareil. Rien n’est supprimé.</li>
               </ul>
               <div className="row">
-                <button className="btn btn--danger" onClick={cancel}>Confirmer la résiliation</button>
-                <button className="btn btn--soft" onClick={() => setCancelStep(0)}>Garder mon abonnement</button>
+                <button className="btn btn--danger" onClick={cancel}>Confirmer l’arrêt</button>
+                <button className="btn btn--soft" onClick={() => setCancelStep(0)}>Garder le Premium</button>
               </div>
             </div>
           )}
         </section>
       ) : (
         <section className="card pma-card" aria-labelledby="plan-title">
-          <h2 id="plan-title" className="h3">Choisir une formule</h2>
-          <div className="plan-pick" role="radiogroup" aria-label="Formule">
-            {Object.entries(PLANS).map(([k, p]) => (
-              <button key={k} role="radio" aria-checked={plan === k} className={`plan-opt${plan === k ? ' on' : ''}`} onClick={() => setPlan(k)}>
-                <span className="small">{p.label}</span>
-                <strong>{p.price}</strong>
-                <span className="small muted">{p.per} · {p.note}</span>
-              </button>
-            ))}
-          </div>
-          <label className="consent__check" style={{ marginTop: 12 }}>
-            <input type="checkbox" checked={adult} onChange={(e) => setAdult(e.target.checked)} />
-            <span>J’ai 18 ans ou plus. Le Premium est réservé aux personnes majeures.</span>
-          </label>
-          <p className="small muted">Prix et durée affichés avant le paiement. Résiliation gratuite en ligne, à tout moment. Droit de rétractation de 14 jours.</p>
-          <button className="btn btn--primary btn--lg" disabled={!adult} onClick={activate}>Activer le Premium (simulation)</button>
-          <p className="small muted" style={{ marginBottom: 0 }}>Votre entreprise ou votre mutuelle propose hercircle ? L’accès Premium peut être offert.</p>
+          <h2 id="plan-title" className="h3">Essayer le Premium</h2>
+          <p className="small">Le prix sera fixé au lancement et affiché avant tout paiement. Résiliation gratuite en ligne, à tout moment, et droit de rétractation de 14 jours.</p>
+          <button className="btn btn--primary btn--lg" onClick={activate}>Essayer le Premium (simulation)</button>
+          <p className="small muted" style={{ marginBottom: 0 }}>Votre entreprise ou votre mutuelle propose hercircle ? Le Premium peut vous être offert.</p>
         </section>
       )}
-      <p className="note">Prototype étudiant : l’activation est simulée et aucun paiement n’est demandé. Le compagnon IA et la visio sont prévus dans la version commerciale.</p>
+      <p className="note">Prototype étudiant : l’essai est simulé et aucun paiement n’est demandé. Les rappels s’affichent dans l’application ; les notifications du téléphone sont prévues dans la version commerciale.</p>
     </div>
   );
 }

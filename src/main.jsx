@@ -15,7 +15,8 @@ import Resources from './app/Resources.jsx';
 import Profile from './app/Profile.jsx';
 import Legal from './app/Legal.jsx';
 import Premium from './app/Premium.jsx';
-import Cycle from './app/Cycle.jsx';
+import Violences from './app/Violences.jsx';
+import Vault from './app/Vault.jsx';
 import Forum from './app/Forum.jsx';
 import Supports from './app/Supports.jsx';
 import Exercises from './app/Exercises.jsx';
@@ -41,7 +42,9 @@ createRoot(document.getElementById('root')).render(
             <Route path="profil" element={<Profile />} />
             <Route path="premium" element={<Premium />} />
             <Route path="pma" element={<Navigate to="/app/premium" replace />} />
-            <Route path="cycle" element={<Cycle />} />
+            <Route path="cycle" element={<Navigate to="/app/ressources?tag=regles" replace />} />
+            <Route path="violences" element={<Violences />} />
+            <Route path="coffre" element={<Vault />} />
             <Route path="forum" element={<Forum />} />
             <Route path="accompagnements" element={<Supports />} />
             <Route path="exercices" element={<Exercises />} />

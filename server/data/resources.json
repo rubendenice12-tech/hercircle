@@ -195,7 +195,7 @@
     "body": [
       "Beaucoup de femmes ont mal au ventre pendant leurs règles. On parle de signal d’alerte quand la douleur vous empêche d’aller en cours ou au travail, résiste aux antidouleurs habituels, ou s’accompagne de douleurs pendant les rapports, en allant aux toilettes ou en dehors des règles.",
       "Ces signes peuvent évoquer une endométriose, une maladie qui touche environ une femme sur dix. Le diagnostic prend souvent plusieurs années, en partie parce que la douleur est banalisée.",
-      "Avant le rendez-vous, notez la date de vos règles, les jours où vous avez mal, ce que la douleur vous empêche de faire et ce que vous avez déjà essayé. Le suivi du cycle de hercircle et la fiche de rendez-vous vous y aident.",
+      "Avant le rendez-vous, notez la date de vos règles, les jours où vous avez mal, ce que la douleur vous empêche de faire et ce que vous avez déjà essayé. La fiche de rendez-vous de hercircle vous aide à ne rien oublier.",
       "Une sage-femme, un médecin généraliste ou un gynécologue peut vous examiner et vous orienter. Si la douleur est brutale et très intense, ou s’accompagne de fièvre, appelez le 15."
     ],
     "tags": [
@@ -204,7 +204,17 @@
     "pregnancyContent": false,
     "reviewedBy": "Comité santé hercircle (relecture fictive pour le prototype)",
     "reviewedAt": "2026-12-30",
-    "readingMinutes": 3
+    "readingMinutes": 3,
+    "sources": [
+      {
+        "label": "Endométriose, sur ameli.fr (Assurance maladie)",
+        "url": "https://www.ameli.fr"
+      },
+      {
+        "label": "Santé.fr, le service public d’information en santé",
+        "url": "https://www.sante.fr"
+      }
+    ]
   },
   {
     "id": "res-12",
@@ -222,6 +232,102 @@
     "pregnancyContent": false,
     "reviewedBy": "Comité santé hercircle (relecture fictive pour le prototype)",
     "reviewedAt": "2026-12-30",
-    "readingMinutes": 3
+    "readingMinutes": 3,
+    "sources": [
+      {
+        "label": "Ménopause, sur ameli.fr (Assurance maladie)",
+        "url": "https://www.ameli.fr"
+      }
+    ]
+  },
+  {
+    "id": "res-13",
+    "title": "Violences : les démarches pour porter plainte",
+    "summary": "Se mettre à l’abri, se faire soigner, garder des preuves, porter plainte : les étapes, à votre rythme.",
+    "body": [
+      "Si vous êtes en danger, appelez le 17 ou le 112. Par SMS, le 114 fonctionne aussi si vous ne pouvez pas parler. Le 3919 écoute et conseille les femmes victimes de violences, gratuitement et de façon anonyme, jour et nuit.",
+      "Consultez un médecin, ou allez aux urgences, même si vous ne savez pas encore si vous porterez plainte. Il peut vous soigner, décrire vos blessures dans un certificat médical et, selon les circonstances, faire des prélèvements. Le plus tôt est le mieux, mais des preuves peuvent rester utiles après quelques jours : n’y renoncez pas parce que du temps a passé.",
+      "Gardez ce qui peut servir de preuve : photos de blessures, messages, courriels, témoignages, certificats. Le coffre-fort de hercircle permet de garder des photos sur votre appareil, protégées par un code.",
+      "Vous pouvez porter plainte dans n’importe quel commissariat ou gendarmerie : ils ne peuvent pas refuser de l’enregistrer. Vous pouvez aussi écrire au procureur de la République. Une association d’aide aux victimes (France Victimes, 116 006) peut vous accompagner gratuitement.",
+      "Vous n’êtes pas obligée de tout faire le même jour. Un médecin, une psychologue ou une association peut vous aider à décider de la suite."
+    ],
+    "tags": [
+      "violences",
+      "droits"
+    ],
+    "pregnancyContent": false,
+    "reviewedBy": "Comité santé hercircle (relecture fictive pour le prototype)",
+    "reviewedAt": "2027-01-02",
+    "readingMinutes": 4,
+    "sources": [
+      {
+        "label": "Arrêtons les violences (gouvernement)",
+        "url": "https://arretonslesviolences.gouv.fr"
+      },
+      {
+        "label": "Porter plainte, sur service-public.fr",
+        "url": "https://www.service-public.fr"
+      },
+      {
+        "label": "France Victimes",
+        "url": "https://www.france-victimes.fr"
+      }
+    ]
+  },
+  {
+    "id": "res-14",
+    "title": "Vie sexuelle et contraception : les bonnes sources",
+    "summary": "Premiers rapports, changements du corps, choix d’une contraception : où trouver une information fiable.",
+    "body": [
+      "Les questions sur la sexualité et la contraception sont normales, à tout âge. Il existe plusieurs méthodes : pilule, stérilet (DIU), implant, anneau, patch, préservatif… Chacune a ses avantages, et la bonne dépend de vous.",
+      "Une sage-femme, un médecin généraliste ou un gynécologue peut vous conseiller et vous prescrire une contraception. Les centres de santé sexuelle proposent aussi des consultations gratuites et confidentielles.",
+      "En cas d’oubli de pilule ou de rapport non protégé, la contraception d’urgence est disponible en pharmacie, sans ordonnance. Plus elle est prise tôt, plus elle est efficace.",
+      "hercircle ne traite pas ces sujets en détail : les sources ci-dessous, écrites par des professionnels, vont plus loin."
+    ],
+    "tags": [
+      "sexualite"
+    ],
+    "pregnancyContent": false,
+    "reviewedBy": "Comité santé hercircle (relecture fictive pour le prototype)",
+    "reviewedAt": "2027-01-02",
+    "readingMinutes": 3,
+    "sources": [
+      {
+        "label": "QuestionSexualité (Santé publique France)",
+        "url": "https://questionsexualite.fr"
+      },
+      {
+        "label": "Contraception, sur ameli.fr",
+        "url": "https://www.ameli.fr"
+      }
+    ]
+  },
+  {
+    "id": "res-15",
+    "title": "Règles, cycle et symptômes : où s’informer ?",
+    "summary": "Cycle irrégulier, retard, syndrome prémenstruel : les repères et les applications dédiées.",
+    "body": [
+      "Un cycle dure en général entre 21 et 35 jours, et il peut varier d’un mois à l’autre. Des règles irrégulières ne sont pas toujours inquiétantes, surtout les premières années ou à l’approche de la ménopause.",
+      "Pour suivre vos règles au jour le jour, des applications dédiées existent. hercircle ne propose pas de suivi du cycle : il se concentre sur le moral, l’orientation et l’accompagnement.",
+      "Parlez-en à une sage-femme, un médecin ou un gynécologue si vos règles s’arrêtent plusieurs mois, deviennent très abondantes, très douloureuses, ou si des saignements surviennent entre les règles.",
+      "Les sources ci-dessous donnent des informations vérifiées sur le cycle et ses symptômes."
+    ],
+    "tags": [
+      "regles"
+    ],
+    "pregnancyContent": false,
+    "reviewedBy": "Comité santé hercircle (relecture fictive pour le prototype)",
+    "reviewedAt": "2027-01-02",
+    "readingMinutes": 3,
+    "sources": [
+      {
+        "label": "Santé.fr, le service public d’information en santé",
+        "url": "https://www.sante.fr"
+      },
+      {
+        "label": "QuestionSexualité (Santé publique France)",
+        "url": "https://questionsexualite.fr"
+      }
+    ]
   }
 ]

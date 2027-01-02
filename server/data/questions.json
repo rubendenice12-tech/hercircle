@@ -4,12 +4,16 @@
     "label": "Qu’est-ce qui vous amène aujourd’hui ?",
     "options": [
       {
-        "value": "regles",
-        "label": "Mes règles, des douleurs ou ma contraception"
-      },
-      {
         "value": "moral",
         "label": "Le stress, le moral ou la fatigue"
+      },
+      {
+        "value": "violences",
+        "label": "Des violences (physiques, sexuelles ou psychologiques)"
+      },
+      {
+        "value": "regles",
+        "label": "Mon suivi gynécologique, mes règles ou ma contraception"
       },
       {
         "value": "pma",

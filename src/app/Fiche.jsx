@@ -12,6 +12,7 @@ const DEFAULT_QUESTIONS = [
 ].join('\n');
 
 const SUGGESTIONS = {
+  violences: ['Pouvez-vous constater mes blessures et me faire un certificat ?', 'Vers qui me tourner pour porter plainte ?', 'Pouvez-vous m’orienter vers une psychologue ou une association ?'],
   regles: ['Mes douleurs sont-elles normales ?', 'Faut-il faire des examens ?', 'Quelle contraception me conviendrait ?'],
   moral: ['Est-ce que je devrais voir un psychologue ?', 'Comment mieux dormir ?', 'Puis-je être arrêtée si je suis épuisée ?'],
   menopause: ['Ces symptômes viennent-ils de la ménopause ?', 'Quels traitements existent ?', 'Quels examens faire à mon âge ?'],

@@ -1,7 +1,8 @@
 // Site vitrine (partie 7.3 et annexe J) : Accueil, Comment ça marche, L'application, Ressources,
 // Entreprises et mutuelles, Professionnels, Tarifs, Contact.
-// Positionnement (partie 6.7) : l'application santé tout-en-un des femmes, qui suit leur cycle, les accompagne
-// et les mène jusqu'au bon professionnel. L'essentiel est gratuit, le Premium va plus loin.
+// Positionnement : une application consacrée avant tout à la santé mentale des femmes (18-45 ans surtout),
+// qui les aide à trouver vite le bon professionnel, à échanger entre elles et à agir face aux violences.
+// L'essentiel est gratuit ; le Premium relie tout en un parcours personnalisé.
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useReveal } from '../lib/store.jsx';
@@ -18,15 +19,15 @@ const NAV = [
 ];
 
 const HERO_MESSAGES = [
+  ['Gynécologue partenaire · Cannes', 'Créneau réservé · cette semaine'],
   ['Psychologue · Lyon', 'Remboursé · cette semaine'],
-  ['Sage-femme · Marseille', 'Secteur 1 · sous 3 jours'],
-  ['Gynécologue · Paris', 'Téléconsultation possible'],
+  ['Sage-femme · Cannes', 'Secteur 1 · sous 3 jours'],
 ];
 
 const STATS = [
-  { value: 10, prefix: '1 sur ', label: 'Environ une femme sur dix a une endométriose.' },
-  { value: 6, prefix: '1 sur ', label: 'Une femme sur six a des symptômes de dépression deux mois après son accouchement.' },
-  { value: 17, suffix: ',2 millions', label: 'de femmes de plus de 45 ans sont concernées par la ménopause.' },
+  { value: 22, suffix: ' jours', label: 'de délai médian pour un rendez-vous chez un gynécologue, contre 3 jours chez un généraliste.' },
+  { value: 70, suffix: ' %', label: 'des rendez-vous chez un gynécologue sont obtenus après plus de sept jours.' },
+  { value: 53, suffix: ' %', label: 'des femmes interrogées ont déjà reporté ou abandonné des soins gynécologiques.' },
 ];
 
 const STEPS = [
@@ -38,26 +39,27 @@ const STEPS = [
 
 const QUOTES = [
   ['J’étais épuisée et anxieuse depuis des mois. En dix minutes, j’avais un nom de psychologue et un rendez-vous.', 'Camille, 27 ans · stress et anxiété'],
-  ['J’avais mal à chaque cycle sans oser en parler. Le suivi de mes règles et la fiche m’ont aidée à être prise au sérieux.', 'Claire, 34 ans · règles douloureuses'],
+  ['Je ne savais pas par où commencer pour porter plainte. La rubrique Violences m’a expliqué chaque étape, à mon rythme.', 'Lou, 26 ans · violences dans le couple'],
   ['La fiche m’a évité de tout oublier devant la sage-femme. J’ai enfin posé mes questions.', 'Sarah, 29 ans · après l’accouchement'],
   ['Le mode doux a tout changé : plus de photos de bébés après ma fausse couche.', 'Inès, 31 ans · après une perte'],
 ];
 
 const FAQ = [
-  ['Est-ce gratuit ?', 'L’essentiel, oui : faire le point, le suivi du cycle, le forum, l’annuaire et la prise de rendez-vous sont gratuits. Le Premium (7,99 € par mois, ou 59,99 € par an) ajoute un suivi poussé, une fiche détaillée et un compagnon IA.'],
-  ['À qui s’adresse hercircle ?', 'À toutes les femmes, des premières années de cycle à la ménopause : règles, douleurs, contraception, moral, désir d’enfant, grossesse, après une perte. Le service est accessible dès 16 ans ; le Premium est réservé aux personnes majeures.'],
+  ['Est-ce gratuit ?', 'L’essentiel, oui : faire le point, l’annuaire et la prise de rendez-vous, le forum, les groupes de parole, les articles et la rubrique Violences sont gratuits. Le Premium, un pack qui relie tout en un parcours personnalisé avec des rappels, aura un prix fixé au lancement.'],
+  ['À qui s’adresse hercircle ?', 'Aux femmes adultes, surtout de 18 à 45 ans : stress, moral, violences, suivi gynécologique, désir d’enfant et PMA, grossesse, après une perte, ménopause. Le service est réservé aux personnes majeures.'],
   ['Dois-je créer un compte ?', 'Non. Vous pouvez faire le point sans compte. Vos réponses restent sur votre appareil.'],
-  ['Le chatbot peut-il me dire ce que j’ai ?', 'Non. Il donne des informations générales et vous aide à trouver un professionnel. Il ne pose jamais de diagnostic.'],
+  ['Le chatbot est-il une intelligence artificielle ?', 'Non. Cora répond avec des messages écrits à l’avance, à faire relire par des professionnels. Elle vous dirige au bon endroit de l’application et répond aux questions simples. Elle ne pose jamais de diagnostic.'],
+  ['Que fait hercircle face aux violences ?', 'La rubrique Violences donne les bons contacts (17, 3919, 116 006…) et explique les démarches : consulter un médecin, garder des preuves, porter plainte. Un coffre-fort protégé par un code garde vos photos sur votre appareil. hercircle oriente ; il ne remplace ni les urgences ni la police.'],
   ['Mon employeur peut-il voir mes réponses ?', 'Non. Il ne sait pas non plus si vous utilisez le service.'],
-  ['Comment les professionnels sont-ils choisis ?', 'Nous vérifions leur identité et leur enregistrement. Le classement dépend de vos critères, pas de leur abonnement.'],
+  ['Comment les professionnels sont-ils choisis ?', 'Nous partons de l’Annuaire Santé officiel (données ouvertes RPPS) et vérifions leur identité. Certains sont partenaires et réservent des créneaux à nos utilisatrices ; ce partenariat ne change pas leur place dans la liste. Quand un professionnel réserve sur Doctolib, le bouton « Prendre rendez-vous » y mène directement.'],
   ['Et si quelqu’un regarde mon écran ?', 'Le bouton « Sortie rapide » (ou trois appuis sur Échap) quitte le site immédiatement. Le mode discret retire les mots de santé du titre et des notifications.'],
   ['Puis-je tout supprimer ?', 'Oui, en un geste depuis votre profil.'],
 ];
 
-const PLANS = (yearly) => [
-  { name: 'Gratuit', price: '0 €', for: 'Pour toutes les femmes', items: ['Faire le point et aide d’urgence', 'Suivi du cycle et des règles', 'Forum modéré et newsletter', 'Annuaire vérifié et rendez-vous', 'Fiche de rendez-vous simple'], cta: 'Commencer', to: '/app' },
-  { name: 'Premium', price: yearly ? '5 € / mois' : '7,99 € / mois', sub: yearly ? 'soit 59,99 € par an' : 'sans engagement', for: 'Toute votre santé, plus loin', items: ['Suivi poussé : symptômes, humeur, bilans', 'Fiche détaillée, avec historique', 'Suivi dans la durée après le rendez-vous', 'Compagnon IA 24 h/24', 'Psy en ligne et Gynéco express, dès l’année 2'], cta: 'Découvrir le Premium', to: '/app/premium', featured: true },
-  { name: 'Professionnels', price: '39 € / mois', sub: 'sans commission', for: 'Sages-femmes, psychologues…', items: ['Fiche vérifiée', 'Disponibilités', 'Patientes mieux préparées'], cta: 'Nous écrire', href: '#contact' },
+const PLANS = [
+  { name: 'Gratuit', price: '0 €', for: 'Pour toutes les femmes', items: ['Faire le point et aide d’urgence', 'Rubrique Violences et coffre-fort', 'Forum, groupes de parole, articles', 'Annuaire et prise de rendez-vous', 'Fiche de rendez-vous'], cta: 'Commencer', to: '/app' },
+  { name: 'Premium', price: 'Au lancement', sub: 'prix fixé avant le lancement', for: 'Un parcours rien que pour vous', items: ['Un parcours personnalisé qui relie tout', 'Rappels et notifications réglables', 'Suivi dans la durée après le rendez-vous', 'Offert par certaines entreprises et mutuelles'], cta: 'Essayer le Premium', to: '/app/premium', featured: true },
+  { name: 'Professionnels', price: '39 € / mois', sub: 'sans commission', for: 'Gynécologues, sages-femmes, psys…', items: ['Fiche vérifiée (RPPS)', 'Lien vers votre page Doctolib', 'Partenariat : créneaux réservés'], cta: 'Nous écrire', href: '#contact' },
   { name: 'Entreprises', price: 'Dès 3 000 €', sub: 'offre pilote', for: 'Employeurs et mutuelles', items: ['Accès Premium offert aux salariées', 'Bilan anonyme', 'Guide RH'], cta: 'Recevoir le dossier', href: '#contact' },
 ];
 
@@ -215,7 +217,6 @@ export default function Site() {
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [msg, setMsg] = useState(0);
-  const [yearly, setYearly] = useState(true);
   const [active, setActive] = useState('');
   useReveal();
 
@@ -265,9 +266,9 @@ export default function Site() {
         <section id="accueil" className="hero">
           <div className="wrap hero__grid">
             <div className="hero__copy">
-              <p className="eyebrow">L’application santé tout-en-un des femmes</p>
+              <p className="eyebrow">La santé mentale des femmes</p>
               <h1>Un cercle de soutien, <em>à chaque étape.</em></h1>
-              <p className="lead">Suivre votre cycle, prendre soin de votre moral, trouver le bon professionnel et prendre rendez-vous : hercircle vous accompagne, des premières règles à la ménopause.</p>
+              <p className="lead">Faire le point, trouver vite le bon professionnel, échanger avec d’autres femmes et savoir quoi faire face aux violences : hercircle prend soin de votre moral, à chaque étape de votre vie.</p>
               <div className="row">
                 <Link className="btn btn--primary btn--lg" to="/app/point">Faire le point gratuitement</Link>
                 <a className="btn btn--ghost btn--lg" href="#application">Découvrir l’application</a>
@@ -276,7 +277,7 @@ export default function Site() {
             </div>
             <div className="orbit" aria-hidden="true">
               <div className="orbit__ring">
-                <span className="orbit__dot orbit__dot--1">🩸</span>
+                <span className="orbit__dot orbit__dot--1">🛡️</span>
                 <span className="orbit__dot orbit__dot--2">💬</span>
                 <span className="orbit__dot orbit__dot--3">🤝</span>
                 <span className="orbit__dot orbit__dot--4">📝</span>
@@ -294,7 +295,7 @@ export default function Site() {
           <div className="wrap">
             <div className="section__head reveal">
               <p className="eyebrow">Pourquoi hercircle</p>
-              <h2 id="stats-title">Ce n’est pas rare. Et pourtant, on reste souvent seule.</h2>
+              <h2 id="stats-title">Trouver vite le bon professionnel reste difficile.</h2>
             </div>
             <div className="stats">
               {STATS.map((s, i) => (
@@ -304,7 +305,7 @@ export default function Site() {
                 </div>
               ))}
             </div>
-            <p className="source">Sources : Santé.fr (endométriose), Santé publique France (16,7 % des femmes ayant accouché en 2021, Enquête nationale périnatale), ministère de la Santé (ménopause).</p>
+            <p className="source">Sources : Fondation Jean-Jaurès, analyse de données Doctolib, données 2023 (délais observés sur la plateforme) ; enquête IFOP pour Qare, 2025 (déclaratif). Ces chiffres ne mesurent pas la même chose et ne se comparent pas directement.</p>
           </div>
         </section>
 
@@ -316,28 +317,28 @@ export default function Site() {
           <div className="wrap pma">
             <div className="pma__copy reveal">
               <p className="eyebrow">L’application</p>
-              <h2 id="app-title">Tout votre parcours santé, <em>au même endroit</em></h2>
-              <p>Les besoins changent tout au long de la vie. hercircle reste la même application : vous n’avez pas à recommencer ailleurs quand votre vie change. La santé mentale est présente à chaque étape.</p>
+              <h2 id="app-title">Votre moral d’abord, <em>et le bon professionnel</em></h2>
+              <p>hercircle se concentre sur l’essentiel : la santé mentale, l’accès rapide à un professionnel et l’aide face aux violences. Pour tout le reste, des articles écrits par des professionnels.</p>
               <ul className="checks">
-                <li>Le suivi du cycle et des règles, avec la date estimée des prochaines</li>
-                <li>Une rubrique Accompagnements qui vous mène au bon onglet en un geste</li>
-                <li>Un forum modéré, des groupes de parole, des exercices et un journal</li>
-                <li>Un annuaire de professionnels vérifiés, et un suivi sept jours après</li>
-                <li>Le mode doux après une perte de grossesse</li>
+                <li>Un espace pour le moral : forum, groupes de parole suggérés pour vous, exercices et journal</li>
+                <li>Une rubrique Violences : les bons contacts, les démarches pour porter plainte et un coffre-fort caché pour vos photos</li>
+                <li>Un annuaire de gynécologues, sages-femmes, psychologues et psychiatres, avec réservation sur Doctolib</li>
+                <li>Des médecins partenaires qui réservent des créneaux aux utilisatrices</li>
+                <li>Des articles sourcés sur tous les sujets : cycle, contraception, grossesse, ménopause, PMA</li>
               </ul>
-              <p className="pma__price"><strong>L’essentiel est gratuit.</strong> Le Premium (7,99 € par mois ou 59,99 € par an) ajoute un suivi poussé et un compagnon IA 24 h/24.</p>
+              <p className="pma__price"><strong>L’essentiel est gratuit.</strong> Le Premium relie tout en un parcours personnalisé, avec des rappels.</p>
               <div className="row">
                 <Link className="btn btn--primary" to="/app/accompagnements">Voir tous les accompagnements</Link>
-                <a className="btn btn--ghost" href="#tarifs">Voir les tarifs</a>
+                <Link className="btn btn--ghost" to="/app/violences">La rubrique Violences</Link>
               </div>
             </div>
-            <ol className="pma__steps reveal reveal-d2" aria-label="Les étapes de vie accompagnées">
+            <ol className="pma__steps reveal reveal-d2" aria-label="Les besoins accompagnés">
               {[
-                ['Cycle et contraception', 'Règles, douleurs, endométriose'],
-                ['Moral et quotidien', 'Stress, sommeil, charge mentale'],
-                ['Désir d’enfant', 'Fertilité, parcours de PMA'],
-                ['Grossesse et après', 'Suivi, post-partum, après une perte'],
-                ['Ménopause', 'Bouffées de chaleur, sommeil, moral'],
+                ['Le moral', 'Stress, anxiété, charge mentale, solitude'],
+                ['Les violences', 'Contacts, plainte, coffre-fort'],
+                ['Le suivi gynécologique', 'Trouver vite un rendez-vous'],
+                ['Les grandes étapes', 'Désir d’enfant, PMA, grossesse, après une perte'],
+                ['La ménopause', 'Moral, sommeil, à qui en parler'],
               ].map(([t, d], i) => (
                 <li key={t}><span className="pma__n">{i + 1}</span><span><b>{t}</b><small>{d}</small></span></li>
               ))}
@@ -350,7 +351,7 @@ export default function Site() {
             {[
               ['🔒', 'Nous ne vendons pas vos données.', 'Vos réponses restent sur votre appareil. Vous pouvez tout effacer en un geste.'],
               ['⚖️', 'Personne ne paie pour être en haut.', 'Le classement des professionnels dépend de vos critères, pas de leur abonnement.'],
-              ['🩺', 'Le chatbot ne remplace pas un médecin.', 'Il informe et oriente. Il ne pose jamais de diagnostic et ne conseille aucun médicament.'],
+              ['🩺', 'Cora n’est pas une intelligence artificielle.', 'Ses réponses sont écrites à l’avance avec des professionnels. Elle oriente, sans jamais poser de diagnostic.'],
             ].map(([icon, t, d], i) => (
               <div key={t} className={`trust__item reveal reveal-d${i + 1}`}>
                 <div className="trust__icon" aria-hidden="true">{icon}</div>
@@ -369,13 +370,13 @@ export default function Site() {
           <div className="wrap">
             <div className="section__head reveal">
               <p className="eyebrow">Ressources</p>
-              <h2>Des articles relus et datés</h2>
+              <h2>Des articles relus, datés et sourcés</h2>
             </div>
             <div className="cards3">
               {[
                 ['res-06', 'Mon soutien psy : comment ça marche ?', 'Des séances chez un psychologue, remboursées.', '3 min'],
-                ['res-11', 'Règles douloureuses : quand consulter ?', 'Une douleur qui empêche de vivre ne doit pas être banalisée.', '3 min'],
-                ['res-12', 'Ménopause : à qui en parler ?', 'Bouffées de chaleur, sommeil, moral : des solutions existent.', '3 min'],
+                ['res-13', 'Violences : les démarches pour porter plainte', 'Se mettre à l’abri, se faire soigner, garder des preuves.', '4 min'],
+                ['res-14', 'Vie sexuelle et contraception : les bonnes sources', 'Où trouver une information fiable, écrite par des professionnels.', '3 min'],
               ].map(([id, t, d, min], i) => (
                 <Link key={id} className={`card card--link reveal reveal-d${i + 1}`} to={`/app/ressources?article=${id}`}>
                   <h3>{t}</h3><p>{d}</p><span className="card__meta">Lecture {min} · Relu par le comité santé →</span>
@@ -397,7 +398,7 @@ export default function Site() {
             <ul className="checks reveal reveal-d2">
               <li>Accès Premium offert à toutes les salariées</li>
               <li>Bilan anonyme trimestriel</li>
-              <li>Guide RH : endométriose, ménopause, PMA, retour de congé</li>
+              <li>Guide RH : violences, charge mentale, endométriose, ménopause, PMA</li>
               <li>Aucune donnée individuelle transmise</li>
             </ul>
           </div>
@@ -407,15 +408,16 @@ export default function Site() {
           <div className="wrap split">
             <div className="reveal">
               <p className="eyebrow">Professionnels</p>
-              <h2>Recevez des patientes mieux préparées</h2>
-              <p>Sages-femmes, psychologues, gynécologues : vos patientes arrivent avec une fiche d’une page qui résume leur besoin et leurs questions.</p>
-              <p>Abonnement fixe de 39 € par mois. Aucune commission sur les consultations, aucun classement payant.</p>
-              <a className="btn btn--ghost" href="#contact">Rejoindre l’annuaire</a>
+              <h2>Rejoignez notre réseau de partenaires</h2>
+              <p>Gynécologues, sages-femmes, psychologues, psychiatres : gagnez en visibilité, et recevez des patientes qui arrivent avec une fiche d’une page. Vous êtes installé·e depuis peu ? Le réseau vous aide à vous faire connaître.</p>
+              <p>Abonnement fixe de 39 € par mois, pour le service et le référencement. Aucune commission sur les consultations, aucun classement payant.</p>
+              <a className="btn btn--ghost" href="#contact">Devenir partenaire</a>
             </div>
             <ul className="checks reveal reveal-d2">
-              <li>Identité et enregistrement vérifiés</li>
-              <li>Vos tarifs et le remboursement affichés clairement</li>
-              <li>Vos disponibilités mises à jour par vous</li>
+              <li>Fiche créée à partir de l’Annuaire Santé (RPPS)</li>
+              <li>Lien vers votre page de réservation Doctolib</li>
+              <li>Convention de partenariat : quelques créneaux réservés par semaine</li>
+              <li>Premier déploiement prévu à Cannes</li>
             </ul>
           </div>
         </section>
@@ -425,17 +427,10 @@ export default function Site() {
             <div className="section__head reveal">
               <p className="eyebrow">Tarifs</p>
               <h2>L’essentiel est gratuit</h2>
-              <p className="lead">Pour toutes les femmes. Le Premium va plus loin, et votre entreprise ou votre mutuelle peut vous l’offrir.</p>
-            </div>
-            <div className="pricing__toggle">
-              <div className="segmented" role="group" aria-label="Période de facturation">
-                <button aria-pressed={!yearly} onClick={() => setYearly(false)}>Mensuel</button>
-                <button aria-pressed={yearly} onClick={() => setYearly(true)}>Annuel</button>
-              </div>
-              {yearly && <span className="save">−37 % sur le Premium</span>}
+              <p className="lead">Pour toutes les femmes. Le Premium vous accompagne pas à pas, et votre entreprise ou votre mutuelle peut vous l’offrir.</p>
             </div>
             <div className="plans">
-              {PLANS(yearly).map((p, i) => (
+              {PLANS.map((p, i) => (
                 <div key={p.name} className={`plan reveal reveal-d${(i % 3) + 1}${p.featured ? ' plan--featured' : ''}`}>
                   {p.featured && <span className="plan__flag">Le plus complet</span>}
                   <h3>{p.name}</h3>
@@ -487,14 +482,14 @@ export default function Site() {
           <div className="foot-grid">
             <div>
               <img src="/logo.png" alt="hercircle" className="foot-logo" />
-              <p className="foot-alert"><strong>hercircle n’est pas un service d’urgence.</strong> En cas de danger immédiat, appelez le 15 ou le 112. Le 3114 est gratuit et ouvert jour et nuit.</p>
+              <p className="foot-alert"><strong>hercircle n’est pas un service d’urgence.</strong> En cas de danger immédiat, appelez le 15, le 17 ou le 112. Le 3114 (détresse) et le 3919 (violences) sont gratuits, jour et nuit.</p>
             </div>
             <div>
               <h3>Le service</h3>
               <ul>
                 <li><Link to="/app">Ouvrir l’application</Link></li>
                 <li><Link to="/app/point">Faire le point</Link></li>
-                <li><Link to="/app/cycle">Mon cycle</Link></li>
+                <li><Link to="/app/violences">Violences</Link></li>
                 <li><Link to="/app/premium">Premium</Link></li>
                 <li><Link to="/app/ressources">Ressources</Link></li>
               </ul>

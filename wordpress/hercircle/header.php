@@ -3,7 +3,7 @@
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="hercircle, l’application santé tout-en-un des femmes : suivre son cycle, être accompagnée et trouver le bon professionnel, des premières règles à la ménopause.">
+	<meta name="description" content="hercircle aide les femmes à prendre soin de leur santé mentale : faire le point, trouver vite le bon professionnel, échanger entre femmes et être accompagnée face aux violences.">
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>

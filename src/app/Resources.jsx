@@ -5,7 +5,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { useStore, useToast } from '../lib/store.jsx';
 
-const TAGS = { regles: 'Règles et douleurs', menopause: 'Ménopause', stress: 'Stress et anxiété', sommeil: 'Sommeil', moral: 'Moral', travail: 'Travail et charge mentale', pma: 'PMA', perte: 'Après une perte', 'post-partum': 'Après l’accouchement', droits: 'Droits' };
+const TAGS = { violences: 'Violences', sexualite: 'Vie sexuelle et contraception', regles: 'Règles et cycle', menopause: 'Ménopause', stress: 'Stress et anxiété', sommeil: 'Sommeil', moral: 'Moral', travail: 'Travail et charge mentale', pma: 'PMA', perte: 'Après une perte', 'post-partum': 'Après l’accouchement', droits: 'Droits' };
 
 function ReadingBar() {
   const [w, setW] = useState(0);
@@ -76,6 +76,12 @@ export default function Resources() {
           <button className="btn btn--soft btn--sm" aria-pressed={saved} onClick={() => save(article.id)}>{saved ? '★ Enregistré' : '☆ Enregistrer'}</button>
         </div>
         <div className="article">{article.body.map((p, i) => <p key={i}>{p}</p>)}</div>
+        {article.sources?.length > 0 && (
+          <div className="card sources">
+            <h2 className="h3">Pour aller plus loin</h2>
+            <ul>{article.sources.map((s) => <li key={s.label}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a></li>)}</ul>
+          </div>
+        )}
         <div className="card">
           <p>Cet article donne des informations générales. Il ne remplace pas l’avis d’un professionnel.</p>
           <Link className="btn btn--primary btn--sm" to="/app/professionnels">Trouver un professionnel</Link>
