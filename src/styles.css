@@ -831,3 +831,20 @@ a.chip { text-decoration: none; display: inline-flex; align-items: center; gap: 
 .fiche__private { background: var(--surface-2); border-radius: 12px; padding: 12px; }
 @media (max-width: 420px) { .scale { grid-template-columns: repeat(6, 1fr); } }
 .fiche textarea { resize: none; overflow: hidden; }
+
+/* Onglet « Plus » : seulement sur téléphone, ouvre la liste des autres rubriques */
+.app__navmore { display: none; background: none; border: 0; font: inherit; cursor: pointer; }
+.overlay--sheet { place-items: end stretch; padding: 0; }
+.more-sheet { background: var(--bg, var(--surface)); border-radius: 24px 24px 0 0; padding: 18px 16px calc(24px + env(safe-area-inset-bottom)); max-height: 85vh; overflow-y: auto; animation: sheetUp 0.25s var(--ease); }
+.more-sheet__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.more-sheet__head h2 { margin: 0; font-size: 1.2rem; }
+.more-sheet__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.more-sheet__link { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px; min-height: 86px; border-radius: 16px; background: var(--surface); border: 1.5px solid var(--line); color: var(--heading); font-weight: 700; text-decoration: none; position: relative; }
+.more-sheet__link.active { border-color: var(--accent); background: var(--accent-soft); }
+.more-sheet__link .app__navicon svg { width: 24px; height: 24px; }
+.more-sheet__badge { position: absolute; top: 10px; right: 10px; background: var(--rose); color: #fff; font-size: 0.7rem; padding: 2px 8px; border-radius: 999px; }
+@keyframes sheetUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-width: 760px) {
+  .app__navmore { display: flex; }
+}
+@media (prefers-reduced-motion: reduce) { .more-sheet { animation: none; } }

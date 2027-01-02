@@ -16,6 +16,7 @@ export const Icon = {
   heart: () => (<svg viewBox="0 0 24 24" aria-hidden="true" {...P}><path d="M12 20s-7-4.5-9-9a4.5 4.5 0 018-3 4.5 4.5 0 018 3c-2 4.5-7 9-7 9z" /></svg>),
   shield: () => (<svg viewBox="0 0 24 24" aria-hidden="true" {...P}><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z" /></svg>),
   people: () => (<svg viewBox="0 0 24 24" aria-hidden="true" {...P}><circle cx="9" cy="8" r="3.5" /><circle cx="17" cy="9" r="2.5" /><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5M15.5 14.5c2.5 0 4.5 1.5 5.5 4.5" /></svg>),
+  more: () => (<svg viewBox="0 0 24 24" aria-hidden="true" {...P}><circle cx="5" cy="12" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="19" cy="12" r="1.6" /></svg>),
   user: () => (<svg viewBox="0 0 24 24" aria-hidden="true" {...P}><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>),
 };
 
