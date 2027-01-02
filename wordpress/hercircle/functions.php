@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'HERCIRCLE_VERSION', '1.2.0' );
+define( 'HERCIRCLE_VERSION', '1.3.0' );
 define( 'HERCIRCLE_APP', 'https://hercircle-eight.vercel.app' );
 
 add_action( 'after_setup_theme', function () {

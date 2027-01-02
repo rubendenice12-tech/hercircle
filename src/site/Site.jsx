@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useReveal } from '../lib/store.jsx';
-import { QuickExitButton, ThemeButton } from '../components/ui.jsx';
+import { Icon, QuickExitButton, ThemeButton } from '../components/ui.jsx';
 import Chatbot from '../components/Chatbot.jsx';
 
 const NAV = [
@@ -278,10 +278,10 @@ export default function Site() {
             </div>
             <div className="orbit" aria-hidden="true">
               <div className="orbit__ring">
-                <span className="orbit__dot orbit__dot--1">🛡️</span>
-                <span className="orbit__dot orbit__dot--2">💬</span>
-                <span className="orbit__dot orbit__dot--3">🤝</span>
-                <span className="orbit__dot orbit__dot--4">📝</span>
+                <span className="orbit__dot orbit__dot--1"><Icon.shield /></span>
+                <span className="orbit__dot orbit__dot--2"><Icon.chat /></span>
+                <span className="orbit__dot orbit__dot--3"><Icon.people /></span>
+                <span className="orbit__dot orbit__dot--4"><Icon.note /></span>
               </div>
               <div className="orbit__ring orbit__ring--2" />
               <div className="orbit__center">
