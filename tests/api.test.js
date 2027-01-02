@@ -81,6 +81,15 @@ test('POST /summaries crée la fiche', async () => {
   assert.equal(res.body.fields.notes, 'Test');
 });
 
+test('POST /summaries garde les sections de la fiche médicale et refuse un texte trop long', async () => {
+  const ok = await call('POST', '/summaries', { answers: ANSWERS, fields: { motif: 'Consultation du post-partum.', histoire: 'Asthénie.', inconnu: 'x' } });
+  assert.equal(ok.status, 201);
+  assert.equal(ok.body.fields.motif, 'Consultation du post-partum.');
+  assert.equal(ok.body.fields.inconnu, undefined);
+  const long = await call('POST', '/summaries', { answers: ANSWERS, fields: { motif: 'x'.repeat(401) } });
+  assert.equal(long.status, 400);
+});
+
 test('GET /professionals filtre par ville et par métier', async () => {
   const res = await call('GET', '/professionals?city=Lyon&profession=psychologue', null, null);
   assert.equal(res.status, 200);

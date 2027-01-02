@@ -37,7 +37,7 @@ export default function Checkin() {
     try {
       const res = await api.checkin(all);
       update({ healthConsent: save, answers: all, checkin: { id: res.id, urgent: res.urgent, summary: res.summary, recommended: res.recommended } });
-      if (!res.urgent) navigate('/app/resume');
+      if (!res.urgent) navigate('/app/point/precisions');
     } catch {
       setError('Vos réponses n’ont pas pu être enregistrées. Vérifiez votre connexion et réessayez.');
     } finally {
@@ -132,13 +132,13 @@ export default function Checkin() {
           Continuer sans enregistrer
         </button>
       )}
-      <p className="muted small center">Aucun nom ni détail médical n’est demandé. Astuce : touches 1 à {q.options.length} pour répondre.</p>
+      <p className="muted small center">Aucun nom n’est demandé. Ensuite, quelques précisions (facultatives) pour préparer votre fiche médicale. Astuce : touches 1 à {q.options.length} pour répondre.</p>
 
       {urgent && (
         <HelpPanel
           onClose={() => {
             setUrgent(false);
-            if (state.checkin || last) navigate('/app/resume');
+            if (state.checkin || last) navigate('/app/point/precisions');
           }}
         />
       )}

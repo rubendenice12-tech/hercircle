@@ -817,3 +817,16 @@ a.chip { text-decoration: none; display: inline-flex; align-items: center; gap: 
 .consent__check { display: flex; gap: 10px; align-items: flex-start; font-weight: 700; color: var(--heading); cursor: pointer; }
 .consent__check input { width: 22px; height: 22px; flex: none; margin-top: 1px; accent-color: var(--accent); }
 .center-block { display: block; margin: 4px auto 12px; }
+
+/* Mon point : précisions pour le médecin */
+.scale { display: grid; grid-template-columns: repeat(11, 1fr); gap: 6px; }
+.scale__btn { aspect-ratio: 1; min-height: 40px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); color: var(--heading); font-weight: 700; cursor: pointer; transition: transform 0.15s, border-color 0.15s; }
+.scale__btn:hover { transform: translateY(-2px); border-color: var(--rose-poudre); }
+.scale__btn--on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.field--inline { display: flex; align-items: center; gap: 10px; }
+.field--inline input { max-width: 140px; font-size: 1.3rem; }
+.fiche__title { font-family: 'Tenor Sans', serif; font-size: 1.25rem; margin: 0 0 4px; color: var(--heading); }
+.fiche__alert textarea, .fiche__alert .print-only { border-left: 4px solid var(--danger); }
+.fiche__foot { border-top: 1px solid var(--surface-2); padding-top: 10px; margin-top: 8px; color: var(--muted); font-size: 0.8rem; }
+.fiche__private { background: var(--surface-2); border-radius: 12px; padding: 12px; }
+@media (max-width: 420px) { .scale { grid-template-columns: repeat(6, 1fr); } }

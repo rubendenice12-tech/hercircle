@@ -27,7 +27,7 @@ export default function Summary() {
   function createFiche() {
     const fiche = state.fiche || { id: null, hidden: [], fields: {} };
     update({ fiche: { ...fiche, fields: { ...fiche.fields, situation: text } } });
-    toast('Résumé ajouté à votre fiche');
+    toast('Votre fiche médicale est prête');
     navigate('/app/fiche');
   }
 
@@ -75,7 +75,15 @@ export default function Summary() {
         <Link to="/app/point">Modifier mes réponses</Link>
       </details>
 
-      <button className="btn btn--primary btn--lg" onClick={createFiche}>Créer ma fiche →</button>
+      <div className="card">
+        <h2 className="h3">🩺 Précisions pour votre médecin</h2>
+        {Object.keys(state.details || {}).length > 0
+          ? <p className="small">Vos précisions sont prêtes : âge, symptômes, antécédents, attentes. Elles seront traduites en langage médical dans votre fiche.</p>
+          : <p className="small">Ajoutez votre âge, vos symptômes et vos attentes : la fiche sera plus complète pour votre médecin.</p>}
+        <Link className="btn btn--soft btn--sm" to="/app/point/precisions">{Object.keys(state.details || {}).length > 0 ? 'Modifier mes précisions' : 'Ajouter des précisions'}</Link>
+      </div>
+
+      <button className="btn btn--primary btn--lg" onClick={createFiche}>Créer ma fiche médicale →</button>
     </div>
   );
 }

@@ -35,6 +35,13 @@ const HELP_NUMBERS = [
   { number: '3919', label: 'Violences faites aux femmes, gratuit et anonyme' },
 ];
 
+// Sections de la fiche acceptées, avec leur longueur maximale.
+const FICHE_FIELDS = {
+  patiente: 200, motif: 400, histoire: 1000, retentissement: 400, antecedents: 1000,
+  alerte: 400, attentes: 400, parole: 600, questions: 1000,
+  situation: 600, current: 300, notes: 1000, // anciennes versions de la fiche
+};
+
 // ---------- Validation ----------
 class BadRequest extends Error {}
 
@@ -177,12 +184,13 @@ export function createApp() {
   // POST /summaries : créer la fiche
   api.post('/summaries', requireUser, (req, res) => {
     const answers = validateAnswers(req.body?.answers);
-    const fields = {
-      situation: text(req.body?.fields, 'situation', { max: 600 }) || summarize(answers),
-      questions: text(req.body?.fields, 'questions', { max: 1000 }),
-      current: text(req.body?.fields, 'current', { max: 300 }),
-      notes: text(req.body?.fields, 'notes', { max: 1000 }),
-    };
+    // Fiche de consultation : sections rédigées en langage médical (voir src/lib/medical.js).
+    const fields = {};
+    for (const [key, max] of Object.entries(FICHE_FIELDS)) {
+      const value = text(req.body?.fields, key, { max });
+      if (value) fields[key] = value;
+    }
+    if (!fields.motif && !fields.situation) fields.situation = summarize(answers);
     const summary = add(req.user.sid, 'summaries', {
       id: newId('fiche'),
       checkinId: text(req.body, 'checkinId', { max: 40 }) || null,

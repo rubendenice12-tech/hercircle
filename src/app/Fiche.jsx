@@ -1,15 +1,10 @@
-// Écran Fiche : une page, champs modifiables et supprimables, « Enregistrer ou imprimer ».
-// Interactif : brouillon gardé automatiquement, questions suggérées en un geste, copie, compteur.
+// Écran Fiche : fiche de consultation rédigée en langage médical à partir de « Mon point ».
+// Chaque section reste modifiable ou retirable. Envoi au médecin par e-mail, partage, PDF ou copie.
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { useStore, useToast } from '../lib/store.jsx';
-
-const DEFAULT_QUESTIONS = [
-  'Qu’est-ce qui m’inquiète le plus en ce moment ?',
-  'Qu’est-ce que j’ai déjà essayé, et qu’est-ce qui a aidé ?',
-  'Qu’est-ce que j’attends de ce rendez-vous ?',
-].join('\n');
+import { buildMedicalFiche, FICHE_DISCLAIMER, FICHE_SECTIONS, ficheText } from '../lib/medical.js';
 
 const SUGGESTIONS = {
   violences: ['Pouvez-vous constater mes blessures et me faire un certificat ?', 'Vers qui me tourner pour porter plainte ?', 'Pouvez-vous m’orienter vers une psychologue ou une association ?'],
@@ -21,72 +16,69 @@ const SUGGESTIONS = {
   'post-partum': ['Est-ce que ma fatigue est normale ?', 'Comment savoir si c’est une dépression post-partum ?', 'Qui peut m’aider à la maison ?'],
   autre: ['Vers qui me tourner pour cette question ?', 'Que dois-je surveiller ?'],
 };
-
-const FIELDS = [
-  { key: 'situation', label: 'Ma situation', rows: 3 },
-  { key: 'questions', label: 'Mes questions pour le rendez-vous', rows: 5 },
-  { key: 'current', label: 'Ce que j’ai déjà fait ou essayé', rows: 2 },
-  { key: 'notes', label: 'Notes personnelles', rows: 3 },
-];
 const MAX = 1000;
+
+function generate(state) {
+  return { ...buildMedicalFiche(state.answers, state.details), questions: state.fiche?.fields?.questions ?? '' };
+}
 
 export default function Fiche() {
   const { state, update } = useStore();
   const toast = useToast();
-  const initial = state.fiche?.fields || {};
-  const [fields, setFields] = useState({
-    situation: initial.situation ?? state.checkin?.summary ?? '',
-    questions: initial.questions ?? DEFAULT_QUESTIONS,
-    current: initial.current ?? (state.answers?.hasPro === 'oui' ? 'J’ai déjà un professionnel que j’apprécie.' : ''),
-    notes: initial.notes ?? '',
-  });
-  const [hidden, setHidden] = useState(state.fiche?.hidden || []);
-  const [status, setStatus] = useState(state.fiche?.savedAt ? 'saved' : '');
-  const [draftAt, setDraftAt] = useState(null);
+  const saved = state.fiche;
+  const fresh = saved?.fields?.motif !== undefined && saved.generated !== false;
+  const [fields, setFields] = useState(() => (fresh ? { ...generate(state), ...saved.fields } : generate(state)));
+  const [notes, setNotes] = useState(saved?.notes ?? '');
+  const [hidden, setHidden] = useState(fresh ? saved?.hidden || [] : []);
+  const [doctor, setDoctor] = useState(saved?.doctor ?? '');
+  const [status, setStatus] = useState(saved?.savedAt && fresh ? 'saved' : '');
   const first = useRef(true);
 
-  // Brouillon automatique sur l'appareil, une seconde après la dernière frappe.
+  // Brouillon automatique sur l'appareil, peu après la dernière frappe.
   useEffect(() => {
-    if (first.current) { first.current = false; return; }
+    if (!state.checkin) return undefined;
     const t = setTimeout(() => {
-      update((s) => ({ fiche: { ...(s.fiche || {}), fields, hidden } }));
-      setDraftAt(new Date());
-      if (status === 'saved') setStatus('');
-    }, 1000);
+      update((s) => ({ fiche: { ...(s.fiche || {}), fields, hidden, notes, doctor, generated: true } }));
+      if (!first.current && status === 'saved') setStatus('');
+      first.current = false;
+    }, first.current ? 0 : 800);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fields, hidden]);
+  }, [fields, hidden, notes, doctor]);
 
   if (!state.checkin) {
     return (
       <div className="screen screen--narrow empty">
         <div className="empty__icon" aria-hidden="true">🗒️</div>
-        <h1>Votre fiche</h1>
-        <p>Votre fiche se remplit à partir de vos réponses. Commencez par faire le point.</p>
+        <h1>Votre fiche médicale</h1>
+        <p>Votre fiche se rédige à partir de vos réponses. Commencez par faire le point.</p>
         <Link className="btn btn--primary" to="/app/point">Faire le point</Link>
       </div>
     );
   }
 
-  const visible = FIELDS.filter((f) => !hidden.includes(f.key));
+  const sections = FICHE_SECTIONS.filter((s) => !hidden.includes(s.key) && (fields[s.key]?.trim() || s.key === 'questions'));
   const suggestions = (SUGGESTIONS[state.answers?.reason] || SUGGESTIONS.autre).filter((s) => !fields.questions.includes(s));
+  const noDetails = Object.keys(state.details || {}).length === 0;
+  const text = ficheText(fields, hidden);
 
   function addQuestion(q) {
     setFields((f) => ({ ...f, questions: f.questions.trim() ? `${f.questions.trim()}\n${q}` : q }));
     toast('Question ajoutée');
   }
 
-  function removeField(f) {
-    setHidden((h) => [...h, f.key]);
-    toast(`« ${f.label} » retiré de la fiche`, 'info');
+  function regenerate() {
+    setFields(generate(state));
+    setHidden([]);
+    toast('Fiche rédigée à nouveau à partir de vos réponses');
   }
 
   async function save() {
     setStatus('saving');
-    const kept = Object.fromEntries(visible.map((f) => [f.key, fields[f.key]]));
+    const kept = Object.fromEntries(sections.map((s) => [s.key, fields[s.key]]));
     try {
       const res = await api.summary({ checkinId: state.checkin.id, answers: state.answers, fields: kept });
-      update({ fiche: { id: res.id, fields, hidden, savedAt: res.createdAt } });
+      update((s) => ({ fiche: { ...(s.fiche || {}), id: res.id, savedAt: res.createdAt } }));
       setStatus('saved');
       toast('Fiche enregistrée');
     } catch {
@@ -94,59 +86,102 @@ export default function Fiche() {
     }
   }
 
+  function email() {
+    const subject = `Fiche de consultation du ${new Date().toLocaleDateString('fr-FR')}`;
+    const to = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(doctor.trim()) ? encodeURIComponent(doctor.trim()) : '';
+    const body = `Bonjour Docteur,\n\nVoici quelques informations pour préparer notre rendez-vous.\n\n${text}\n\nBien cordialement.`;
+    window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
   async function copy() {
-    const text = visible.map((f) => `${f.label}\n${fields[f.key]}`).join('\n\n');
     try {
       await navigator.clipboard.writeText(text);
-      toast('Fiche copiée : vous pouvez la coller dans un message');
+      toast('Fiche copiée : collez-la dans un message à votre médecin');
     } catch {
       toast('La copie n’est pas possible sur cet appareil', 'info');
     }
   }
 
+  async function share() {
+    try {
+      await navigator.share({ title: 'Fiche de consultation', text });
+    } catch (e) {
+      if (e?.name !== 'AbortError') copy();
+    }
+  }
+
   return (
     <div className="screen">
-      <p className="eyebrow no-print">Étape 2 · Ma fiche</p>
-      <h1 className="no-print">Ma fiche pour le rendez-vous</h1>
-      <p className="lead no-print">Modifiez ce que vous voulez. Retirez ce que vous ne souhaitez pas montrer.</p>
+      <p className="eyebrow no-print">Étape 2 · Ma fiche médicale</p>
+      <h1 className="no-print">Ma fiche pour mon médecin</h1>
+      <p className="lead no-print">Vos réponses sont traduites en langage médical. Relisez, modifiez ou retirez ce que vous voulez, puis envoyez-la.</p>
 
-      <article className="fiche" aria-label="Fiche de rendez-vous">
+      {noDetails && (
+        <div className="card no-print">
+          <p className="small">Votre fiche est courte : ajoutez votre âge, vos symptômes et vos antécédents pour qu’elle soit utile à votre médecin.</p>
+          <Link className="btn btn--soft btn--sm" to="/app/point/precisions">Ajouter des précisions</Link>
+        </div>
+      )}
+
+      <article className="fiche" aria-label="Fiche de consultation">
         <header className="fiche__head">
           <img src="/logo.png" alt="hercircle" />
-          <span>Fiche de rendez-vous · {new Date().toLocaleDateString('fr-FR')}</span>
-          <span className="small no-print" role="status">{draftAt ? `Brouillon gardé à ${draftAt.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}` : ''}</span>
+          <span>Fiche de consultation · {new Date().toLocaleDateString('fr-FR')}</span>
         </header>
-        {visible.map((f) => (
-          <div key={f.key} className="fiche__field">
+        {sections.map((s) => (
+          <div key={s.key} className={`fiche__field${s.key === 'alerte' ? ' fiche__alert' : ''}`}>
             <div className="fiche__label">
-              <label htmlFor={`f-${f.key}`}>{f.label}</label>
-              <button className="link-btn no-print" onClick={() => removeField(f)} aria-label={`Retirer le champ « ${f.label} »`}>Retirer</button>
+              <label htmlFor={`f-${s.key}`}>{s.label}</label>
+              <button className="link-btn no-print" onClick={() => setHidden((h) => [...h, s.key])} aria-label={`Retirer « ${s.label} »`}>Retirer</button>
             </div>
-            <textarea id={`f-${f.key}`} rows={f.rows} value={fields[f.key]} maxLength={MAX} onChange={(e) => setFields({ ...fields, [f.key]: e.target.value })} />
-            <p className="counter no-print">{fields[f.key].length} / {MAX}</p>
-            {f.key === 'questions' && suggestions.length > 0 && (
+            <textarea id={`f-${s.key}`} rows={s.rows} value={fields[s.key]} maxLength={MAX} onChange={(e) => setFields({ ...fields, [s.key]: e.target.value })}
+              placeholder={s.key === 'questions' ? 'Une question par ligne' : undefined} />
+            {s.key === 'questions' && suggestions.length > 0 && (
               <div className="fiche__suggest no-print">
                 <span className="small muted">Idées :</span>
-                {suggestions.map((s) => <button key={s} className="chip" onClick={() => addQuestion(s)}>+ {s}</button>)}
+                {suggestions.map((q) => <button key={q} className="chip" onClick={() => addQuestion(q)}>+ {q}</button>)}
               </div>
             )}
-            <p className="print-only">{fields[f.key]}</p>
+            <p className="print-only">{fields[s.key]}</p>
           </div>
         ))}
         {hidden.length > 0 && (
           <p className="no-print small">
-            Champs retirés : {hidden.map((k) => FIELDS.find((f) => f.key === k).label).join(', ')}.{' '}
+            Retiré : {hidden.map((k) => FICHE_SECTIONS.find((s) => s.key === k)?.label).join(', ')}.{' '}
             <button className="link-btn" onClick={() => setHidden([])}>Tout réafficher</button>
           </p>
         )}
+        <p className="fiche__foot">{FICHE_DISCLAIMER}</p>
       </article>
 
+      <div className="fiche__private no-print">
+        <label className="field" htmlFor="f-notes">
+          <span>Mes notes personnelles (jamais envoyées)</span>
+          <textarea id="f-notes" rows={2} value={notes} maxLength={MAX} onChange={(e) => setNotes(e.target.value)} />
+        </label>
+      </div>
+
+      <section className="card no-print" aria-labelledby="send-title">
+        <h2 className="h3" id="send-title">Envoyer à mon médecin</h2>
+        <label className="field">
+          <span>Adresse e-mail de votre médecin (facultatif)</span>
+          <input type="email" value={doctor} onChange={(e) => setDoctor(e.target.value)} placeholder="cabinet@exemple.fr" autoComplete="off" />
+        </label>
+        <div className="row" style={{ marginBottom: 0 }}>
+          <button className="btn btn--primary grow" onClick={email}>✉️ Envoyer par e-mail</button>
+          {typeof navigator !== 'undefined' && navigator.share && <button className="btn btn--soft grow" onClick={share}>Partager</button>}
+          <button className="btn btn--ghost grow" onClick={() => window.print()}>Imprimer ou PDF</button>
+          <button className="btn btn--ghost grow" onClick={copy}>Copier</button>
+        </div>
+        <p className="small muted">L’e-mail s’ouvre dans votre messagerie : vous le relisez avant de l’envoyer. Pour plus de confidentialité, envoyez le PDF par la messagerie sécurisée de Mon espace santé.</p>
+      </section>
+
       <div className="row no-print">
-        <button className="btn btn--primary grow" onClick={save} disabled={status === 'saving'}>
-          {status === 'saving' ? 'Enregistrement…' : status === 'saved' ? '✓ Enregistrée' : 'Enregistrer'}
+        <button className="btn btn--soft grow" onClick={save} disabled={status === 'saving'}>
+          {status === 'saving' ? 'Enregistrement…' : status === 'saved' ? '✓ Enregistrée' : 'Enregistrer la fiche'}
         </button>
-        <button className="btn btn--ghost grow" onClick={() => window.print()}>Imprimer</button>
-        <button className="btn btn--soft grow" onClick={copy}>Copier</button>
+        <button className="btn btn--ghost grow" onClick={regenerate}>Rédiger à nouveau</button>
+        <Link className="btn btn--ghost grow" to="/app/point/precisions">Modifier mes réponses</Link>
       </div>
       {status === 'error' && <p className="error no-print" role="alert">La fiche n’a pas pu être enregistrée. Réessayez.</p>}
       {status === 'saved' && (

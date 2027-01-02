@@ -5,6 +5,7 @@ const KEY = 'hc-state-v1';
 
 export const EMPTY = {
   answers: {},
+  details: {}, // précisions de « Mon point » pour la fiche médicale
   checkin: null, // { id, urgent, summary, recommended }
   fiche: null, // { id, fields, hidden: [] }
   referrals: [], // { id, professional, createdAt, followup }
@@ -53,7 +54,7 @@ export function StoreProvider({ children }) {
 
   useEffect(() => {
     // Sans accord (annexe 3.6), les réponses de santé restent en mémoire le temps de la visite, sans être enregistrées.
-    const { answers, checkin, ...rest } = state;
+    const { answers, checkin, details, ...rest } = state;
     localStorage.setItem(KEY, JSON.stringify(state.healthConsent === false ? rest : state));
   }, [state]);
 
