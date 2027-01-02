@@ -2,9 +2,9 @@
 
 **Un cercle de soutien, à chaque étape.**
 
-hercircle aide les femmes de 18 à 45 ans en parcours de PMA, après une fausse couche ou après un accouchement à savoir vers qui se tourner. Ce dépôt contient le prototype réalisé pour la SAE « Développement d’un projet digital » (BUT Techniques de Commercialisation, 3e année, 2026-2027).
+hercircle est une application consacrée d’abord à la santé mentale des femmes, principalement de 18 à 45 ans. Elle les aide à trouver vite le bon professionnel, à échanger entre femmes et à savoir quoi faire en cas de violences. Ce dépôt contient le prototype réalisé pour la SAE « Développement d’un projet digital » (BUT Techniques de Commercialisation, 3e année, 2026-2027).
 
-> Prototype étudiant. Toutes les données (professionnels, adresses, téléphones) sont **fictives**. hercircle n’est pas un service d’urgence : en cas de danger, appelez le 15 ou le 112, ou le 3114 en cas de détresse.
+> Prototype étudiant. Toutes les données (professionnels, adresses, téléphones) sont **fictives**. hercircle n’est pas un service d’urgence : en cas de danger, appelez le 15, le 17 ou le 112, le 3919 pour les violences, ou le 3114 en cas de détresse.
 
 ## En ligne
 
@@ -17,11 +17,21 @@ hercircle aide les femmes de 18 à 45 ans en parcours de PMA, après une fausse 
 | Livrable | Adresse | Contenu |
 | --- | --- | --- |
 | Site vitrine | `/` | Accueil, Comment ça marche, Ressources, Entreprises et mutuelles, Professionnels, Tarifs, Contact |
-| Application web | `/app` | Bienvenue, Faire le point, Résumé, Fiche, Professionnels, Suivi, Ressources, Profil |
-| Chatbot | bouton « Une question ? » dans l’application | Réponses scénarisées, la sécurité passe avant tout |
+| Application web | `/app` | Accueil, Accompagnements, Faire le point, Résumé, Fiche, Professionnels, Rendez-vous, Violences, Forum, Groupes de parole, Ressources, Premium, Profil |
+| Chatbot | bouton « Une question ? » dans l’application | Réponses écrites à l’avance, sans intelligence artificielle ; la sécurité passe avant tout |
 | API | `/api/*` | Node.js et Express, données JSON fictives |
 
 Le bouton **« Besoin d’aide maintenant »** reste visible sur chaque écran de l’application.
+
+## Mise à jour du 2 janvier 2027 : alignement sur le dossier
+
+- Positionnement : la santé mentale des femmes d’abord, service réservé aux majeures.
+- Rubrique **Violences** : numéros (17, 112, 114, 3919, 116 006), démarches pour porter plainte étape par étape. Aucune photo ni récit n’est enregistré (analyse d’impact, partie 3.6) : pour garder des preuves, l’application oriente vers Mémo de Vie (France Victimes).
+- Annuaire : bouton vers Doctolib, gynécologues partenaires à Cannes avec créneaux réservés (fictifs). Un partenariat ne change jamais l’ordre des résultats.
+- Forum et groupes de parole : salon et groupes suggérés d’après « Faire le point », tous restent ouverts.
+- Premium à 7,99 € par mois ou 59,99 € par an : articles choisis, parcours personnalisé, rappels. Activation simulée, bouton « Résilier votre contrat ».
+- Le suivi du cycle est remplacé par des articles sourcés (règles, contraception, vie sexuelle).
+- Chatbot Cora : il se présente comme un assistant automatique, sans IA, et répond sur les violences.
 
 ## Nouveautés de la version 1.1
 
