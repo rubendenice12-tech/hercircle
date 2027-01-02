@@ -46,6 +46,15 @@ export default function Fiche() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fields, hidden, notes, doctor]);
 
+  // Chaque zone de texte s'agrandit pour montrer tout son contenu, sans barre de défilement.
+  const ficheRef = useRef(null);
+  useEffect(() => {
+    const fit = () => ficheRef.current?.querySelectorAll('textarea').forEach((t) => { t.style.height = 'auto'; t.style.height = `${t.scrollHeight + 2}px`; });
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  });
+
   if (!state.checkin) {
     return (
       <div className="screen screen--narrow empty">
@@ -123,7 +132,7 @@ export default function Fiche() {
         </div>
       )}
 
-      <article className="fiche" aria-label="Fiche de consultation">
+      <article className="fiche" aria-label="Fiche de consultation" ref={ficheRef}>
         <header className="fiche__head">
           <img src="/logo.png" alt="hercircle" />
           <span>Fiche de consultation · {new Date().toLocaleDateString('fr-FR')}</span>
