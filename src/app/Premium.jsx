@@ -1,5 +1,5 @@
 // Écran « Premium » : un pack qui relie les services en un parcours personnalisé, avec des rappels
-// (partie 9.B du dossier). L'essentiel reste gratuit. Le contenu exact et le prix seront fixés au lancement.
+// (partie 9.B du dossier). L'essentiel reste gratuit. Prix du dossier (1.8) : 7,99 € par mois ou 59,99 € par an.
 // Résiliation en ligne avec récapitulatif puis confirmation. Prototype : l'essai est simulé, sans paiement.
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -11,8 +11,10 @@ const ROWS = [
   ['Forum, groupes de parole, articles, assistant Cora', 'Oui', 'Oui'],
   ['Exercices, humeur, journal', 'Oui', 'Oui'],
   ['Suivi après le rendez-vous', 'Un message à sept jours', 'Suivi dans la durée'],
-  ['Un parcours personnalisé qui relie tout', 'Non', 'Oui'],
-  ['Rappels et notifications', 'Non', 'Oui, réglables'],
+  ['Articles choisis selon votre situation', 'Non', 'Oui'],
+  ['Un parcours qui relie articles, groupes et démarches', 'Non', 'Oui'],
+  ['Rappels réguliers', 'Non', 'Oui, réglables'],
+  ['Un rendez-vous plus rapide', 'Non', 'Non, jamais'],
 ];
 
 const REMINDERS = [
@@ -123,17 +125,17 @@ export default function Premium() {
           <span className="pma-tag">Activé</span>
           <h2 id="sub-title" className="h3">Votre Premium</h2>
           <p className="small">Depuis le {new Date(sub.since).toLocaleDateString('fr-FR')}. Essai simulé : aucun paiement n’a été demandé.</p>
-          {cancelStep === 0 && <button className="btn btn--soft" onClick={() => setCancelStep(1)}>Arrêter le Premium</button>}
+          {cancelStep === 0 && <button className="btn btn--soft" onClick={() => setCancelStep(1)}>Résilier votre contrat</button>}
           {cancelStep === 1 && (
             <div className="card" role="alertdialog" aria-labelledby="cancel-title">
-              <h3 id="cancel-title" className="h3">Récapitulatif avant l’arrêt</h3>
+              <h3 id="cancel-title" className="h3">Récapitulatif avant la résiliation</h3>
               <ul className="pma-list">
                 <li>Vous perdez le parcours personnalisé, les rappels et le suivi dans la durée.</li>
                 <li>Vous gardez tout le reste : faire le point, annuaire, forum, groupes, articles, Violences et coffre-fort.</li>
                 <li>Vos données restent sur votre appareil. Rien n’est supprimé.</li>
               </ul>
               <div className="row">
-                <button className="btn btn--danger" onClick={cancel}>Confirmer l’arrêt</button>
+                <button className="btn btn--danger" onClick={cancel}>Confirmer la résiliation</button>
                 <button className="btn btn--soft" onClick={() => setCancelStep(0)}>Garder le Premium</button>
               </div>
             </div>
@@ -142,7 +144,8 @@ export default function Premium() {
       ) : (
         <section className="card pma-card" aria-labelledby="plan-title">
           <h2 id="plan-title" className="h3">Essayer le Premium</h2>
-          <p className="small">Le prix sera fixé au lancement et affiché avant tout paiement. Résiliation gratuite en ligne, à tout moment, et droit de rétractation de 14 jours.</p>
+          <p className="pma-price"><strong>7,99 €</strong> par mois, ou <strong>59,99 €</strong> par an (soit 5 € par mois).</p>
+          <p className="small">Sans engagement. Résiliation gratuite en ligne, à tout moment, et droit de rétractation de 14 jours.</p>
           <button className="btn btn--primary btn--lg" onClick={activate}>Essayer le Premium (simulation)</button>
           <p className="small muted" style={{ marginBottom: 0 }}>Votre entreprise ou votre mutuelle propose hercircle ? Le Premium peut vous être offert.</p>
         </section>

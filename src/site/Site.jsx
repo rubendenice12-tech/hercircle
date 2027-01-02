@@ -45,7 +45,7 @@ const QUOTES = [
 ];
 
 const FAQ = [
-  ['Est-ce gratuit ?', 'L’essentiel, oui : faire le point, l’annuaire et la prise de rendez-vous, le forum, les groupes de parole, les articles et la rubrique Violences sont gratuits. Le Premium, un pack qui relie tout en un parcours personnalisé avec des rappels, aura un prix fixé au lancement.'],
+  ['Est-ce gratuit ?', 'L’essentiel, oui : faire le point, l’annuaire et la prise de rendez-vous, le forum, les groupes de parole, les articles et la rubrique Violences sont gratuits. Le Premium, un pack qui relie tout en un parcours personnalisé avec des rappels, coûte 7,99 € par mois ou 59,99 € par an, sans engagement.'],
   ['À qui s’adresse hercircle ?', 'Aux femmes adultes, surtout de 18 à 45 ans : stress, moral, violences, suivi gynécologique, désir d’enfant et PMA, grossesse, après une perte, ménopause. Le service est réservé aux personnes majeures.'],
   ['Dois-je créer un compte ?', 'Non. Vous pouvez faire le point sans compte. Vos réponses restent sur votre appareil.'],
   ['Le chatbot est-il une intelligence artificielle ?', 'Non. Cora répond avec des messages écrits à l’avance, à faire relire par des professionnels. Elle vous dirige au bon endroit de l’application et répond aux questions simples. Elle ne pose jamais de diagnostic.'],
@@ -58,7 +58,7 @@ const FAQ = [
 
 const PLANS = [
   { name: 'Gratuit', price: '0 €', for: 'Pour toutes les femmes', items: ['Faire le point et aide d’urgence', 'Rubrique Violences et coffre-fort', 'Forum, groupes de parole, articles', 'Annuaire et prise de rendez-vous', 'Fiche de rendez-vous'], cta: 'Commencer', to: '/app' },
-  { name: 'Premium', price: 'Au lancement', sub: 'prix fixé avant le lancement', for: 'Un parcours rien que pour vous', items: ['Un parcours personnalisé qui relie tout', 'Rappels et notifications réglables', 'Suivi dans la durée après le rendez-vous', 'Offert par certaines entreprises et mutuelles'], cta: 'Essayer le Premium', to: '/app/premium', featured: true },
+  { name: 'Premium', price: '7,99 € / mois', sub: 'ou 59,99 € par an, sans engagement', for: 'Un parcours rien que pour vous', items: ['Articles choisis selon votre situation', 'Un parcours qui relie articles, groupes et démarches', 'Rappels réguliers', 'Offert par certaines entreprises et mutuelles'], cta: 'Essayer le Premium', to: '/app/premium', featured: true },
   { name: 'Professionnels', price: '39 € / mois', sub: 'sans commission', for: 'Gynécologues, sages-femmes, psys…', items: ['Fiche vérifiée (RPPS)', 'Lien vers votre page Doctolib', 'Partenariat : créneaux réservés'], cta: 'Nous écrire', href: '#contact' },
   { name: 'Entreprises', price: 'Dès 3 000 €', sub: 'offre pilote', for: 'Employeurs et mutuelles', items: ['Accès Premium offert aux salariées', 'Bilan anonyme', 'Guide RH'], cta: 'Recevoir le dossier', href: '#contact' },
 ];

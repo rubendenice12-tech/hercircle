@@ -208,7 +208,7 @@ const RULES = [
     match: (t) => has(t, ['prix', 'tarif', 'gratuit', 'payer', 'premium', 'abonnement', 'combien']),
     reply: () =>
       'L’essentiel est gratuit : faire le point, l’annuaire, le forum, les groupes de parole, les articles et la rubrique Violences. ' +
-      'Le Premium est un pack qui relie tout cela en un parcours personnalisé, avec des rappels. Son prix sera fixé au lancement ; ' +
+      'Le Premium est un pack qui relie tout cela en un parcours personnalisé, avec des rappels. Il coûte 7,99 € par mois ou 59,99 € par an, sans engagement ; ' +
       'dans ce prototype, il s’essaie gratuitement.',
     actions: [{ type: 'navigate', to: '/app/premium', label: 'Découvrir le Premium' }],
   },

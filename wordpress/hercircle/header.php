@@ -3,7 +3,7 @@
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="hercircle aide les femmes à prendre soin de leur santé mentale : faire le point, trouver vite le bon professionnel, échanger entre femmes et être accompagnée face aux violences.">
+	<meta name="description" content="Cinq questions pour savoir qui consulter, connaître les prix et préparer son rendez-vous. Gratuit et sans compte.">
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>

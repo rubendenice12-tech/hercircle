@@ -59,7 +59,7 @@ export function StoreProvider({ children }) {
 
   // Mode discret : un titre d'onglet neutre, sans mot de santé.
   useEffect(() => {
-    document.title = state.settings.discreet ? 'Mon espace' : 'hercircle · La santé mentale des femmes';
+    document.title = state.settings.discreet ? 'Mon espace' : 'hercircle | Santé mentale des femmes : à qui parler ?';
   }, [state.settings.discreet]);
 
   // Thème (clair, nuit, automatique), grand texte, animations réduites.
