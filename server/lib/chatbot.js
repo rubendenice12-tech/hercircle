@@ -59,6 +59,14 @@ const RULES = [
     ],
   },
   {
+    category: 'assistant',
+    match: (t) => has(t, ['intelligence artificielle', 'chatgpt', 'robot', 'tu es une ia', 'es tu une ia', 'es-tu une ia', 'une vraie personne', 'un humain', 'une humaine', 'qui es tu', 'qui es-tu']),
+    reply: () =>
+      'Je suis Cora, un assistant automatique. Je ne suis pas une intelligence artificielle : mes réponses sont écrites à l’avance et relues par des professionnels. ' +
+      'Je ne remplace pas un professionnel de santé et je ne pose pas de diagnostic. Pour parler à une personne, la rubrique « Accompagnements » vous oriente.',
+    actions: [{ type: 'navigate', to: '/app/accompagnements', label: 'Voir les accompagnements' }],
+  },
+  {
     category: 'medicament',
     match: (t) =>
       has(t, ['medicament', 'medoc', 'dosage', 'dose', 'posologie', 'comprime', 'antidepresseur', 'traitement', 'ordonnance', 'prendre quoi', 'quoi prendre']),

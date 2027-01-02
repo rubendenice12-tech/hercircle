@@ -141,4 +141,5 @@ test('chatbot : les suggestions de la v1.1 ont une réponse dédiée', () => {
   assert.equal(answer('J’ai des règles très douloureuses').category, 'cycle');
   assert.equal(answer('Combien coûte le Premium ?').category, 'tarifs');
   assert.equal(answer('J’ai été agressée, comment porter plainte ?').category, 'violences');
+  assert.equal(answer('Tu es une intelligence artificielle ?').category, 'assistant');
 });
