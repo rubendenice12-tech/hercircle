@@ -115,7 +115,7 @@ export function createApp() {
   // Le site vitrine WordPress (servi par WordPress Playground) affiche le même chatbot :
   // seule cette adresse peut appeler l'API depuis un autre site, et seulement pour
   // ouvrir une session invitée et écrire au chatbot.
-  const SITE_ORIGINS = ['https://playground.wordpress.net'];
+  const SITE_ORIGINS = ['https://playground.wordpress.net', 'https://wpsandbox.wordpress.net'];
   const CORS_PATHS = ['/auth/login', '/chat'];
   api.use((req, res, next) => {
     const origin = req.get('origin');

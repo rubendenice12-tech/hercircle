@@ -145,9 +145,9 @@ test('chatbot : les suggestions de la v1.1 ont une réponse dédiée', () => {
 });
 
 test('Seul le site WordPress peut appeler le chatbot depuis une autre adresse', async () => {
-  const pre = await fetch(`${base}/chat`, { method: 'OPTIONS', headers: { origin: 'https://playground.wordpress.net', 'access-control-request-method': 'POST' } });
+  const pre = await fetch(`${base}/chat`, { method: 'OPTIONS', headers: { origin: 'https://wpsandbox.wordpress.net', 'access-control-request-method': 'POST' } });
   assert.equal(pre.status, 204);
-  assert.equal(pre.headers.get('access-control-allow-origin'), 'https://playground.wordpress.net');
+  assert.equal(pre.headers.get('access-control-allow-origin'), 'https://wpsandbox.wordpress.net');
   const other = await fetch(`${base}/chat`, { method: 'OPTIONS', headers: { origin: 'https://exemple.com' } });
   assert.equal(other.headers.get('access-control-allow-origin'), null);
   const me = await fetch(`${base}/me`, { method: 'OPTIONS', headers: { origin: 'https://playground.wordpress.net' } });
