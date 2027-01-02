@@ -49,7 +49,7 @@ const FAQ = [
   ['À qui s’adresse hercircle ?', 'Aux femmes adultes, surtout de 18 à 45 ans : stress, moral, violences, suivi gynécologique, désir d’enfant et PMA, grossesse, après une perte, ménopause. Le service est réservé aux personnes majeures.'],
   ['Dois-je créer un compte ?', 'Non. Vous pouvez faire le point sans compte. Vos réponses restent sur votre appareil.'],
   ['Le chatbot est-il une intelligence artificielle ?', 'Non. Cora répond avec des messages écrits à l’avance, à faire relire par des professionnels. Elle vous dirige au bon endroit de l’application et répond aux questions simples. Elle ne pose jamais de diagnostic.'],
-  ['Que fait hercircle face aux violences ?', 'La rubrique Violences donne les bons contacts (17, 3919, 116 006…) et explique les démarches : consulter un médecin, garder des preuves, porter plainte. Un coffre-fort protégé par un code garde vos photos sur votre appareil. hercircle oriente ; il ne remplace ni les urgences ni la police.'],
+  ['Que fait hercircle face aux violences ?', 'La rubrique Violences donne les bons contacts (17, 3919, 116 006…) et explique les démarches : consulter un médecin, garder des preuves, porter plainte. hercircle n’enregistre ni photo ni récit ; pour garder des preuves, il oriente vers Mémo de Vie, l’espace gratuit de France Victimes. hercircle oriente ; il ne remplace ni les urgences ni la police.'],
   ['Mon employeur peut-il voir mes réponses ?', 'Non. Il ne sait pas non plus si vous utilisez le service.'],
   ['Comment les professionnels sont-ils choisis ?', 'Nous partons de l’Annuaire Santé officiel (données ouvertes RPPS) et vérifions leur identité. Certains sont partenaires et réservent des créneaux à nos utilisatrices ; ce partenariat ne change pas leur place dans la liste. Quand un professionnel réserve sur Doctolib, le bouton « Prendre rendez-vous » y mène directement.'],
   ['Et si quelqu’un regarde mon écran ?', 'Le bouton « Sortie rapide » (ou trois appuis sur Échap) quitte le site immédiatement. Le mode discret retire les mots de santé du titre et des notifications.'],
@@ -57,7 +57,7 @@ const FAQ = [
 ];
 
 const PLANS = [
-  { name: 'Gratuit', price: '0 €', for: 'Pour toutes les femmes', items: ['Faire le point et aide d’urgence', 'Rubrique Violences et coffre-fort', 'Forum, groupes de parole, articles', 'Annuaire et prise de rendez-vous', 'Fiche de rendez-vous'], cta: 'Commencer', to: '/app' },
+  { name: 'Gratuit', price: '0 €', for: 'Pour toutes les femmes', items: ['Faire le point et aide d’urgence', 'Rubrique Violences et aide d’urgence', 'Forum, groupes de parole, articles', 'Annuaire et prise de rendez-vous', 'Fiche de rendez-vous'], cta: 'Commencer', to: '/app' },
   { name: 'Premium', price: '7,99 € / mois', sub: 'ou 59,99 € par an, sans engagement', for: 'Un parcours rien que pour vous', items: ['Articles choisis selon votre situation', 'Un parcours qui relie articles, groupes et démarches', 'Rappels réguliers', 'Offert par certaines entreprises et mutuelles'], cta: 'Essayer le Premium', to: '/app/premium', featured: true },
   { name: 'Professionnels', price: '39 € / mois', sub: 'sans commission', for: 'Gynécologues, sages-femmes, psys…', items: ['Fiche vérifiée (RPPS)', 'Lien vers votre page Doctolib', 'Partenariat : créneaux réservés'], cta: 'Nous écrire', href: '#contact' },
   { name: 'Entreprises', price: 'Dès 3 000 €', sub: 'offre pilote', for: 'Employeurs et mutuelles', items: ['Accès Premium offert aux salariées', 'Bilan anonyme', 'Guide RH'], cta: 'Recevoir le dossier', href: '#contact' },
@@ -321,7 +321,7 @@ export default function Site() {
               <p>hercircle se concentre sur l’essentiel : la santé mentale, l’accès rapide à un professionnel et l’aide face aux violences. Pour tout le reste, des articles écrits par des professionnels.</p>
               <ul className="checks">
                 <li>Un espace pour le moral : forum, groupes de parole suggérés pour vous, exercices et journal</li>
-                <li>Une rubrique Violences : les bons contacts, les démarches pour porter plainte et un coffre-fort caché pour vos photos</li>
+                <li>Une rubrique Violences : les bons contacts, les démarches pour porter plainte et où garder des preuves en sécurité</li>
                 <li>Un annuaire de gynécologues, sages-femmes, psychologues et psychiatres, avec réservation sur Doctolib</li>
                 <li>Des médecins partenaires qui réservent des créneaux aux utilisatrices</li>
                 <li>Des articles sourcés sur tous les sujets : cycle, contraception, grossesse, ménopause, PMA</li>
@@ -335,7 +335,7 @@ export default function Site() {
             <ol className="pma__steps reveal reveal-d2" aria-label="Les besoins accompagnés">
               {[
                 ['Le moral', 'Stress, anxiété, charge mentale, solitude'],
-                ['Les violences', 'Contacts, plainte, coffre-fort'],
+                ['Les violences', 'Contacts, plainte, preuves'],
                 ['Le suivi gynécologique', 'Trouver vite un rendez-vous'],
                 ['Les grandes étapes', 'Désir d’enfant, PMA, grossesse, après une perte'],
                 ['La ménopause', 'Moral, sommeil, à qui en parler'],

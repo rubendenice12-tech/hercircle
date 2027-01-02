@@ -5,7 +5,7 @@
 export const CATEGORIES = [
   { id: 'urgence', label: 'Tout de suite', hint: 'Quand ça ne peut pas attendre' },
   { id: 'parler', label: 'Parler à quelqu’un', hint: 'Professionnels, rendez-vous, groupes' },
-  { id: 'violences', label: 'Violences', hint: 'Contacts, démarches, coffre-fort' },
+  { id: 'violences', label: 'Violences', hint: 'Contacts, démarches, preuves' },
   { id: 'quotidien', label: 'Aller mieux au quotidien', hint: 'Exercices, humeur, journal' },
   { id: 'comprendre', label: 'Comprendre', hint: 'Articles sur tous les sujets santé' },
   { id: 'parcours', label: 'À chaque étape de la vie', hint: 'Désir d’enfant, grossesse, perte' },
@@ -30,7 +30,7 @@ export const SUPPORTS = [
   // Violences
   { id: 'violences', cat: 'violences', emoji: '🛡️', title: 'J’ai subi des violences', text: 'Les bons contacts et les démarches pour en parler et porter plainte.', to: '/app/violences', keywords: 'violence violences coups frappe agression viol sexuelle conjoint couple harcèlement emprise menace plainte police 3919 17' },
   { id: 'plainte', cat: 'violences', emoji: '⚖️', title: 'Porter plainte', text: 'Médecin, preuves, commissariat : les étapes, à votre rythme.', to: '/app/ressources?article=res-13', keywords: 'plainte porter plainte commissariat gendarmerie procureur certificat preuve avocat' },
-  { id: 'coffre', cat: 'violences', emoji: '🔒', title: 'Mon coffre-fort', text: 'Garder des photos à l’abri d’un code, sur votre appareil.', to: '/app/coffre', keywords: 'coffre fort photos preuves cacher secret code' },
+  { id: 'coffre', cat: 'violences', emoji: '🔒', title: 'Garder des preuves', text: 'Où garder photos et récits en sécurité, hors de votre téléphone.', to: '/app/violences', keywords: 'coffre fort photos preuves cacher secret memo de vie' },
   { id: 'pros-violences', cat: 'violences', emoji: '🤝', title: 'Un professionnel formé aux violences', text: 'Médecins et psychologues qui savent accueillir votre récit.', to: '/app/professionnels?theme=violences', keywords: 'psychologue médecin violences trauma stress post-traumatique' },
 
   // Aller mieux au quotidien

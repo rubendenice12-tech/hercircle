@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import { useStore, useToast } from '../lib/store.jsx';
 
 const ROWS = [
-  ['Faire le point, aide d’urgence, rubrique Violences et coffre-fort', 'Oui', 'Oui'],
+  ['Faire le point, aide d’urgence, rubrique Violences', 'Oui', 'Oui'],
   ['Annuaire, prise de rendez-vous, créneaux des partenaires', 'Oui', 'Oui'],
   ['Forum, groupes de parole, articles, assistant Cora', 'Oui', 'Oui'],
   ['Exercices, humeur, journal', 'Oui', 'Oui'],
@@ -28,7 +28,7 @@ const REMINDERS = [
 function parcours(state) {
   const reason = state.answers?.reason;
   const first = {
-    violences: [['Lire les contacts et les démarches', '/app/violences', false], ['Créer mon coffre-fort', '/app/coffre', false]],
+    violences: [['Lire les contacts et les démarches', '/app/violences', false], ['Lire l’article sur la plainte', '/app/ressources/res-13', (state.readArticles || []).includes('res-13')]],
     moral: [['Faire un exercice pour souffler', '/app/exercices', Object.keys(state.exercisesDone || {}).length > 0]],
     regles: [['Lire « Règles douloureuses : quand consulter ? »', '/app/ressources?article=res-11', state.readArticles.includes('res-11')]],
     menopause: [['Lire « Ménopause : à qui en parler ? »', '/app/ressources?article=res-12', state.readArticles.includes('res-12')]],
@@ -131,7 +131,7 @@ export default function Premium() {
               <h3 id="cancel-title" className="h3">Récapitulatif avant la résiliation</h3>
               <ul className="pma-list">
                 <li>Vous perdez le parcours personnalisé, les rappels et le suivi dans la durée.</li>
-                <li>Vous gardez tout le reste : faire le point, annuaire, forum, groupes, articles, Violences et coffre-fort.</li>
+                <li>Vous gardez tout le reste : faire le point, annuaire, forum, groupes, articles et Violences.</li>
                 <li>Vos données restent sur votre appareil. Rien n’est supprimé.</li>
               </ul>
               <div className="row">

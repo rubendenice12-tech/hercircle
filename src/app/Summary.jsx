@@ -55,10 +55,9 @@ export default function Summary() {
       {state.answers?.reason === 'violences' && (
         <div className="card vault-promo">
           <h2 className="h3">🛡️ Contacts et démarches</h2>
-          <p className="small">Le 3919 vous écoute jour et nuit. La rubrique Violences explique comment consulter, garder des preuves et porter plainte, et propose un coffre-fort pour vos photos.</p>
+          <p className="small">Le 3919 vous écoute jour et nuit. La rubrique Violences explique comment consulter, garder des preuves et porter plainte.</p>
           <div className="row" style={{ marginBottom: 0 }}>
             <Link className="btn btn--primary btn--sm" to="/app/violences">Voir les démarches</Link>
-            <Link className="btn btn--soft btn--sm" to="/app/coffre">Ouvrir le coffre-fort</Link>
           </div>
         </div>
       )}

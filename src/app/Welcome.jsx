@@ -107,7 +107,7 @@ export default function Welcome() {
 
         <section className="card span-3 vault-promo" aria-labelledby="viol-title">
           <h2 id="viol-title" className="h3">🛡️ Violences</h2>
-          <p className="small" style={{ marginBottom: 0 }}>Les bons contacts, les démarches pour porter plainte, et un coffre-fort caché pour garder des photos.</p>
+          <p className="small" style={{ marginBottom: 0 }}>Les bons contacts, les démarches pour porter plainte, et où garder des preuves en sécurité.</p>
           <div className="row"><Link className="btn btn--ghost btn--sm" to="/app/violences">Contacts et démarches →</Link></div>
         </section>
 

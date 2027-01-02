@@ -52,10 +52,9 @@ const RULES = [
       `Ce qui vous est arrivé n’est pas de votre faute. En cas de danger immédiat, appelez le 17 ou le 112. ` +
       `Le ${HELP.violences} vous écoute et vous conseille, jour et nuit. ` +
       'La rubrique « Violences » explique les démarches : consulter un médecin, garder des preuves, porter plainte. ' +
-      'Elle contient aussi un coffre-fort protégé par un code, pour garder des photos sur votre appareil.',
+      'Pour garder des preuves hors de votre téléphone, France Victimes propose Mémo de Vie, un espace sécurisé et gratuit.',
     actions: [
       { type: 'navigate', to: '/app/violences', label: 'Contacts et démarches' },
-      { type: 'navigate', to: '/app/coffre', label: 'Ouvrir le coffre-fort' },
       { type: 'help', label: 'Numéros d’aide' },
     ],
   },

@@ -15,7 +15,7 @@ const CONTACTS = [
 const STEPS = [
   { title: 'Se mettre en sécurité', text: 'Si vous êtes en danger, appelez le 17 ou le 112, ou envoyez un SMS au 114. Vous pouvez aussi vous réfugier chez une personne de confiance, ou dans un lieu public.' },
   { title: 'Consulter un médecin', text: 'Un médecin ou les urgences peuvent vous soigner et décrire vos blessures dans un certificat médical. Selon les circonstances, des prélèvements peuvent être faits. Le plus tôt est le mieux, mais n’y renoncez pas si quelques jours ont passé : des preuves peuvent rester utiles.' },
-  { title: 'Garder des preuves', text: 'Photos des blessures, messages, courriels, témoignages, certificats : gardez tout. Le coffre-fort de hercircle garde vos photos sur votre appareil, protégées par un code.', link: ['/app/coffre', 'Ouvrir le coffre-fort'] },
+  { title: 'Garder des preuves', text: 'Photos des blessures, messages, courriels, témoignages, certificats : gardez tout. Si quelqu’un peut fouiller votre téléphone, confiez-les plutôt à Mémo de Vie, l’espace sécurisé et gratuit de France Victimes.', href: ['https://www.memo-de-vie.org', 'Ouvrir Mémo de Vie'] },
   { title: 'Porter plainte', text: 'Dans n’importe quel commissariat ou gendarmerie : ils ne peuvent pas refuser votre plainte. Vous pouvez aussi écrire au procureur de la République. Vous pouvez venir accompagnée, et demander une copie de votre plainte.' },
   { title: 'Être accompagnée', text: 'Une association d’aide aux victimes, une psychologue ou un médecin peut vous aider à décider de la suite, à votre rythme. Vous n’êtes pas obligée de tout faire le même jour.', link: ['/app/professionnels?theme=violences', 'Professionnels formés aux violences'] },
 ];
@@ -52,9 +52,9 @@ export default function Violences() {
         </section>
 
         <section className="card span-3 vault-promo" aria-labelledby="vv-title">
-          <h2 id="vv-title" className="h3">🔒 Mon coffre-fort</h2>
-          <p className="small">Un espace caché, protégé par un code, pour garder les photos qui pourront servir si vous portez plainte. Elles restent sur votre appareil.</p>
-          <Link className="btn btn--primary btn--sm" to="/app/coffre">Ouvrir le coffre-fort</Link>
+          <h2 id="vv-title" className="h3">🔒 Garder des preuves en sécurité</h2>
+          <p className="small">hercircle n’enregistre ni photo ni récit : un téléphone peut être fouillé. Mémo de Vie, l’espace gratuit de France Victimes, garde vos documents, photos et récits en ligne, protégés par un mot de passe.</p>
+          <a className="btn btn--primary btn--sm" href="https://www.memo-de-vie.org" target="_blank" rel="noopener noreferrer">Ouvrir Mémo de Vie ↗</a>
           <p className="small muted" style={{ marginBottom: 0 }}>Quelqu’un surveille votre téléphone ? Utilisez « Sortie rapide » en haut de l’écran, ou appuyez 3 fois sur Échap.</p>
         </section>
 
@@ -70,6 +70,7 @@ export default function Violences() {
                   <div className="steps-acc__body">
                     <p>{s.text}</p>
                     {s.link && <Link className="btn btn--soft btn--sm" to={s.link[0]}>{s.link[1]} →</Link>}
+                    {s.href && <a className="btn btn--soft btn--sm" href={s.href[0]} target="_blank" rel="noopener noreferrer">{s.href[1]} ↗</a>}
                   </div>
                 )}
               </li>
