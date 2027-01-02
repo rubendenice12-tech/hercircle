@@ -87,6 +87,23 @@ export default function Profile() {
         </div>
       </section>
 
+      <section className="card" aria-labelledby="abo-title">
+        <h2 id="abo-title" className="h3">Mon abonnement</h2>
+        {state.premium ? (
+          <>
+            <p className="small">Premium activé le {new Date(state.premium.since).toLocaleDateString('fr-FR')}. Arrêter est gratuit, en deux clics.</p>
+            <div className="row">
+              <Link className="btn btn--soft" to="/app/premium?action=resilier">Résilier votre contrat</Link>
+              {Date.now() - new Date(state.premium.since).getTime() < 14 * 86_400_000 && (
+                <Link className="btn btn--soft" to="/app/premium?action=retracter">Me rétracter (14 jours)</Link>
+              )}
+            </div>
+          </>
+        ) : (
+          <p className="small muted">Version gratuite. <Link to="/app/premium">Voir le Premium</Link></p>
+        )}
+      </section>
+
       <section className="card">
         <h2 className="h3">Mes données</h2>
         <p className="small">Vos réponses, votre fiche et votre humeur sont gardées sur cet appareil. Vous pouvez les récupérer ou tout effacer.</p>

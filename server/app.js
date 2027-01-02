@@ -111,6 +111,26 @@ export function createApp() {
   app.use(express.json({ limit: '20kb' }));
 
   const api = express.Router();
+
+  // Le site vitrine WordPress (servi par WordPress Playground) affiche le même chatbot :
+  // seule cette adresse peut appeler l'API depuis un autre site, et seulement pour
+  // ouvrir une session invitée et écrire au chatbot.
+  const SITE_ORIGINS = ['https://playground.wordpress.net'];
+  const CORS_PATHS = ['/auth/login', '/chat'];
+  api.use((req, res, next) => {
+    const origin = req.get('origin');
+    if (!origin || !SITE_ORIGINS.includes(origin) || !CORS_PATHS.includes(req.path)) return next();
+    res.set({
+      'Access-Control-Allow-Origin': origin,
+      'Access-Control-Allow-Methods': 'POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'content-type, authorization',
+      'Access-Control-Max-Age': '600',
+      Vary: 'Origin',
+    });
+    if (req.method === 'OPTIONS') return res.status(204).end();
+    next();
+  });
+
   api.use(rateLimit({ windowMs: 60_000, max: 120 }));
 
   api.get('/health', (req, res) => res.json({ status: 'ok', data: 'fictives' }));

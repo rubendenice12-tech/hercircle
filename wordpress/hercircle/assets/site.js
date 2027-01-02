@@ -197,3 +197,123 @@
     });
   });
 })();
+
+// Chatbot Cora sur le site vitrine (partie 7.5) : le même chatbot que dans l'application,
+// qui répond par l'API hercircle (POST /chat), avec des réponses écrites à l'avance, sans IA.
+(function () {
+  'use strict';
+  var API = 'https://hercircle-eight.vercel.app/api';
+  var APP = 'https://hercircle-eight.vercel.app';
+  var KEY = 'hc-site-chat';
+  var FIRST = ['Je ne sais pas qui appeler', 'Que mettre dans ma fiche ?', 'Est-ce que je fais une dépression ?', 'C’est remboursé ?'];
+  var HELP = [['15', 'SAMU, urgence médicale'], ['17', 'Police secours, danger immédiat'], ['112', 'Numéro d’urgence européen'], ['3114', 'Prévention du suicide, jour et nuit'], ['3919', 'Violences faites aux femmes, gratuit et anonyme'], ['114', 'Urgence par SMS']];
+  var WELCOME = 'Bonjour, je suis Cora. Je suis un assistant automatique. Je ne remplace pas un professionnel de santé et je ne pose pas de diagnostic. Je peux vous orienter vers le bon espace de l’application.';
+  var token = null, tokenEnd = 0, busy = false, open = false;
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function now() { return new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); }
+  function load() { try { var m = JSON.parse(sessionStorage.getItem(KEY)); return Array.isArray(m) && m.length ? m : null; } catch (e) { return null; } }
+  function save() { try { sessionStorage.setItem(KEY, JSON.stringify(messages.slice(-40))); } catch (e) {} }
+  var messages = load() || [{ from: 'bot', text: WELCOME, actions: [], at: now() }];
+
+  function post(path, body, auth) {
+    var headers = { 'content-type': 'application/json' };
+    if (auth) headers.authorization = 'Bearer ' + auth;
+    return fetch(API + path, { method: 'POST', headers: headers, body: JSON.stringify(body) }).then(function (r) {
+      return r.json().then(function (d) { if (!r.ok) throw new Error(d && d.error || 'Erreur'); return d; });
+    });
+  }
+  function session() {
+    if (token && Date.now() < tokenEnd) return Promise.resolve(token);
+    return post('/auth/login', { mode: 'guest' }).then(function (s) { token = s.token; tokenEnd = new Date(s.expiresAt).getTime() - 60000; return token; });
+  }
+
+  var fab = el('button', 'chat-fab');
+  fab.type = 'button';
+  fab.setAttribute('aria-controls', 'chatbot');
+  var fabIcon = el('span', 'chat-fab__icon'); fabIcon.setAttribute('aria-hidden', 'true');
+  var fabDot = el('span', 'chat-fab__dot'); fabDot.setAttribute('aria-hidden', 'true');
+  var fabLabel = el('span', 'chat-fab__label'); fabLabel.setAttribute('aria-hidden', 'true');
+  fab.appendChild(fabIcon); fab.appendChild(fabDot); fab.appendChild(fabLabel);
+
+  var box = el('section', 'chat'); box.id = 'chatbot'; box.setAttribute('aria-label', 'Assistante hercircle'); box.hidden = true;
+  var head = el('header', 'chat__head');
+  var who = el('div', 'chat__who');
+  var av = el('span', 'chat__avatar', 'C'); av.setAttribute('aria-hidden', 'true');
+  var idt = el('div'); idt.appendChild(el('strong', '', 'Cora · assistante hercircle')); idt.appendChild(el('small', '', 'Assistant automatique · ne remplace pas un professionnel de santé'));
+  who.appendChild(av); who.appendChild(idt);
+  var tools = el('div', 'chat__tools');
+  var reset = el('button', 'icon-btn icon-btn--light', '↺'); reset.type = 'button'; reset.setAttribute('aria-label', 'Effacer la conversation');
+  var close = el('button', 'icon-btn icon-btn--light', '✕'); close.type = 'button'; close.setAttribute('aria-label', 'Fermer l’assistante');
+  tools.appendChild(reset); tools.appendChild(close);
+  head.appendChild(who); head.appendChild(tools);
+  var list = el('ol', 'chat__list'); list.setAttribute('aria-live', 'polite');
+  var suggest = el('div', 'chat__suggest'); suggest.setAttribute('aria-label', 'Suggestions');
+  var form = el('form', 'chat__form');
+  var lab = el('label', 'sr-only', 'Votre message'); lab.htmlFor = 'chat-input';
+  var input = el('input'); input.id = 'chat-input'; input.maxLength = 500; input.placeholder = 'Écrivez votre question…'; input.autocomplete = 'off';
+  var sendBtn = el('button', 'btn btn--primary', '➤'); sendBtn.setAttribute('aria-label', 'Envoyer');
+  form.appendChild(lab); form.appendChild(input); form.appendChild(sendBtn);
+  box.appendChild(head); box.appendChild(list); box.appendChild(suggest); box.appendChild(form);
+  document.body.appendChild(fab); document.body.appendChild(box);
+
+  function runAction(a) {
+    if (a.type === 'help') { messages.push({ from: 'bot', text: 'Numéros d’aide, gratuits :', help: true, actions: [], at: now() }); return render(); }
+    if (a.type === 'navigate' && a.to) window.open(APP + a.to, '_top');
+  }
+  function render() {
+    list.textContent = '';
+    messages.forEach(function (m) {
+      var li = el('li', 'bubble bubble--' + m.from + (m.category === 'urgence' ? ' bubble--alert' : ''));
+      li.appendChild(el('p', '', m.text));
+      if (m.help) {
+        var ul = el('div', 'bubble__actions');
+        HELP.forEach(function (h) { var a = el('a', 'chip', h[0] + ' · ' + h[1]); a.href = (h[0] === '114' ? 'sms:' : 'tel:') + h[0]; ul.appendChild(a); });
+        li.appendChild(ul);
+      }
+      if (m.actions && m.actions.length) {
+        var acts = el('div', 'bubble__actions');
+        m.actions.forEach(function (a) { var b = el('button', 'chip', a.label); b.type = 'button'; b.addEventListener('click', function () { runAction(a); }); acts.appendChild(b); });
+        li.appendChild(acts);
+      }
+      li.appendChild(el('time', '', m.at));
+      list.appendChild(li);
+    });
+    if (busy) { var t = el('li', 'bubble bubble--bot bubble--typing'); t.setAttribute('aria-label', 'Cora écrit'); t.innerHTML = '<i></i><i></i><i></i>'; list.appendChild(t); }
+    suggest.textContent = '';
+    var sug = messages.length === 1 ? FIRST : [];
+    suggest.hidden = !sug.length;
+    sug.forEach(function (s) { var b = el('button', 'chip', s); b.type = 'button'; b.disabled = busy; b.addEventListener('click', function () { send(s); }); suggest.appendChild(b); });
+    sendBtn.disabled = busy || !input.value.trim();
+    list.scrollTop = list.scrollHeight;
+    save();
+  }
+  function send(text) {
+    var msg = (text || '').trim();
+    if (!msg || busy) return;
+    messages.push({ from: 'me', text: msg, at: now() });
+    input.value = ''; busy = true; render();
+    var started = Date.now();
+    session().then(function (t) { return post('/chat', { message: msg }, t); }).then(function (r) {
+      return { from: 'bot', text: r.reply, actions: r.actions || [], category: r.category, help: r.category === 'urgence', at: now() };
+    }, function () {
+      return { from: 'bot', text: 'Je n’arrive pas à répondre pour le moment. Si vous êtes en danger, appelez le 15 ou le 112.', actions: [], help: true, at: now() };
+    }).then(function (reply) {
+      setTimeout(function () { messages.push(reply); busy = false; render(); }, Math.max(0, 650 - (Date.now() - started)));
+    });
+  }
+  function setOpen(v) {
+    open = v; box.hidden = !v;
+    fab.setAttribute('aria-expanded', String(v));
+    fab.setAttribute('aria-label', v ? 'Fermer l’assistante' : 'Une question ? Ouvrir l’assistante');
+    fabIcon.textContent = v ? '✕' : '💬'; fabLabel.textContent = v ? 'Fermer' : 'Une question ?'; fabDot.hidden = v;
+    if (v) { render(); input.focus(); }
+  }
+  fab.addEventListener('click', function () { setOpen(!open); });
+  close.addEventListener('click', function () { setOpen(false); });
+  reset.addEventListener('click', function () { messages = [{ from: 'bot', text: WELCOME, actions: [], at: now() }]; render(); });
+  input.addEventListener('input', function () { sendBtn.disabled = busy || !input.value.trim(); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); send(input.value); });
+  window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) setOpen(false); });
+  setOpen(false);
+})();

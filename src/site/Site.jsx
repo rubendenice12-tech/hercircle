@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useReveal } from '../lib/store.jsx';
 import { QuickExitButton, ThemeButton } from '../components/ui.jsx';
+import Chatbot from '../components/Chatbot.jsx';
 
 const NAV = [
   ['comment', 'Comment ça marche'],
@@ -507,6 +508,7 @@ export default function Site() {
           <p className="muted small">Prototype réalisé dans le cadre de la SAE « Développement d’un projet digital », BUT Techniques de Commercialisation, IUT de Cannes, 2026-2027. Données fictives.</p>
         </div>
       </footer>
+      <Chatbot />
     </div>
   );
 }

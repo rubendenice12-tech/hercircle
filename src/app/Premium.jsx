@@ -1,8 +1,9 @@
 // Écran « Premium » : un pack qui relie les services en un parcours personnalisé, avec des rappels
 // (partie 9.B du dossier). L'essentiel reste gratuit. Prix du dossier (1.8) : 7,99 € par mois ou 59,99 € par an.
-// Résiliation en ligne avec récapitulatif puis confirmation. Prototype : l'essai est simulé, sans paiement.
+// Résiliation en ligne avec récapitulatif puis confirmation, et rétractation gratuite pendant 14 jours
+// (partie 7.5). Prototype : l'essai est simulé, sans paiement.
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useStore, useToast } from '../lib/store.jsx';
 
 const ROWS = [
@@ -47,8 +48,11 @@ function parcours(state) {
 export default function Premium() {
   const { state, update } = useStore();
   const toast = useToast();
-  const [cancelStep, setCancelStep] = useState(0);
+  const [params] = useSearchParams();
   const sub = state.premium;
+  // Rétractation possible pendant 14 jours après l'activation.
+  const canWithdraw = Boolean(sub) && Date.now() - new Date(sub.since).getTime() < 14 * 86_400_000;
+  const [cancelStep, setCancelStep] = useState(() => (params.get('action') === 'resilier' ? 1 : params.get('action') === 'retracter' ? 2 : 0));
   const steps = parcours(state);
   const done = steps.filter((s) => s.done).length;
   const next = steps.find((s) => !s.done);
@@ -67,6 +71,12 @@ export default function Premium() {
     update({ premium: null });
     setCancelStep(0);
     toast('Premium arrêté. Vous gardez toutes les fonctions gratuites.', 'info');
+  }
+
+  function withdraw() {
+    update({ premium: null });
+    setCancelStep(0);
+    toast('Rétractation enregistrée : vous seriez remboursée en totalité sous 14 jours (simulation).', 'info');
   }
 
   return (
@@ -121,11 +131,30 @@ export default function Premium() {
       </div>
 
       {sub ? (
-        <section className="card pma-card" aria-labelledby="sub-title">
+        <section id="abonnement" className="card pma-card" aria-labelledby="sub-title">
           <span className="pma-tag">Activé</span>
           <h2 id="sub-title" className="h3">Votre Premium</h2>
           <p className="small">Depuis le {new Date(sub.since).toLocaleDateString('fr-FR')}. Essai simulé : aucun paiement n’a été demandé.</p>
-          {cancelStep === 0 && <button className="btn btn--soft" onClick={() => setCancelStep(1)}>Résilier votre contrat</button>}
+          {cancelStep === 0 && (
+            <div className="row">
+              <button className="btn btn--soft" onClick={() => setCancelStep(1)}>Résilier votre contrat</button>
+              {canWithdraw && <button className="btn btn--soft" onClick={() => setCancelStep(2)}>Me rétracter (14 jours)</button>}
+            </div>
+          )}
+          {cancelStep === 2 && canWithdraw && (
+            <div className="card" role="alertdialog" aria-labelledby="withdraw-title">
+              <h3 id="withdraw-title" className="h3">Vous rétracter</h3>
+              <ul className="pma-list">
+                <li>Vous avez activé le Premium il y a moins de 14 jours : vous pouvez changer d’avis sans donner de raison.</li>
+                <li>Vous seriez remboursée en totalité, sous 14 jours au plus (simulation : aucun paiement n’a été fait).</li>
+                <li>Vous gardez toutes les fonctions gratuites et vos données.</li>
+              </ul>
+              <div className="row">
+                <button className="btn btn--danger" onClick={withdraw}>Confirmer la rétractation</button>
+                <button className="btn btn--soft" onClick={() => setCancelStep(0)}>Garder le Premium</button>
+              </div>
+            </div>
+          )}
           {cancelStep === 1 && (
             <div className="card" role="alertdialog" aria-labelledby="cancel-title">
               <h3 id="cancel-title" className="h3">Récapitulatif avant la résiliation</h3>

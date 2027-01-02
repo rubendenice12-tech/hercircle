@@ -143,3 +143,13 @@ test('chatbot : les suggestions de la v1.1 ont une réponse dédiée', () => {
   assert.equal(answer('J’ai été agressée, comment porter plainte ?').category, 'violences');
   assert.equal(answer('Tu es une intelligence artificielle ?').category, 'assistant');
 });
+
+test('Seul le site WordPress peut appeler le chatbot depuis une autre adresse', async () => {
+  const pre = await fetch(`${base}/chat`, { method: 'OPTIONS', headers: { origin: 'https://playground.wordpress.net', 'access-control-request-method': 'POST' } });
+  assert.equal(pre.status, 204);
+  assert.equal(pre.headers.get('access-control-allow-origin'), 'https://playground.wordpress.net');
+  const other = await fetch(`${base}/chat`, { method: 'OPTIONS', headers: { origin: 'https://exemple.com' } });
+  assert.equal(other.headers.get('access-control-allow-origin'), null);
+  const me = await fetch(`${base}/me`, { method: 'OPTIONS', headers: { origin: 'https://playground.wordpress.net' } });
+  assert.equal(me.headers.get('access-control-allow-origin'), null);
+});
