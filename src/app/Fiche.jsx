@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { useStore, useToast } from '../lib/store.jsx';
 import { buildMedicalFiche, FICHE_DISCLAIMER, FICHE_SECTIONS, ficheText } from '../lib/medical.js';
+import { Pic } from '../components/Pic.jsx';
 
 const SUGGESTIONS = {
   violences: ['Pouvez-vous constater mes blessures et me faire un certificat ?', 'Vers qui me tourner pour porter plainte ?', 'Pouvez-vous m’orienter vers une psychologue ou une association ?'],
@@ -58,7 +59,7 @@ export default function Fiche() {
   if (!state.checkin) {
     return (
       <div className="screen screen--narrow empty">
-        <div className="empty__icon" aria-hidden="true">🗒️</div>
+        <div className="empty__icon" aria-hidden="true"><Pic e="🗒️" /></div>
         <h1>Votre fiche médicale</h1>
         <p>Votre fiche se rédige à partir de vos réponses. Commencez par faire le point.</p>
         <Link className="btn btn--primary" to="/app/point">Faire le point</Link>
@@ -177,7 +178,7 @@ export default function Fiche() {
           <input type="email" value={doctor} onChange={(e) => setDoctor(e.target.value)} placeholder="cabinet@exemple.fr" autoComplete="off" />
         </label>
         <div className="row" style={{ marginBottom: 0 }}>
-          <button className="btn btn--primary grow" onClick={email}>✉️ Envoyer par e-mail</button>
+          <button className="btn btn--primary grow" onClick={email}><Pic e="✉️" /> Envoyer par e-mail</button>
           {typeof navigator !== 'undefined' && navigator.share && <button className="btn btn--soft grow" onClick={share}>Partager</button>}
           <button className="btn btn--ghost grow" onClick={() => window.print()}>Imprimer ou PDF</button>
           <button className="btn btn--ghost grow" onClick={copy}>Copier</button>

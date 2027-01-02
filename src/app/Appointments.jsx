@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { useStore, useToast } from '../lib/store.jsx';
 import { Avatar } from '../components/ui.jsx';
+import { Pic } from '../components/Pic.jsx';
 
 const LABELS = { oui: 'Oui', non: 'Non', 'plus-tard': 'Plus tard' };
 
@@ -56,7 +57,7 @@ function FollowUp({ referral }) {
   if (referral.followup && referral.followup.response !== 'plus-tard') {
     return (
       <div className="followup followup--done">
-        <p><strong>{referral.followup.response === 'oui' ? '🎉 ' : ''}Votre réponse : {LABELS[referral.followup.response]}</strong></p>
+        <p><strong>{referral.followup.response === 'oui' && <><Pic e="🎉" /> </>}Votre réponse : {LABELS[referral.followup.response]}</strong></p>
         <p>{referral.followup.nextStep}</p>
         <div className="row" style={{ marginBottom: 0 }}>
           {referral.followup.response === 'non' && (
@@ -110,7 +111,7 @@ export default function Appointments() {
       <h1>Mes rendez-vous</h1>
       {state.referrals.length === 0 ? (
         <div className="empty">
-          <div className="empty__icon" aria-hidden="true">📅</div>
+          <div className="empty__icon" aria-hidden="true"><Pic e="📅" /></div>
           <p>Vous n’avez pas encore choisi de professionnel.</p>
           <Link className="btn btn--primary" to="/app/professionnels">Trouver un professionnel</Link>
         </div>
@@ -129,7 +130,7 @@ export default function Appointments() {
                       <div>
                         <h2 className="pro__name">{r.professional.name}</h2>
                         <p className="pro__meta">{r.professional.professionLabel} · {r.professional.city}</p>
-                        {r.slot && <p className="small" style={{ margin: '4px 0 0' }}>🤝 Créneau réservé : <strong>{r.slot}</strong></p>}
+                        {r.slot && <p className="small" style={{ margin: '4px 0 0' }}><Pic e="🤝" /> Créneau réservé : <strong>{r.slot}</strong></p>}
                       </div>
                     </div>
                     <button className="icon-btn" onClick={() => remove(r)} aria-label={`Retirer ${r.professional.name} de la liste`} title="Retirer">✕</button>
@@ -141,7 +142,7 @@ export default function Appointments() {
                   </ol>
                   <p className="small">
                     Choisi le {new Date(r.createdAt).toLocaleDateString('fr-FR')} ·{' '}
-                    <a href={`tel:${r.professional.phone.replace(/\s/g, '')}`}>📞 {r.professional.phone}</a> ·{' '}
+                    <a href={`tel:${r.professional.phone.replace(/\s/g, '')}`}><Pic e="📞" /> {r.professional.phone}</a> ·{' '}
                     <button className="link-btn" onClick={() => { downloadReminder(r, state.settings.discreet); toast('Rappel créé : ouvrez le fichier pour l’ajouter à votre agenda'); }}>Ajouter un rappel à mon agenda</button>
                   </p>
                   <FollowUp referral={r} />

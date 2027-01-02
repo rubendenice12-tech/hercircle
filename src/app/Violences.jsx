@@ -3,6 +3,7 @@
 // il ne remplace ni les urgences, ni les unités médico-judiciaires, ni les professionnels.
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Pic } from '../components/Pic.jsx';
 
 const CONTACTS = [
   { number: '17', label: 'Police secours', detail: 'Danger immédiat, jour et nuit' },
@@ -52,7 +53,7 @@ export default function Violences() {
         </section>
 
         <section className="card span-3 vault-promo" aria-labelledby="vv-title">
-          <h2 id="vv-title" className="h3">🔒 Garder des preuves en sécurité</h2>
+          <h2 id="vv-title" className="h3"><Pic e="🔒" /> Garder des preuves en sécurité</h2>
           <p className="small">hercircle n’enregistre ni photo ni récit : un téléphone peut être fouillé. Mémo de Vie, l’espace gratuit de France Victimes, garde vos documents, photos et récits en ligne, protégés par un mot de passe.</p>
           <a className="btn btn--primary btn--sm" href="https://www.memo-de-vie.org" target="_blank" rel="noopener noreferrer">Ouvrir Mémo de Vie ↗</a>
           <p className="small muted" style={{ marginBottom: 0 }}>Quelqu’un surveille votre téléphone ? Utilisez « Sortie rapide » en haut de l’écran, ou appuyez 3 fois sur Échap.</p>

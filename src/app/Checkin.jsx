@@ -6,6 +6,7 @@ import QUESTIONS from '../../server/data/questions.json';
 import { api } from '../lib/api.js';
 import { useStore } from '../lib/store.jsx';
 import { HelpPanel } from '../components/HelpButton.jsx';
+import { Pic } from '../components/Pic.jsx';
 
 const REASSURE = {
   reason: 'Il n’y a pas de mauvaise réponse. Vous pourrez tout modifier ensuite.',
@@ -107,7 +108,7 @@ export default function Checkin() {
         </div>
       </fieldset>
 
-      <p className="reassure" key={`r-${step}`}><span aria-hidden="true">💗</span>{REASSURE[q.key]}</p>
+      <p className="reassure" key={`r-${step}`}><Pic e="💗" />{REASSURE[q.key]}</p>
 
       {error && <p className="error" role="alert">{error}</p>}
 

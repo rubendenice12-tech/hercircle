@@ -5,6 +5,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useStore } from '../lib/store.jsx';
 import { detailQuestions, needsHelp } from '../lib/medical.js';
 import { HelpPanel } from '../components/HelpButton.jsx';
+import { Pic } from '../components/Pic.jsx';
 
 const isEmpty = (v) => v === undefined || v === null || v === '' || (Array.isArray(v) && v.length === 0);
 
@@ -21,7 +22,7 @@ export default function Details() {
   if (!state.checkin) {
     return (
       <div className="screen screen--narrow empty">
-        <div className="empty__icon" aria-hidden="true">📝</div>
+        <div className="empty__icon" aria-hidden="true"><Pic e="📝" /></div>
         <h1>Commencez par faire le point</h1>
         <p>Les précisions pour votre médecin dépendent de vos premières réponses.</p>
         <Link className="btn btn--primary" to="/app/point">Faire le point</Link>
@@ -122,7 +123,7 @@ export default function Details() {
         )}
       </fieldset>
 
-      <p className="reassure"><span aria-hidden="true">💗</span>Vous choisissez ce que vous montrez : tout reste modifiable dans la fiche, et rien n’est envoyé sans vous.</p>
+      <p className="reassure"><Pic e="💗" />Vous choisissez ce que vous montrez : tout reste modifiable dans la fiche, et rien n’est envoyé sans vous.</p>
 
       <div className="row">
         {step > 0 ? <button className="btn btn--ghost" onClick={() => { setDir('back'); setStep((s) => s - 1); }}>Retour</button>

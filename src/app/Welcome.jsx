@@ -8,6 +8,7 @@ import Mood from '../components/Mood.jsx';
 import Breathe from '../components/Breathe.jsx';
 import { DEFAULT_SHORTCUTS, supportById, visibleSupports } from '../lib/supports.js';
 import { useOpenSupport } from './Supports.jsx';
+import { Pic } from '../components/Pic.jsx';
 
 function greeting() {
   const h = new Date().getHours();
@@ -57,7 +58,7 @@ export default function Welcome() {
       <div className="hello">
         <div>
           <p className="eyebrow">{new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-          <h1>{greeting()}{name ? ` ${name}` : ''} 👋</h1>
+          <h1>{greeting()}{name ? ` ${name}` : ''}</h1>
           <p className="muted">Votre espace pour le moral, les rendez-vous et l’entraide, à votre rythme. Rien n’est obligatoire.</p>
         </div>
       </div>
@@ -81,7 +82,7 @@ export default function Welcome() {
           <div className="shortcut-grid">
             {shortcuts.map((s) => (
               <Link key={s.id} to={s.to} className="shortcut" onClick={() => open(s.id)}>
-                <span aria-hidden="true">{s.emoji}</span>{s.title}
+                <span aria-hidden="true"><Pic e={s.emoji} /></span>{s.title}
               </Link>
             ))}
           </div>
@@ -106,7 +107,7 @@ export default function Welcome() {
         </section>
 
         <section className="card span-3 vault-promo" aria-labelledby="viol-title">
-          <h2 id="viol-title" className="h3">🛡️ Violences</h2>
+          <h2 id="viol-title" className="h3"><Pic e="🛡️" /> Violences</h2>
           <p className="small" style={{ marginBottom: 0 }}>Les bons contacts, les démarches pour porter plainte, et où garder des preuves en sécurité.</p>
           <div className="row"><Link className="btn btn--ghost btn--sm" to="/app/violences">Contacts et démarches →</Link></div>
         </section>

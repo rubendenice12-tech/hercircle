@@ -1,6 +1,7 @@
 // Suivi de l'humeur : un geste par jour, courbe des 7 derniers jours. Gardé sur l'appareil.
 import { useState } from 'react';
 import { todayKey, useStore, useToast } from '../lib/store.jsx';
+import { Pic } from './Pic.jsx';
 
 export const MOODS = [
   { value: 1, emoji: '😣', label: 'Très dur' },
@@ -57,7 +58,7 @@ export default function Mood() {
       <div className="mood-pick" role="group" aria-label="Humeur du jour">
         {MOODS.map((m) => (
           <button key={m.value} aria-pressed={current === m.value} onClick={() => pick(m.value)}>
-            <span aria-hidden="true">{m.emoji}</span>{m.label}
+            <span aria-hidden="true"><Pic e={m.emoji} /></span>{m.label}
           </button>
         ))}
       </div>
@@ -72,7 +73,7 @@ export default function Mood() {
         {days.map((d, i) => <text key={d.key} x={x(i)} y={H - 1} textAnchor="middle">{d.label}</text>)}
       </svg>
       <p className="chart-tip">
-        {shown ? `${shown.d.label} : ${MOODS[shown.v - 1].emoji} ${MOODS[shown.v - 1].label}` : 'Votre courbe apparaîtra ici jour après jour.'}
+        {shown ? <>{shown.d.label} : <Pic e={MOODS[shown.v - 1].emoji} /> {MOODS[shown.v - 1].label}</> : 'Votre courbe apparaîtra ici jour après jour.'}
         {avg && pts.length > 1 && ` · moyenne de la semaine ${avg}/5`}
       </p>
     </div>

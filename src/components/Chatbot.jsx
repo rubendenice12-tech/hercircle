@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { HelpPanel } from './HelpButton.jsx';
+import { Pic } from './Pic.jsx';
 
 const KEY = 'hc-chat';
 const FIRST = ['Je ne sais pas qui appeler', 'Que mettre dans ma fiche ?', 'Est-ce que je fais une dépression ?', 'Quel médicament prendre ?'];
@@ -93,7 +94,7 @@ export default function Chatbot() {
   return (
     <>
       <button className="chat-fab" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="chatbot" aria-label={open ? 'Fermer l’assistante' : 'Une question ? Ouvrir l’assistante'}>
-        <span className="chat-fab__icon" aria-hidden="true">{open ? '✕' : '💬'}</span>
+        <span className="chat-fab__icon" aria-hidden="true">{open ? '✕' : <Pic e="💬" />}</span>
         {!open && <span className="chat-fab__dot" aria-hidden="true" />}
         <span className="chat-fab__label" aria-hidden="true">{open ? 'Fermer' : 'Une question ?'}</span>
       </button>
@@ -127,8 +128,8 @@ export default function Chatbot() {
                 {m.from === 'bot' && i > 0 && (
                   <div className="bubble__rate">
                     Utile ?
-                    <button aria-pressed={m.rating === 'up'} aria-label="Réponse utile" onClick={() => rate(i, 'up')}>👍</button>
-                    <button aria-pressed={m.rating === 'down'} aria-label="Réponse pas utile" onClick={() => rate(i, 'down')}>👎</button>
+                    <button aria-pressed={m.rating === 'up'} aria-label="Réponse utile" onClick={() => rate(i, 'up')}><Pic e="👍" /></button>
+                    <button aria-pressed={m.rating === 'down'} aria-label="Réponse pas utile" onClick={() => rate(i, 'down')}><Pic e="👎" /></button>
                     {m.rating && <span>Merci !</span>}
                   </div>
                 )}

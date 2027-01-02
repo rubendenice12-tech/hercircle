@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Breathe from '../components/Breathe.jsx';
 import { useStore, useToast } from '../lib/store.jsx';
+import { Pic } from '../components/Pic.jsx';
 
 export const EXERCISES = [
   {
@@ -145,13 +146,13 @@ export default function Exercises() {
     return (
       <div className="screen screen--narrow">
         <button className="link-btn" onClick={() => setParams({})}>← Tous les exercices</button>
-        <p className="eyebrow" style={{ marginTop: 16 }}>{ex.emoji} {ex.minutes} min · {ex.for}</p>
+        <p className="eyebrow" style={{ marginTop: 16 }}><Pic e={ex.emoji} /> {ex.minutes} min · {ex.for}</p>
         <h1>{ex.title}</h1>
         <p className="lead">{ex.intro}</p>
         <div className="card">
           {finished ? (
             <div className="ex-done">
-              <div className="empty__icon" aria-hidden="true">🌸</div>
+              <div className="empty__icon" aria-hidden="true"><Pic e="🌸" /></div>
               <h2 className="h3">Merci d’avoir pris ce moment pour vous.</h2>
               <p>Comment vous sentez-vous ? Si rien ne change ou si c’est trop lourd, parler à quelqu’un peut vraiment aider.</p>
               <div className="row" style={{ justifyContent: 'center' }}>
@@ -182,7 +183,7 @@ export default function Exercises() {
         {EXERCISES.map((e) => (
           <li key={e.id}>
             <button className="ex-card" onClick={() => setParams({ ex: e.id })}>
-              <span className="sup__emoji" aria-hidden="true">{e.emoji}</span>
+              <span className="sup__emoji" aria-hidden="true"><Pic e={e.emoji} /></span>
               <span className="sup__body">
                 <strong>{e.title}</strong>
                 <small>{e.for}</small>

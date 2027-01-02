@@ -8,6 +8,7 @@ import { Link } from 'react-router-dom';
 import { useReveal } from '../lib/store.jsx';
 import { Icon, QuickExitButton, ThemeButton } from '../components/ui.jsx';
 import Chatbot from '../components/Chatbot.jsx';
+import { Pic } from '../components/Pic.jsx';
 
 const NAV = [
   ['comment', 'Comment ça marche'],
@@ -355,7 +356,7 @@ export default function Site() {
               ['🩺', 'Cora n’est pas une intelligence artificielle.', 'Ses réponses sont écrites à l’avance avec des professionnels. Elle oriente, sans jamais poser de diagnostic.'],
             ].map(([icon, t, d], i) => (
               <div key={t} className={`trust__item reveal reveal-d${i + 1}`}>
-                <div className="trust__icon" aria-hidden="true">{icon}</div>
+                <div className="trust__icon" aria-hidden="true"><Pic e={icon} /></div>
                 <h3>{t}</h3>
                 <p>{d}</p>
               </div>

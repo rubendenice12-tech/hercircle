@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useStore, useToast } from '../lib/store.jsx';
 import { CATEGORIES, supportById, visibleSupports } from '../lib/supports.js';
+import { Pic } from '../components/Pic.jsx';
 
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
@@ -17,7 +18,7 @@ export function SupportCard({ s, pinned, onPin, onOpen }) {
   return (
     <li className={`sup sup--${s.cat}`}>
       <Link to={s.to} className="sup__link" onClick={() => onOpen(s.id)}>
-        <span className="sup__emoji" aria-hidden="true">{s.emoji}</span>
+        <span className="sup__emoji" aria-hidden="true"><Pic e={s.emoji} /></span>
         <span className="sup__body">
           <strong>{s.title}{s.badge && <span className="sup__badge">{s.badge}</span>}</strong>
           <small>{s.text}</small>
@@ -89,7 +90,7 @@ export default function Supports() {
             <section aria-labelledby="recent-title">
               <h2 id="recent-title" className="h3">Ouverts récemment</h2>
               <div className="filter-chips">
-                {recent.map((s) => <Link key={s.id} className="chip" to={s.to} onClick={() => open(s.id)}>{s.emoji} {s.title}</Link>)}
+                {recent.map((s) => <Link key={s.id} className="chip" to={s.to} onClick={() => open(s.id)}><Pic e={s.emoji} /> {s.title}</Link>)}
               </div>
             </section>
           )}
@@ -110,7 +111,7 @@ export default function Supports() {
 
       {list.length === 0 && (
         <div className="empty">
-          <div className="empty__icon" aria-hidden="true">🔎</div>
+          <div className="empty__icon" aria-hidden="true"><Pic e="🔎" /></div>
           <p>Rien ne correspond à « {query} ». Cora, notre assistante, peut vous orienter, ou vous pouvez faire le point.</p>
           <div className="row" style={{ justifyContent: 'center' }}>
             <Link className="btn btn--primary" to="/app/point">Faire le point</Link>

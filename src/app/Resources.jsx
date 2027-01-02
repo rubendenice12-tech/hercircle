@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { useStore, useToast } from '../lib/store.jsx';
+import { Pic } from '../components/Pic.jsx';
 
 const TAGS = { violences: 'Violences', sexualite: 'Vie sexuelle et contraception', regles: 'Règles et cycle', menopause: 'Ménopause', stress: 'Stress et anxiété', sommeil: 'Sommeil', moral: 'Moral', travail: 'Travail et charge mentale', pma: 'PMA', perte: 'Après une perte', 'post-partum': 'Après l’accouchement', droits: 'Droits' };
 
@@ -141,7 +142,7 @@ export default function Resources() {
       </ul>
       {items.length > 0 && list.length === 0 && (
         <div className="empty">
-          <div className="empty__icon" aria-hidden="true">📚</div>
+          <div className="empty__icon" aria-hidden="true"><Pic e="📚" /></div>
           <p>Aucun article ne correspond.</p>
           <button className="btn btn--soft" onClick={() => { setQuery(''); setTag(''); setOnlySaved(false); }}>Tout afficher</button>
         </div>

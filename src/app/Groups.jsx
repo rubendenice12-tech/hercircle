@@ -1,6 +1,7 @@
 // Onglet « Groupes de parole » : petits groupes en visio, animés par une professionnelle.
 // Prototype : les groupes, les dates et les animatrices sont fictifs ; l'inscription est simulée.
 import { useStore, useToast } from '../lib/store.jsx';
+import { Pic } from '../components/Pic.jsx';
 
 const GROUPS = [
   { id: 'violences', emoji: '🛡️', title: 'Après des violences', when: 'Mercredi, 19 h – 20 h', host: 'animé par une psychologue spécialisée', places: 6, text: 'Un groupe confidentiel pour se reconstruire, avec celles qui ont vécu la même chose.' },
@@ -46,7 +47,7 @@ export default function Groups() {
           return (
             <li key={g.id} className={`card group${joined ? ' group--on' : ''}`}>
               <div className="group__head">
-                <span className="sup__emoji" aria-hidden="true">{g.emoji}</span>
+                <span className="sup__emoji" aria-hidden="true"><Pic e={g.emoji} /></span>
                 <div>
                   <h2 className="h3">{g.title}{suggested.includes(g.id) && <span className="badge badge--soft">Suggéré pour vous</span>}</h2>
                   <p className="small muted">{g.when} · {g.host}</p>

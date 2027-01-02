@@ -306,7 +306,7 @@
     open = v; box.hidden = !v;
     fab.setAttribute('aria-expanded', String(v));
     fab.setAttribute('aria-label', v ? 'Fermer l’assistante' : 'Une question ? Ouvrir l’assistante');
-    fabIcon.textContent = v ? '✕' : '💬'; fabLabel.textContent = v ? 'Fermer' : 'Une question ?'; fabDot.hidden = v;
+    fabIcon.innerHTML = v ? '✕' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>'; fabLabel.textContent = v ? 'Fermer' : 'Une question ?'; fabDot.hidden = v;
     if (v) { render(); input.focus(); }
   }
   fab.addEventListener('click', function () { setOpen(!open); });

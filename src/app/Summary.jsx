@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import QUESTIONS from '../../server/data/questions.json';
 import { useStore, useToast } from '../lib/store.jsx';
+import { Pic } from '../components/Pic.jsx';
 
 const labelOf = (key, value) => QUESTIONS.find((q) => q.key === key)?.options.find((o) => o.value === value)?.label;
 const MAX = 600;
@@ -16,7 +17,7 @@ export default function Summary() {
   if (!state.checkin) {
     return (
       <div className="screen screen--narrow empty">
-        <div className="empty__icon" aria-hidden="true">📝</div>
+        <div className="empty__icon" aria-hidden="true"><Pic e="📝" /></div>
         <h1>Pas encore de résumé</h1>
         <p>Faites d’abord le point en cinq questions.</p>
         <Link className="btn btn--primary" to="/app/point">Faire le point</Link>
@@ -54,7 +55,7 @@ export default function Summary() {
 
       {state.answers?.reason === 'violences' && (
         <div className="card vault-promo">
-          <h2 className="h3">🛡️ Contacts et démarches</h2>
+          <h2 className="h3"><Pic e="🛡️" /> Contacts et démarches</h2>
           <p className="small">Le 3919 vous écoute jour et nuit. La rubrique Violences explique comment consulter, garder des preuves et porter plainte.</p>
           <div className="row" style={{ marginBottom: 0 }}>
             <Link className="btn btn--primary btn--sm" to="/app/violences">Voir les démarches</Link>
@@ -76,7 +77,7 @@ export default function Summary() {
       </details>
 
       <div className="card">
-        <h2 className="h3">🩺 Précisions pour votre médecin</h2>
+        <h2 className="h3"><Pic e="🩺" /> Précisions pour votre médecin</h2>
         {Object.keys(state.details || {}).length > 0
           ? <p className="small">Vos précisions sont prêtes : âge, symptômes, antécédents, attentes. Elles seront traduites en langage médical dans votre fiche.</p>
           : <p className="small">Ajoutez votre âge, vos symptômes et vos attentes : la fiche sera plus complète pour votre médecin.</p>}

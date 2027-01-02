@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Mood, { MOODS } from '../components/Mood.jsx';
 import { todayKey, useStore, useToast } from '../lib/store.jsx';
+import { Pic } from '../components/Pic.jsx';
 
 function lastDays(n) {
   return Array.from({ length: n }, (_, i) => {
@@ -77,23 +78,23 @@ export default function MoodPage() {
               return (
                 <li key={key} className={`mood-day${m ? ` mood-day--${m.value}` : ''}${key === today ? ' mood-day--today' : ''}`} title={m?.note || ''}>
                   <span className="mood-day__n">{d.getDate()}</span>
-                  <span aria-hidden="true">{m ? MOODS[m.value - 1].emoji : '·'}</span>
+                  <span aria-hidden="true">{m ? <Pic e={MOODS[m.value - 1].emoji} /> : '·'}</span>
                   <span className="sr-only">{d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} : {m ? MOODS[m.value - 1].label : 'pas noté'}</span>
                 </li>
               );
             })}
           </ol>
           <ul className="mood-legend">
-            {counts.map((c) => <li key={c.value}><span aria-hidden="true">{c.emoji}</span> {c.label} : {c.n}</li>)}
+            {counts.map((c) => <li key={c.value}><span aria-hidden="true"><Pic e={c.emoji} /></span> {c.label} : {c.n}</li>)}
           </ul>
         </section>
 
         <section className="card span-6">
           <h2 className="h3">Quand c’est difficile</h2>
           <div className="filter-chips">
-            <Link className="chip" to="/app/exercices?ex=respiration">🌬️ Respirer une minute</Link>
-            <Link className="chip" to="/app/journal">📓 Écrire ce que je ressens</Link>
-            <Link className="chip" to="/app/groupes">🫶 Parler à d’autres femmes</Link>
+            <Link className="chip" to="/app/exercices?ex=respiration"><Pic e="🌬️" /> Respirer une minute</Link>
+            <Link className="chip" to="/app/journal"><Pic e="📓" /> Écrire ce que je ressens</Link>
+            <Link className="chip" to="/app/groupes"><Pic e="🫶" /> Parler à d’autres femmes</Link>
             <Link className="chip" to="/app/accompagnements">Tous les accompagnements →</Link>
           </div>
         </section>

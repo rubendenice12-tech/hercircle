@@ -5,6 +5,7 @@ import Chatbot from '../components/Chatbot.jsx';
 import { Icon, QuickExitButton, ThemeButton } from '../components/ui.jsx';
 import { useStore } from '../lib/store.jsx';
 import { supportById } from '../lib/supports.js';
+import { Pic } from '../components/Pic.jsx';
 
 // Rubriques de l'application (partie 7.3). Sur téléphone, la barre du bas garde 4 rubriques (desk: false)
 // et un onglet « Plus » qui ouvre la liste de toutes les autres.
@@ -76,7 +77,7 @@ export default function AppLayout() {
         {pinned.length > 0 && (
           <div className="app__shortcuts">
             <p className="app__navtitle">★ Mes raccourcis</p>
-            {pinned.map((p) => <Link key={p.id} to={p.to} className="app__shortcut"><span aria-hidden="true">{p.emoji}</span>{p.title}</Link>)}
+            {pinned.map((p) => <Link key={p.id} to={p.to} className="app__shortcut"><span aria-hidden="true"><Pic e={p.emoji} /></span>{p.title}</Link>)}
           </div>
         )}
       </nav>

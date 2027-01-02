@@ -8,6 +8,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { useStore, useToast } from '../lib/store.jsx';
 import { Avatar } from '../components/ui.jsx';
+import { Pic } from '../components/Pic.jsx';
 
 const PROFESSIONS = [
   ['', 'Tous les métiers'],
@@ -121,7 +122,7 @@ export default function Professionals() {
       <p className="eyebrow">Étape 3 · Professionnels</p>
       <h1>Trouver un professionnel</h1>
       <p className="lead">Gynécologues, sages-femmes, psychologues, psychiatres et médecins, avec leurs tarifs. Le classement dépend de vos critères : personne ne paie pour apparaître plus haut.</p>
-      <p><span className="free-note">✓ Prise de rendez-vous gratuite</span> <span className="free-note free-note--partner">🤝 Partenaires : créneaux réservés aux utilisatrices</span></p>
+      <p><span className="free-note">✓ Prise de rendez-vous gratuite</span> <span className="free-note free-note--partner"><Pic e="🤝" /> Partenaires : créneaux réservés aux utilisatrices</span></p>
 
       <form className="filters" onSubmit={(e) => e.preventDefault()} aria-label="Filtres de recherche">
         <label className="search">
@@ -144,9 +145,9 @@ export default function Professionals() {
       </form>
 
       <div className="filter-chips" role="group" aria-label="Filtres rapides">
-        <button className="chip" aria-pressed={reimbursed} onClick={() => setFilter('reimbursed', reimbursed ? '' : 'true')}>💶 Remboursé</button>
-        <button className="chip" aria-pressed={onlyTele} onClick={() => setOnlyTele((v) => !v)}>💻 Téléconsultation</button>
-        <button className="chip" aria-pressed={onlyPartner} onClick={() => setOnlyPartner((v) => !v)}>🤝 Partenaires</button>
+        <button className="chip" aria-pressed={reimbursed} onClick={() => setFilter('reimbursed', reimbursed ? '' : 'true')}><Pic e="💶" /> Remboursé</button>
+        <button className="chip" aria-pressed={onlyTele} onClick={() => setOnlyTele((v) => !v)}><Pic e="💻" /> Téléconsultation</button>
+        <button className="chip" aria-pressed={onlyPartner} onClick={() => setOnlyPartner((v) => !v)}><Pic e="🤝" /> Partenaires</button>
         <button className="chip" aria-pressed={onlyFav} onClick={() => setOnlyFav((v) => !v)}>♥ Mes favoris ({state.favorites.length})</button>
         {Object.entries(THEMES).map(([k, l]) => (
           <button key={k} className="chip" aria-pressed={theme === k} onClick={() => setFilter('theme', theme === k ? '' : k)}>{l}</button>
@@ -181,7 +182,7 @@ export default function Professionals() {
                   </div>
                 </div>
                 <div className="pro__side">
-                  {p.partner ? <span className="badge badge--partner" title="Convention de partenariat : créneaux réservés aux utilisatrices">🤝 Partenaire</span> : <span className="badge" title="Identité et numéro RPPS vérifiés">✓ Vérifiée</span>}
+                  {p.partner ? <span className="badge badge--partner" title="Convention de partenariat : créneaux réservés aux utilisatrices"><Pic e="🤝" /> Partenaire</span> : <span className="badge" title="Identité et numéro RPPS vérifiés">✓ Vérifiée</span>}
                   <button className="fav" aria-pressed={isFav} aria-label={isFav ? `Retirer ${p.name} des favoris` : `Ajouter ${p.name} aux favoris`} onClick={() => fav(p)}>{isFav ? '♥' : '♡'}</button>
                 </div>
               </div>
@@ -226,7 +227,7 @@ export default function Professionals() {
       </ul>
       {!loading && list.length === 0 && (
         <div className="empty">
-          <div className="empty__icon" aria-hidden="true">🔎</div>
+          <div className="empty__icon" aria-hidden="true"><Pic e="🔎" /></div>
           <p>Aucun résultat avec ces critères.</p>
           <button className="btn btn--soft" onClick={resetAll}>Effacer les filtres</button>
         </div>
