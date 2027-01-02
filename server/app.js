@@ -28,7 +28,9 @@ export const PROFESSIONS = {
 
 const HELP_NUMBERS = [
   { number: '15', label: 'SAMU, urgence médicale' },
+  { number: '17', label: 'Police secours, danger immédiat' },
   { number: '112', label: 'Numéro d’urgence européen' },
+  { number: '114', label: 'Urgence par SMS' },
   { number: '3114', label: 'Prévention du suicide, gratuit, jour et nuit' },
   { number: '3919', label: 'Violences faites aux femmes, gratuit et anonyme' },
 ];

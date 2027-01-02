@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 
 export const HELP_NUMBERS = [
   { number: '15', label: 'SAMU', detail: 'Urgence médicale' },
+  { number: '17', label: 'Police secours', detail: 'Danger immédiat, violences' },
   { number: '112', label: 'Urgence', detail: 'Numéro d’urgence européen' },
   { number: '3114', label: 'Prévention du suicide', detail: 'Gratuit, jour et nuit' },
   { number: '3919', label: 'Violences femmes info', detail: 'Gratuit et anonyme' },
